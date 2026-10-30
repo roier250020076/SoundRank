@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Etiqueta encima de cada campo -->
+    <style name="SoundRank.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_s</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sr_text_secondary</item>
+        <item name="android:textSize">@dimen/text_label</item>
+    </style>
+
+    <!-- Campo de texto oscuro con borde -->
+    <style name="SoundRank.Input" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/input_height</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">@dimen/spacing_m</item>
+        <item name="android:paddingEnd">@dimen/spacing_m</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textColorHint">@color/sr_text_hint</item>
+        <item name="android:textSize">@dimen/text_input</item>
+        <item name="android:textCursorDrawable">@drawable/cursor_accent</item>
+    </style>
+
+    <!-- Botón principal verde -->
+    <style name="SoundRank.Button.Primary" parent="android:Widget.Material.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_on_accent</item>
+        <item name="android:textSize">@dimen/text_button</item>
+    </style>
+
+    <!-- Botón de red social (Google / Apple) -->
+    <style name="SoundRank.Button.Social" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_button_social</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SoundRank.Button.Social.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+
+</resources>

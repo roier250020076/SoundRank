@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sr_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding_horizontal"
+        android:paddingTop="@dimen/spacing_xl"
+        android:paddingEnd="@dimen/screen_padding_horizontal"
+        android:paddingBottom="@dimen/spacing_l">
+
+        <!-- ===== Logo ===== -->
+        <FrameLayout
+            android:id="@+id/logoContainer"
+            android:layout_width="@dimen/logo_container_size"
+            android:layout_height="@dimen/logo_container_size"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_logo_container"
+            android:contentDescription="@string/login_logo_description">
+
+            <ImageView
+                android:layout_width="@dimen/logo_star_size"
+                android:layout_height="@dimen/logo_star_size"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_star" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:importantForAccessibility="no"
+                android:text="@string/login_logo_letter"
+                android:textColor="@color/sr_on_accent"
+                android:textSize="@dimen/text_logo_letter"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- ===== Título ===== -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:fontFamily="sans-serif"
+            android:text="@string/app_name"
+            android:textColor="@color/sr_text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:text="@string/login_tagline"
+            android:textColor="@color/sr_text_secondary"
+            android:textSize="@dimen/text_body" />
+
+        <!-- ===== Correo o usuario ===== -->
+        <TextView
+            style="@style/SoundRank.Label"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:labelFor="@id/etUser"
+            android:text="@string/login_label_user" />
+
+        <EditText
+            android:id="@+id/etUser"
+            style="@style/SoundRank.Input"
+            android:autofillHints="emailAddress"
+            android:hint="@string/login_hint_user"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress" />
+
+        <!-- ===== Contraseña ===== -->
+        <TextView
+            style="@style/SoundRank.Label"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:labelFor="@id/etPassword"
+            android:text="@string/login_label_password" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            style="@style/SoundRank.Input"
+            android:autofillHints="password"
+            android:hint="@string/login_hint_password"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword" />
+
+        <!-- ===== Botón Iniciar sesión ===== -->
+        <Button
+            android:id="@+id/btnLogin"
+            style="@style/SoundRank.Button.Primary"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/login_button" />
+
+        <!-- ===== Separador "o continúa con" ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/divider_height"
+                android:layout_weight="1"
+                android:background="@color/sr_divider" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_m"
+                android:layout_marginEnd="@dimen/spacing_m"
+                android:text="@string/login_divider"
+                android:textColor="@color/sr_text_secondary"
+                android:textSize="@dimen/text_caption" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/divider_height"
+                android:layout_weight="1"
+                android:background="@color/sr_divider" />
+        </LinearLayout>
+
+        <!-- ===== Google / Apple ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnGoogle"
+                style="@style/SoundRank.Button.Social"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    style="@style/SoundRank.Button.Social.Text"
+                    android:layout_marginEnd="@dimen/spacing_s"
+                    android:importantForAccessibility="no"
+                    android:text="@string/login_google_letter" />
+
+                <TextView
+                    style="@style/SoundRank.Button.Social.Text"
+                    android:text="@string/login_google" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnApple"
+                style="@style/SoundRank.Button.Social"
+                android:layout_marginStart="6dp">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_s"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dot" />
+
+                <TextView
+                    style="@style/SoundRank.Button.Social.Text"
+                    android:text="@string/login_apple" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Empuja el pie de página hasta abajo -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/spacing_xl" />
+
+        <!-- ===== ¿No tienes cuenta? Regístrate ===== -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_no_account"
+                android:textColor="@color/sr_text_secondary"
+                android:textSize="@dimen/text_body" />
+
+            <TextView
+                android:id="@+id/tvRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:background="?android:attr/selectableItemBackground"
+                android:fontFamily="sans-serif-medium"
+                android:padding="@dimen/spacing_xs"
+                android:text="@string/login_register"
+                android:textColor="@color/sr_text_primary"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -7,4 +7,18 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- SoundRank -->
+    <color name="sr_background">#FF0A0E0C</color>
+    <color name="sr_surface">#FF1E2320</color>
+    <color name="sr_surface_stroke">#FF2B312D</color>
+    <color name="sr_logo_container">#FF2F3D1F</color>
+    <color name="sr_accent">#FFB4FC21</color>
+    <color name="sr_on_accent">#FF0A0E0C</color>
+    <color name="sr_text_primary">#FFFFFFFF</color>
+    <color name="sr_text_secondary">#FFA6ABA7</color>
+    <color name="sr_text_hint">#FF8C918D</color>
+    <color name="sr_divider">#FF2B312D</color>
+    <color name="sr_ripple_dark">#33000000</color>
+    <color name="sr_ripple_light">#1FFFFFFF</color>
 </resources>
