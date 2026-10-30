@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Espaciado -->
+    <dimen name="screen_padding_horizontal">24dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_s">8dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">24dp</dimen>
+    <dimen name="spacing_xl">40dp</dimen>
+
+    <!-- Componentes -->
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="corner_radius_input">12dp</dimen>
+    <dimen name="corner_radius_button">14dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+
+    <!-- Logo -->
+    <dimen name="logo_container_size">84dp</dimen>
+    <dimen name="logo_corner_radius">24dp</dimen>
+    <dimen name="logo_star_size">42dp</dimen>
+
+    <!-- Texto -->
+    <dimen name="text_title">30sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_input">16sp</dimen>
+    <dimen name="text_label">14sp</dimen>
+    <dimen name="text_button">16sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_logo_letter">18sp</dimen>
+
+    <!-- Registro -->
+    <dimen name="icon_button_size">40dp</dimen>
+    <dimen name="logo_small_container_size">56dp</dimen>
+    <dimen name="logo_small_corner_radius">16dp</dimen>
+    <dimen name="logo_small_star_size">30dp</dimen>
+    <dimen name="text_logo_letter_small">12sp</dimen>
+    <dimen name="text_terms">11sp</dimen>
+</resources>

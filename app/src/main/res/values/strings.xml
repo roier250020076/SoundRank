@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name">SoundRank</string>
+
+    <!-- Registro -->
+    <string name="register_back">Regresar</string>
+    <string name="register_title">Crea tu cuenta</string>
+    <string name="register_subtitle">Únete a SoundRank y empieza a calificar tu música.</string>
+    <string name="register_logo_letter">S</string>
+    <string name="register_logo_description">Logo de SoundRank</string>
+    <string name="register_label_name">Nombre</string>
+    <string name="register_hint_name">Rogelio</string>
+    <string name="register_label_username">Nombre de usuario</string>
+    <string name="register_hint_username">@rogelio</string>
+    <string name="register_label_email">Correo</string>
+    <string name="register_hint_email">rogelio@email.com</string>
+    <string name="register_label_password">Contraseña</string>
+    <string name="register_hint_password">••••••••••••</string>
+    <string name="register_label_confirm_password">Confirmar contraseña</string>
+    <string name="register_terms">Al registrarte aceptas nuestros Términos y Política de privacidad.</string>
+    <string name="register_button">Crear cuenta</string>
+    <string name="register_have_account">¿Ya tienes cuenta?</string>
+    <string name="register_login">Inicia sesión</string>
 </resources>
