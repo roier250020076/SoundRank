@@ -53,9 +53,9 @@ class activitylogin : ComponentActivity() {
             }
         }
 
-        // Texto "Regístrate": aún no existe la pantalla de registro
+        // Texto "Regístrate": abre la pantalla de registro
         tvIrARegistro.setOnClickListener {
-            Toast.makeText(this, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, activityregistro::class.java))
         }
     }
 }
