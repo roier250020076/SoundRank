@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.SoundRank" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Login: fondo oscuro desde que abre la ventana (sin destello blanco) -->
+    <style name="Theme.SoundRank.Login" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/sr_background</item>
+        <item name="android:colorAccent">@color/sr_accent</item>
+        <item name="colorAccent">@color/sr_accent</item>
+    </style>
 </resources>

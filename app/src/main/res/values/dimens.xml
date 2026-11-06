@@ -37,4 +37,5 @@
     <dimen name="logo_small_star_size">30dp</dimen>
     <dimen name="text_logo_letter_small">12sp</dimen>
     <dimen name="text_terms">11sp</dimen>
+
 </resources>
