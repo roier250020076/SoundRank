@@ -145,6 +145,7 @@
             <LinearLayout
                 android:id="@+id/btnGoogle"
                 style="@style/SoundRank.Button.Social"
+                android:layout_width="266dp"
                 android:layout_marginEnd="6dp">
 
                 <TextView
@@ -158,22 +159,6 @@
                     android:text="@string/login_google" />
             </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/btnApple"
-                style="@style/SoundRank.Button.Social"
-                android:layout_marginStart="6dp">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/spacing_s"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_dot" />
-
-                <TextView
-                    style="@style/SoundRank.Button.Social.Text"
-                    android:text="@string/login_apple" />
-            </LinearLayout>
         </LinearLayout>
 
         <!-- Empuja el pie de página hasta abajo -->

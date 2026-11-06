@@ -49,7 +49,6 @@ class LoginActivity : ComponentActivity() {
             Toast.makeText(this, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
         }
         findViewById<View>(R.id.btnGoogle).setOnClickListener(comingSoon)
-        findViewById<View>(R.id.btnApple).setOnClickListener(comingSoon)
         findViewById<TextView>(R.id.tvRegister).setOnClickListener(comingSoon)
     }
 
