@@ -38,4 +38,20 @@
     <dimen name="text_logo_letter_small">12sp</dimen>
     <dimen name="text_terms">11sp</dimen>
 
+    <!-- Inicio -->
+    <dimen name="home_padding_horizontal">20dp</dimen>
+    <dimen name="home_logo_size">36dp</dimen>
+    <dimen name="home_logo_star_size">20dp</dimen>
+    <dimen name="home_cover_size">130dp</dimen>
+    <dimen name="home_cover_small_size">52dp</dimen>
+    <dimen name="home_avatar_size">40dp</dimen>
+    <dimen name="home_nav_height">72dp</dimen>
+    <dimen name="home_nav_icon_size">24dp</dimen>
+    <dimen name="home_add_button_size">52dp</dimen>
+    <dimen name="corner_radius_card">16dp</dimen>
+    <dimen name="corner_radius_cover">14dp</dimen>
+    <dimen name="text_home_title">22sp</dimen>
+    <dimen name="text_section">20sp</dimen>
+    <dimen name="text_nav">11sp</dimen>
+
 </resources>

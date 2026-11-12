@@ -42,4 +42,33 @@
     <string name="login_error_email_invalid">El correo no es válido</string>
     <string name="login_error_password_empty">Ingresa tu contraseña</string>
     <string name="login_error_password_short">Mínimo %1$d caracteres</string>
+
+    <!-- Inicio -->
+    <string name="inicio_search">Buscar</string>
+    <string name="inicio_search_hint">Buscar canciones, álbumes o artistas</string>
+    <string name="inicio_trending">Tendencias</string>
+    <string name="inicio_see_all">Ver todo</string>
+    <string name="inicio_for_you">Para ti</string>
+    <string name="inicio_by_ratings">Según tus puntuaciones</string>
+    <string name="inicio_recent_activity">Actividad reciente</string>
+    <string name="inicio_friends">Amigos</string>
+    <string name="inicio_nav_home">Inicio</string>
+    <string name="inicio_nav_feed">Feed</string>
+    <string name="inicio_nav_add">Calificar</string>
+    <string name="inicio_nav_lists">Listas</string>
+    <string name="inicio_nav_profile">Perfil</string>
+
+    <!-- Inicio: datos de ejemplo (después vendrán de la base de datos) -->
+    <string name="inicio_album_gnx">GNX</string>
+    <string name="inicio_album_hit_me_hard">HIT ME HARD</string>
+    <string name="inicio_album_sos">SOS</string>
+    <string name="inicio_artist_kendrick">Kendrick Lamar</string>
+    <string name="inicio_artist_billie">Billie Eilish</string>
+    <string name="inicio_artist_sza">SZA</string>
+    <string name="inicio_song_not_like_us">Not Like Us</string>
+    <string name="inicio_song_birds">Birds of a Feather</string>
+    <string name="inicio_rating_not_like_us">9.4/10</string>
+    <string name="inicio_rating_birds">9.1/10</string>
+    <string name="inicio_activity_text">Simone calificó “Die With A Smile”</string>
+    <string name="inicio_activity_detail">9/10 · hace 18 min</string>
 </resources>

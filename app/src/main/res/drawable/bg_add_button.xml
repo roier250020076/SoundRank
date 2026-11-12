@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón circular verde "+" de la barra inferior -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/sr_ripple_dark">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/sr_accent" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de Inicio: contenido con scroll arriba y barra de navegación fija abajo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sr_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/spacing_m"
+            android:paddingBottom="@dimen/spacing_l">
+
+            <!-- ===== Encabezado: logo + SoundRank + lupa ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/home_padding_horizontal"
+                android:paddingEnd="12dp">
+
+                <FrameLayout
+                    android:layout_width="@dimen/home_logo_size"
+                    android:layout_height="@dimen/home_logo_size"
+                    android:background="@drawable/bg_logo_header">
+
+                    <ImageView
+                        android:layout_width="@dimen/home_logo_star_size"
+                        android:layout_height="@dimen/home_logo_star_size"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_star" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/app_name"
+                    android:textColor="@color/sr_text_primary"
+                    android:textSize="@dimen/text_home_title"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnBuscar"
+                    android:layout_width="@dimen/icon_button_size"
+                    android:layout_height="@dimen/icon_button_size"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/inicio_search"
+                    android:src="@drawable/ic_search"
+                    android:tint="@color/sr_text_primary" />
+            </LinearLayout>
+
+            <!-- ===== Barra de búsqueda ===== -->
+            <LinearLayout
+                android:id="@+id/barraBusqueda"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginStart="@dimen/home_padding_horizontal"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:layout_marginEnd="@dimen/home_padding_horizontal"
+                android:background="@drawable/bg_card"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/spacing_m"
+                android:paddingEnd="@dimen/spacing_m">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_search"
+                    android:tint="@color/sr_text_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/inicio_search_hint"
+                    android:textColor="@color/sr_text_hint"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- ===== Tendencias ===== -->
+            <LinearLayout style="@style/SoundRank.Section">
+
+                <TextView
+                    style="@style/SoundRank.Section.Title"
+                    android:text="@string/inicio_trending" />
+
+                <TextView
+                    android:id="@+id/tvVerTodo"
+                    style="@style/SoundRank.Section.Link"
+                    android:text="@string/inicio_see_all" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/home_padding_horizontal"
+                android:paddingEnd="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- GNX -->
+                    <LinearLayout
+                        android:id="@+id/albumGnx"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_red">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/inicio_album_gnx" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/inicio_artist_kendrick" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/SoundRank.Album.Title"
+                            android:text="@string/inicio_album_gnx" />
+
+                        <TextView
+                            style="@style/SoundRank.Album.Artist"
+                            android:text="@string/inicio_artist_kendrick" />
+                    </LinearLayout>
+
+                    <!-- HIT ME HARD -->
+                    <LinearLayout
+                        android:id="@+id/albumHitMeHard"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_blue">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/inicio_album_hit_me_hard" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/inicio_artist_billie" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/SoundRank.Album.Title"
+                            android:text="@string/inicio_album_hit_me_hard" />
+
+                        <TextView
+                            style="@style/SoundRank.Album.Artist"
+                            android:text="@string/inicio_artist_billie" />
+                    </LinearLayout>
+
+                    <!-- SOS -->
+                    <LinearLayout
+                        android:id="@+id/albumSos"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_purple">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/inicio_album_sos" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/inicio_artist_sza" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/SoundRank.Album.Title"
+                            android:text="@string/inicio_album_sos" />
+
+                        <TextView
+                            style="@style/SoundRank.Album.Artist"
+                            android:text="@string/inicio_artist_sza" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- ===== Para ti ===== -->
+            <LinearLayout style="@style/SoundRank.Section">
+
+                <TextView
+                    style="@style/SoundRank.Section.Title"
+                    android:text="@string/inicio_for_you" />
+
+                <TextView
+                    android:id="@+id/tvSegunPuntuaciones"
+                    style="@style/SoundRank.Section.Link"
+                    android:text="@string/inicio_by_ratings" />
+            </LinearLayout>
+
+            <!-- Not Like Us -->
+            <LinearLayout
+                android:id="@+id/cancionNotLikeUs"
+                style="@style/SoundRank.Card"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    style="@style/SoundRank.Card.Cover"
+                    android:background="@drawable/bg_cover_green_small"
+                    android:importantForAccessibility="no"
+                    android:text="@string/inicio_song_not_like_us" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SoundRank.Card.Title"
+                        android:text="@string/inicio_song_not_like_us" />
+
+                    <TextView
+                        style="@style/SoundRank.Card.Subtitle"
+                        android:text="@string/inicio_artist_kendrick" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SoundRank.Rating"
+                    android:text="@string/inicio_rating_not_like_us" />
+            </LinearLayout>
+
+            <!-- Birds of a Feather -->
+            <LinearLayout
+                android:id="@+id/cancionBirds"
+                style="@style/SoundRank.Card"
+                android:layout_marginTop="@dimen/spacing_s">
+
+                <TextView
+                    style="@style/SoundRank.Card.Cover"
+                    android:background="@drawable/bg_cover_blue_small"
+                    android:importantForAccessibility="no"
+                    android:text="@string/inicio_song_birds" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SoundRank.Card.Title"
+                        android:text="@string/inicio_song_birds" />
+
+                    <TextView
+                        style="@style/SoundRank.Card.Subtitle"
+                        android:text="@string/inicio_artist_billie" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SoundRank.Rating"
+                    android:text="@string/inicio_rating_birds" />
+            </LinearLayout>
+
+            <!-- ===== Actividad reciente ===== -->
+            <LinearLayout style="@style/SoundRank.Section">
+
+                <TextView
+                    style="@style/SoundRank.Section.Title"
+                    android:text="@string/inicio_recent_activity" />
+
+                <TextView
+                    android:id="@+id/tvAmigos"
+                    style="@style/SoundRank.Section.Link"
+                    android:text="@string/inicio_friends" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/actividadSimone"
+                style="@style/SoundRank.Card"
+                android:layout_marginTop="12dp">
+
+                <View
+                    android:layout_width="@dimen/home_avatar_size"
+                    android:layout_height="@dimen/home_avatar_size"
+                    android:background="@drawable/bg_avatar" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SoundRank.Card.Title"
+                        android:text="@string/inicio_activity_text"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        style="@style/SoundRank.Card.Subtitle"
+                        android:text="@string/inicio_activity_detail" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Barra de navegación inferior ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/home_nav_height"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s">
+
+        <!-- Inicio (pantalla actual: va en verde) -->
+        <LinearLayout
+            android:id="@+id/navInicio"
+            style="@style/SoundRank.NavItem">
+
+            <ImageView
+                style="@style/SoundRank.NavItem.Icon"
+                android:src="@drawable/ic_home"
+                android:tint="@color/sr_accent" />
+
+            <TextView
+                style="@style/SoundRank.NavItem.Text"
+                android:text="@string/inicio_nav_home"
+                android:textColor="@color/sr_accent" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navFeed"
+            style="@style/SoundRank.NavItem">
+
+            <ImageView
+                style="@style/SoundRank.NavItem.Icon"
+                android:src="@drawable/ic_feed" />
+
+            <TextView
+                style="@style/SoundRank.NavItem.Text"
+                android:text="@string/inicio_nav_feed" />
+        </LinearLayout>
+
+        <!-- Botón "+" para calificar -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btnCalificar"
+                android:layout_width="@dimen/home_add_button_size"
+                android:layout_height="@dimen/home_add_button_size"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_add_button"
+                android:contentDescription="@string/inicio_nav_add"
+                android:src="@drawable/ic_add"
+                android:tint="@color/sr_on_accent" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/navListas"
+            style="@style/SoundRank.NavItem">
+
+            <ImageView
+                style="@style/SoundRank.NavItem.Icon"
+                android:src="@drawable/ic_heart" />
+
+            <TextView
+                style="@style/SoundRank.NavItem.Text"
+                android:text="@string/inicio_nav_lists" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPerfil"
+            style="@style/SoundRank.NavItem">
+
+            <ImageView
+                style="@style/SoundRank.NavItem.Icon"
+                android:src="@drawable/ic_person" />
+
+            <TextView
+                style="@style/SoundRank.NavItem.Text"
+                android:text="@string/inicio_nav_profile" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

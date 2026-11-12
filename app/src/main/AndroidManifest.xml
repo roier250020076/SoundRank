@@ -31,6 +31,13 @@
             android:label="@string/app_name"
             android:theme="@style/Theme.SoundRank.Login"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Inicio: se abre después de iniciar sesión.
+             exported="true" permite ejecutarla directo desde Android Studio -->
+        <activity
+            android:name=".controlador.ventanas_principales.activityinicio"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SoundRank.Login" />
         <!-- Login hecho como en clase: es la pantalla que abre al correr la app -->
         <activity
             android:name=".controlador.autenticacion.activitylogin"

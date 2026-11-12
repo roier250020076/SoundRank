@@ -59,4 +59,192 @@
         <item name="android:textSize">@dimen/text_body</item>
     </style>
 
+    <!-- ===== Inicio ===== -->
+
+    <!-- Fila de título de sección: "Tendencias ........ Ver todo" -->
+    <style name="SoundRank.Section" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_l</item>
+        <item name="android:paddingStart">@dimen/home_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/home_padding_horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="SoundRank.Section.Title" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">@dimen/text_section</item>
+    </style>
+
+    <style name="SoundRank.Section.Link" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:padding">@dimen/spacing_xs</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sr_accent</item>
+        <item name="android:textSize">@dimen/text_label</item>
+    </style>
+
+    <!-- Álbum de "Tendencias" -->
+    <style name="SoundRank.Album" parent="">
+        <item name="android:layout_width">@dimen/home_cover_size</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SoundRank.Album.Cover" parent="">
+        <item name="android:layout_width">@dimen/home_cover_size</item>
+        <item name="android:layout_height">@dimen/home_cover_size</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:gravity">bottom</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="SoundRank.Album.CoverTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SoundRank.Album.CoverArtist" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="SoundRank.Album.Title" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_s</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="SoundRank.Album.Artist" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/sr_text_secondary</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- Tarjeta oscura (canción de "Para ti" o "Actividad reciente") -->
+    <style name="SoundRank.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/home_padding_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/home_padding_horizontal</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="SoundRank.Card.Title" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="SoundRank.Card.Subtitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/sr_text_secondary</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+    </style>
+
+    <!-- Portada chica dentro de la tarjeta -->
+    <style name="SoundRank.Card.Cover" parent="">
+        <item name="android:layout_width">@dimen/home_cover_small_size</item>
+        <item name="android:layout_height">@dimen/home_cover_small_size</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_text_primary</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <!-- Etiqueta de calificación verde -->
+    <style name="SoundRank.Rating" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/spacing_s</item>
+        <item name="android:background">@drawable/bg_rating_chip</item>
+        <item name="android:drawableStart">@drawable/ic_star_small</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sr_accent</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Botón de la barra inferior (ícono + texto) -->
+    <style name="SoundRank.NavItem" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="SoundRank.NavItem.Icon" parent="">
+        <item name="android:layout_width">@dimen/home_nav_icon_size</item>
+        <item name="android:layout_height">@dimen/home_nav_icon_size</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/sr_nav_inactive</item>
+    </style>
+
+    <style name="SoundRank.NavItem.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/sr_nav_inactive</item>
+        <item name="android:textSize">@dimen/text_nav</item>
+    </style>
+
 </resources>
