@@ -71,4 +71,27 @@
     <string name="inicio_rating_birds">9.1/10</string>
     <string name="inicio_activity_text">Simone calificó “Die With A Smile”</string>
     <string name="inicio_activity_detail">9/10 · hace 18 min</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Feed</string>
+    <string name="feed_following">Siguiendo</string>
+    <string name="feed_filter_all">Todo</string>
+    <string name="feed_filter_reviews">Reseñas</string>
+    <string name="feed_filter_lists">Listas</string>
+    <string name="feed_like">Me gusta</string>
+    <string name="feed_comments">Comentarios</string>
+
+    <!-- Feed: datos de ejemplo (después vendrán de la base de datos) -->
+    <string name="feed_user_simone">Simone</string>
+    <string name="feed_time_simone">hace 12 min</string>
+    <string name="feed_album_chromakopia">Chromakopia</string>
+    <string name="feed_artist_tyler">Tyler, The Creator</string>
+    <string name="feed_rating_chromakopia">9.0/10</string>
+    <string name="feed_review_simone">“Producción increíble; cada canción tiene personalidad.”</string>
+    <string name="feed_user_manuel">Manuel</string>
+    <string name="feed_time_manuel">hace 36 min</string>
+    <string name="feed_album_brat">BRAT</string>
+    <string name="feed_artist_charli">Charli xcx</string>
+    <string name="feed_rating_brat">8.5/10</string>
+    <string name="feed_review_manuel">“No esperaba que me gustara tanto. Súper adictivo.”</string>
 </resources>

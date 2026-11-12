@@ -13,39 +13,22 @@ class activityinicio : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_inicio)
 
-        // Enlazar componentes de la interfaz XML
-        val btnBuscar = findViewById<View>(R.id.btnBuscar)
-        val barraBusqueda = findViewById<View>(R.id.barraBusqueda)
-        val tvVerTodo = findViewById<View>(R.id.tvVerTodo)
-        val tvSegunPuntuaciones = findViewById<View>(R.id.tvSegunPuntuaciones)
-        val tvAmigos = findViewById<View>(R.id.tvAmigos)
-        val btnCalificar = findViewById<View>(R.id.btnCalificar)
-        val navFeed = findViewById<View>(R.id.navFeed)
-        val navListas = findViewById<View>(R.id.navListas)
-        val navPerfil = findViewById<View>(R.id.navPerfil)
+        // Barra de abajo: marca "Inicio" como pestaña activa
+        BarraNavegacion.configurar(this, BarraNavegacion.Pestana.INICIO)
 
-        // Álbumes y canciones de ejemplo
-        val albumes = listOf(
-            findViewById<View>(R.id.albumGnx),
-            findViewById<View>(R.id.albumHitMeHard),
-            findViewById<View>(R.id.albumSos),
-            findViewById<View>(R.id.cancionNotLikeUs),
-            findViewById<View>(R.id.cancionBirds),
-            findViewById<View>(R.id.actividadSimone)
-        )
-
-        // Por ahora todas estas pantallas todavía no existen:
+        // Por ahora estas pantallas todavía no existen:
         // muestran "Próximamente" hasta que se creen sus activities
         val pendientes = listOf(
-            btnBuscar, barraBusqueda, tvVerTodo, tvSegunPuntuaciones, tvAmigos,
-            btnCalificar, navFeed, navListas, navPerfil
-        ) + albumes
+            R.id.btnBuscar, R.id.barraBusqueda,
+            R.id.tvVerTodo, R.id.tvSegunPuntuaciones, R.id.tvAmigos,
+            // Álbumes, canciones y actividad de ejemplo
+            R.id.albumGnx, R.id.albumHitMeHard, R.id.albumSos,
+            R.id.cancionNotLikeUs, R.id.cancionBirds, R.id.actividadSimone
+        )
 
-        for (vista in pendientes) {
-            vista.setOnClickListener { proximamente() }
+        for (id in pendientes) {
+            findViewById<View>(id).setOnClickListener { proximamente() }
         }
-
-        // "Inicio" no hace nada porque ya estamos en esta pantalla
     }
 
     private fun proximamente() {

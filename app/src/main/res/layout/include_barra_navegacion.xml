@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra de navegación inferior. Se usa con <include> en cada ventana principal.
+     La pestaña activa se pinta de verde desde BarraNavegacion.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/home_nav_height"
+    android:background="@drawable/bg_bottom_nav"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/spacing_s"
+    android:paddingEnd="@dimen/spacing_s">
+
+    <LinearLayout
+        android:id="@+id/navInicio"
+        style="@style/SoundRank.NavItem">
+
+        <ImageView
+            android:id="@+id/navInicioIcono"
+            style="@style/SoundRank.NavItem.Icon"
+            android:src="@drawable/ic_home" />
+
+        <TextView
+            android:id="@+id/navInicioTexto"
+            style="@style/SoundRank.NavItem.Text"
+            android:text="@string/inicio_nav_home" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/navFeed"
+        style="@style/SoundRank.NavItem">
+
+        <ImageView
+            android:id="@+id/navFeedIcono"
+            style="@style/SoundRank.NavItem.Icon"
+            android:src="@drawable/ic_feed" />
+
+        <TextView
+            android:id="@+id/navFeedTexto"
+            style="@style/SoundRank.NavItem.Text"
+            android:text="@string/inicio_nav_feed" />
+    </LinearLayout>
+
+    <!-- Botón "+" para calificar -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <ImageButton
+            android:id="@+id/btnCalificar"
+            android:layout_width="@dimen/home_add_button_size"
+            android:layout_height="@dimen/home_add_button_size"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_add_button"
+            android:contentDescription="@string/inicio_nav_add"
+            android:src="@drawable/ic_add"
+            android:tint="@color/sr_on_accent" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/navListas"
+        style="@style/SoundRank.NavItem">
+
+        <ImageView
+            android:id="@+id/navListasIcono"
+            style="@style/SoundRank.NavItem.Icon"
+            android:src="@drawable/ic_heart" />
+
+        <TextView
+            android:id="@+id/navListasTexto"
+            style="@style/SoundRank.NavItem.Text"
+            android:text="@string/inicio_nav_lists" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/navPerfil"
+        style="@style/SoundRank.NavItem">
+
+        <ImageView
+            android:id="@+id/navPerfilIcono"
+            style="@style/SoundRank.NavItem.Icon"
+            android:src="@drawable/ic_person" />
+
+        <TextView
+            android:id="@+id/navPerfilTexto"
+            style="@style/SoundRank.NavItem.Text"
+            android:text="@string/inicio_nav_profile" />
+    </LinearLayout>
+
+</LinearLayout>
