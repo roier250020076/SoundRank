@@ -34,5 +34,14 @@
     <color name="sr_cover_purple_circle">#FF6C2C84</color>
     <color name="sr_cover_green">#FF17301F</color>
     <color name="sr_cover_green_circle">#FF2E6A44</color>
+    <color name="sr_cover_gold">#FF754D14</color>
+    <color name="sr_cover_gold_circle">#FFB87B28</color>
     <color name="sr_avatar">#FF3A4528</color>
+
+    <!-- Perfil -->
+    <color name="sr_header_green">#FF16321C</color>
+    <color name="sr_header_green_circle">#FF285530</color>
+    <color name="sr_btn_edit_profile">#FF222824</color>
+    <color name="sr_btn_edit_profile_stroke">#FF363F39</color>
+    <color name="sr_icon_container_green">#FF23381B</color>
 </resources>

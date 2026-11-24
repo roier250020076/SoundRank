@@ -44,6 +44,12 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.SoundRank.Login" />
+        <!-- Perfil: se abre desde la barra de abajo -->
+        <activity
+            android:name=".controlador.ventanas_principales.activityperfil"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SoundRank.Login" />
         <!-- Login hecho como en clase: es la pantalla que abre al correr la app -->
         <activity
             android:name=".controlador.autenticacion.activitylogin"

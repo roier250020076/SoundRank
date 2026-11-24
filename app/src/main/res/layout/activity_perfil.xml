@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sr_background">
+
+    <!-- Contenido principal desplegable -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/barraNavegacion"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_l">
+
+            <!-- Cabecera verde con avatar superpuesto -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="170dp">
+
+                <!-- Fondo verde con círculo curvado -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="135dp"
+                    android:background="@drawable/bg_profile_header" />
+
+                <!-- Botón Editar perfil -->
+                <TextView
+                    android:id="@+id/btnEditarPerfil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="75dp"
+                    android:layout_marginEnd="@dimen/home_padding_horizontal"
+                    android:background="@drawable/bg_button_edit_profile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingStart="18dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/profile_edit_button"
+                    android:textColor="@color/sr_text_primary"
+                    android:textSize="13sp" />
+
+                <!-- Foto de perfil / Avatar circular -->
+                <View
+                    android:id="@+id/ivAvatarPerfil"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginStart="@dimen/home_padding_horizontal"
+                    android:background="@drawable/bg_avatar" />
+            </RelativeLayout>
+
+            <!-- Información del Usuario -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/home_padding_horizontal"
+                android:paddingEnd="@dimen/home_padding_horizontal">
+
+                <TextView
+                    android:id="@+id/tvNombrePerfil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/profile_name"
+                    android:textColor="@color/sr_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTaglinePerfil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/profile_username_tagline"
+                    android:textColor="@color/sr_text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvBioPerfil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/profile_bio"
+                    android:textColor="@color/sr_text_primary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Estadísticas (Reseñas, Listas, Seguidores, Siguiendo) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/home_padding_horizontal"
+                android:paddingEnd="@dimen/home_padding_horizontal">
+
+                <LinearLayout
+                    android:id="@+id/statResenas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_reviews_count"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_reviews_label"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/statListas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_lists_count"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_lists_label"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/statSeguidores"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_followers_count"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_followers_label"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/statSiguiendo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_following_count"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_stat_following_label"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Sección: Favoritos -->
+            <LinearLayout style="@style/SoundRank.Section">
+
+                <TextView
+                    style="@style/SoundRank.Section.Title"
+                    android:text="@string/profile_favorites_title" />
+
+                <TextView
+                    android:id="@+id/tvVerListaFavoritos"
+                    style="@style/SoundRank.Section.Link"
+                    android:text="@string/profile_favorites_link" />
+            </LinearLayout>
+
+            <!-- Carrusel horizontal de portadas de Favoritos -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/home_padding_horizontal"
+                android:paddingEnd="@dimen/home_padding_horizontal"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Álbum 1: DAMN. Kendrick -->
+                    <LinearLayout
+                        android:id="@+id/albumDamn"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_red">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/profile_album_damn" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/profile_artist_kendrick" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Álbum 2: SOS SZA -->
+                    <LinearLayout
+                        android:id="@+id/albumSos"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_purple">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/inicio_album_sos" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/inicio_artist_sza" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Álbum 3: IGOR Tyler -->
+                    <LinearLayout
+                        android:id="@+id/albumIgor"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_gold">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/profile_album_igor" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/profile_artist_tyler" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Álbum 4: Blonde Frank Ocean -->
+                    <LinearLayout
+                        android:id="@+id/albumBlonde"
+                        style="@style/SoundRank.Album">
+
+                        <LinearLayout
+                            style="@style/SoundRank.Album.Cover"
+                            android:background="@drawable/bg_cover_blue">
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverTitle"
+                                android:text="@string/profile_album_blonde" />
+
+                            <TextView
+                                style="@style/SoundRank.Album.CoverArtist"
+                                android:text="@string/profile_artist_frank" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Sección: Mis listas -->
+            <LinearLayout style="@style/SoundRank.Section">
+
+                <TextView
+                    style="@style/SoundRank.Section.Title"
+                    android:text="@string/profile_my_lists_title" />
+
+                <TextView
+                    android:id="@+id/tvVerTodasListas"
+                    style="@style/SoundRank.Section.Link"
+                    android:text="@string/profile_my_lists_link" />
+            </LinearLayout>
+
+            <!-- Lista 1: 10/10 sin discusión -->
+            <LinearLayout
+                android:id="@+id/cardLista1"
+                style="@style/SoundRank.Card"
+                android:layout_marginTop="12dp">
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_list_icon">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_star"
+                        app:tint="@color/sr_accent" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_list_1_title"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_list_1_subtitle"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+
+            </LinearLayout>
+
+            <!-- Lista 2: Para manejar de noche -->
+            <LinearLayout
+                android:id="@+id/cardLista2"
+                style="@style/SoundRank.Card"
+                android:layout_marginTop="12dp">
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_list_icon">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_moon"
+                        app:tint="@color/sr_accent" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_list_2_title"
+                        android:textColor="@color/sr_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/profile_list_2_subtitle"
+                        android:textColor="@color/sr_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barra de navegación inferior compartida -->
+    <include
+        android:id="@+id/barraNavegacion"
+        layout="@layout/include_barra_navegacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
+
+</RelativeLayout>

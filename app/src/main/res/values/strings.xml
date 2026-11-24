@@ -94,4 +94,32 @@
     <string name="feed_artist_charli">Charli xcx</string>
     <string name="feed_rating_brat">8.5/10</string>
     <string name="feed_review_manuel">“No esperaba que me gustara tanto. Súper adictivo.”</string>
+
+    <!-- Perfil -->
+    <string name="profile_name">Rogelio</string>
+    <string name="profile_username_tagline">@rogelio · melómano en proceso</string>
+    <string name="profile_bio">Escucho de todo, pero siempre vuelvo al hip-hop y R&amp;B.</string>
+    <string name="profile_edit_button">Editar perfil</string>
+    <string name="profile_stat_reviews_count">148</string>
+    <string name="profile_stat_reviews_label">Reseñas</string>
+    <string name="profile_stat_lists_count">32</string>
+    <string name="profile_stat_lists_label">Listas</string>
+    <string name="profile_stat_followers_count">286</string>
+    <string name="profile_stat_followers_label">Seguidores</string>
+    <string name="profile_stat_following_count">191</string>
+    <string name="profile_stat_following_label">Siguiendo</string>
+    <string name="profile_favorites_title">Favoritos</string>
+    <string name="profile_favorites_link">Ver lista</string>
+    <string name="profile_my_lists_title">Mis listas</string>
+    <string name="profile_my_lists_link">Ver todas</string>
+    <string name="profile_list_1_title">10/10 sin discusión</string>
+    <string name="profile_list_1_subtitle">18 canciones</string>
+    <string name="profile_list_2_title">Para manejar de noche</string>
+    <string name="profile_list_2_subtitle">27 canciones</string>
+    <string name="profile_album_damn">DAMN.</string>
+    <string name="profile_artist_kendrick">Kendrick</string>
+    <string name="profile_album_igor">IGOR</string>
+    <string name="profile_artist_tyler">Tyler</string>
+    <string name="profile_album_blonde">Blonde</string>
+    <string name="profile_artist_frank">Frank Ocean</string>
 </resources>

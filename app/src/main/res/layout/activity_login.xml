@@ -79,7 +79,7 @@
             android:id="@+id/etUser"
             style="@style/SoundRank.Input"
             android:autofillHints="emailAddress"
-            android:hint="@string/login_hint_user"
+            android:hint=""
             android:imeOptions="actionNext"
             android:inputType="textEmailAddress" />
 
@@ -94,7 +94,7 @@
             android:id="@+id/etPassword"
             style="@style/SoundRank.Input"
             android:autofillHints="password"
-            android:hint="@string/login_hint_password"
+            android:hint=""
             android:imeOptions="actionDone"
             android:inputType="textPassword" />
 
