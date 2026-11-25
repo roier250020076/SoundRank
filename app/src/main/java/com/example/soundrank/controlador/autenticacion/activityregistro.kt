@@ -7,13 +7,13 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 import com.example.soundrank.modelo.database.BaseDatos
 import com.example.soundrank.modelo.entity.User
 
 // Controlador para gestionar la creación de nuevos usuarios
-class activityregistro : ComponentActivity() {
+class activityregistro : AppCompatActivity() {
 
     private lateinit var db: BaseDatos
 

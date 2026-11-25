@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     android:background="@color/sr_background"
     android:fillViewport="true"
-    android:fitsSystemWindows="true"
     android:overScrollMode="never">
 
     <LinearLayout

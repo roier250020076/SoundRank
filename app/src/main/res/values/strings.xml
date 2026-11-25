@@ -122,4 +122,42 @@
     <string name="profile_artist_tyler">Tyler</string>
     <string name="profile_album_blonde">Blonde</string>
     <string name="profile_artist_frank">Frank Ocean</string>
+
+    <!-- Detalle Álbum -->
+    <string name="album_detail_title">GNX</string>
+    <string name="album_detail_subtitle">Kendrick Lamar · 2024 · Hip-Hop</string>
+    <string name="album_detail_rating_score">9.2</string>
+    <string name="album_detail_rating_label">promedio</string>
+    <string name="album_detail_rating_5_stars">★★★★★   78%</string>
+    <string name="album_detail_rating_4_stars">★★★★☆   17%</string>
+    <string name="album_detail_rating_3_stars">★★★☆☆     5%</string>
+    <string name="album_detail_rate_button">Calificar este álbum</string>
+    <string name="album_detail_songs_title">Canciones</string>
+    <string name="album_detail_tracks_count">12 pistas</string>
+    <string name="album_detail_track_1_num">1</string>
+    <string name="album_detail_track_1_title">wacced out murals</string>
+    <string name="album_detail_track_1_duration">5:17</string>
+    <string name="album_detail_track_2_num">2</string>
+    <string name="album_detail_track_2_title">squabble up</string>
+    <string name="album_detail_track_2_duration">2:37</string>
+    <string name="album_detail_track_3_num">3</string>
+    <string name="album_detail_track_3_title">luther (feat. SZA)</string>
+    <string name="album_detail_track_3_duration">2:57</string>
+    <string name="album_detail_track_4_num">4</string>
+    <string name="album_detail_track_4_title">tv off</string>
+    <string name="album_detail_track_4_duration">3:40</string>
+
+    <!-- Calificar -->
+    <string name="rate_title">Calificar</string>
+    <string name="rate_album_tag">Álbum</string>
+    <string name="rate_question_title">¿Qué puntuación le das?</string>
+    <string name="rate_initial_score">9.0</string>
+    <string name="rate_review_title">Escribe una reseña</string>
+    <string name="rate_review_hint">¿Qué te hizo sentir este álbum? ¿Qué destacarías?</string>
+    <string name="rate_review_counter_format">%1$d / 500</string>
+    <string name="rate_tag_favorite">Favorito</string>
+    <string name="rate_tag_recommend">Lo recomiendo</string>
+    <string name="rate_tag_relisten">Reescuchar</string>
+    <string name="rate_publish_button">Publicar reseña</string>
+    <string name="rate_published_toast">¡Reseña publicada con éxito!</string>
 </resources>

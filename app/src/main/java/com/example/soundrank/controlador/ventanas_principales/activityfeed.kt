@@ -6,11 +6,11 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 
 // Controlador de la pantalla de Feed (reseñas de las personas que sigues)
-class activityfeed : ComponentActivity() {
+class activityfeed : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

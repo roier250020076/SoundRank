@@ -6,14 +6,13 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 import com.example.soundrank.controlador.ventanas_principales.activityinicio
 import com.example.soundrank.modelo.database.BaseDatos
 
 // Controlador para gestionar el inicio de sesión de usuarios
-// ComponentActivity: pantalla base que ya viene en el proyecto (no requiere AppCompat)
-class activitylogin : ComponentActivity() {
+class activitylogin : AppCompatActivity() {
 
     private lateinit var db: BaseDatos
 

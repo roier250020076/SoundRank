@@ -50,6 +50,19 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.SoundRank.Login" />
+        <!-- Detalle de Álbum: se abre al presionar un álbum -->
+        <activity
+            android:name=".controlador.ventanas_principales.activitydetallealbum"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SoundRank.Login" />
+        <!-- Calificar: se abre desde el botón "+" de la barra o desde el detalle del álbum -->
+        <activity
+            android:name=".controlador.ventanas_principales.activitycalificar"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SoundRank.Login"
+            android:windowSoftInputMode="adjustResize" />
         <!-- Login hecho como en clase: es la pantalla que abre al correr la app -->
         <activity
             android:name=".controlador.autenticacion.activitylogin"

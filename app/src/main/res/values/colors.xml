@@ -44,4 +44,7 @@
     <color name="sr_btn_edit_profile">#FF222824</color>
     <color name="sr_btn_edit_profile_stroke">#FF363F39</color>
     <color name="sr_icon_container_green">#FF23381B</color>
+
+    <!-- Detalle Álbum -->
+    <color name="sr_gold">#FFD700</color>
 </resources>

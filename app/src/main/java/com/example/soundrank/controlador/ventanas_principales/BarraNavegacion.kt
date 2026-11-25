@@ -37,9 +37,13 @@ object BarraNavegacion {
         activity.findViewById<View>(R.id.navPerfil).setOnClickListener {
             abrir(activity, actual, Pestana.PERFIL, activityperfil::class.java)
         }
+        activity.findViewById<View>(R.id.btnCalificar).setOnClickListener {
+            val intent = Intent(activity, activitycalificar::class.java)
+            activity.startActivity(intent)
+        }
 
         // Estas pantallas todavía no existen
-        val pendientes = listOf(R.id.btnCalificar, R.id.navListas)
+        val pendientes = listOf(R.id.navListas)
         for (id in pendientes) {
             activity.findViewById<View>(id).setOnClickListener {
                 Toast.makeText(activity, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()

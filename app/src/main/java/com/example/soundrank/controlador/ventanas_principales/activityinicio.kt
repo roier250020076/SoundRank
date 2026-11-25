@@ -3,11 +3,11 @@ package com.example.soundrank.controlador.ventanas_principales
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 
 // Controlador de la pantalla de Inicio (la primera que se ve después de iniciar sesión)
-class activityinicio : ComponentActivity() {
+class activityinicio : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -16,13 +16,18 @@ class activityinicio : ComponentActivity() {
         // Barra de abajo: marca "Inicio" como pestaña activa
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.INICIO)
 
+        // Abrir Detalle del Álbum al presionar el álbum GNX
+        findViewById<View>(R.id.albumGnx).setOnClickListener {
+            val intent = android.content.Intent(this, activitydetallealbum::class.java)
+            startActivity(intent)
+        }
+
         // Por ahora estas pantallas todavía no existen:
         // muestran "Próximamente" hasta que se creen sus activities
         val pendientes = listOf(
             R.id.btnBuscar, R.id.barraBusqueda,
             R.id.tvVerTodo, R.id.tvSegunPuntuaciones, R.id.tvAmigos,
-            // Álbumes, canciones y actividad de ejemplo
-            R.id.albumGnx, R.id.albumHitMeHard, R.id.albumSos,
+            R.id.albumHitMeHard, R.id.albumSos,
             R.id.cancionNotLikeUs, R.id.cancionBirds, R.id.actividadSimone
         )
 
