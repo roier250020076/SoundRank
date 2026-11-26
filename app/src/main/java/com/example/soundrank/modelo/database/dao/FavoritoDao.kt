@@ -1,0 +1,28 @@
+package com.example.soundrank.modelo.database.dao
+
+import androidx.room.*
+import com.example.soundrank.modelo.entity.*
+
+@Dao
+interface FavoritoDao : CrudDao<Favorito> {
+    @Query("SELECT * FROM favoritos WHERE id = :id")
+    suspend fun porId(id: Long): Favorito?
+
+    @Query("SELECT * FROM favoritos ORDER BY id")
+    suspend fun todos(): List<Favorito>
+
+    @Query("SELECT * FROM favoritos WHERE usuarioId = :usuarioId ORDER BY creadoEn DESC, id DESC")
+    suspend fun porUsuario(usuarioId: Int): List<Favorito>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favoritos WHERE usuarioId = :usuarioId AND albumId = :albumId)")
+    suspend fun esAlbumFavorito(usuarioId: Int, albumId: String): Boolean
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favoritos WHERE usuarioId = :usuarioId AND cancionId = :cancionId)")
+    suspend fun esCancionFavorita(usuarioId: Int, cancionId: String): Boolean
+
+    @Query("DELETE FROM favoritos WHERE usuarioId = :usuarioId AND albumId = :albumId")
+    suspend fun quitarAlbum(usuarioId: Int, albumId: String): Int
+
+    @Query("DELETE FROM favoritos WHERE usuarioId = :usuarioId AND cancionId = :cancionId")
+    suspend fun quitarCancion(usuarioId: Int, cancionId: String): Int
+}

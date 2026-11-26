@@ -1,0 +1,883 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "149e55f76a0b8d1e2822636b35e7fdd6",
+    "entities": [
+      {
+        "tableName": "usuarios",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nombre` TEXT NOT NULL, `username` TEXT NOT NULL, `email` TEXT NOT NULL, `avatarUrl` TEXT, `biografia` TEXT, `creadoEn` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "username",
+            "columnName": "username",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "avatarUrl",
+            "columnName": "avatarUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "biografia",
+            "columnName": "biografia",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "creadoEn",
+            "columnName": "creadoEn",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_usuarios_username",
+            "unique": true,
+            "columnNames": [
+              "username"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_usuarios_username` ON `${TABLE_NAME}` (`username`)"
+          },
+          {
+            "name": "index_usuarios_email",
+            "unique": true,
+            "columnNames": [
+              "email"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_usuarios_email` ON `${TABLE_NAME}` (`email`)"
+          }
+        ]
+      },
+      {
+        "tableName": "canciones",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`musicBrainzId` TEXT NOT NULL, `titulo` TEXT NOT NULL, `actualizadoEn` INTEGER NOT NULL, `duracionMs` INTEGER, PRIMARY KEY(`musicBrainzId`))",
+        "fields": [
+          {
+            "fieldPath": "musicBrainzId",
+            "columnName": "musicBrainzId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualizadoEn",
+            "columnName": "actualizadoEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "duracionMs",
+            "columnName": "duracionMs",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "musicBrainzId"
+          ]
+        }
+      },
+      {
+        "tableName": "albumes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`musicBrainzId` TEXT NOT NULL, `titulo` TEXT NOT NULL, `actualizadoEn` INTEGER NOT NULL, `fechaLanzamiento` TEXT, `tipo` TEXT, `portadaUrl` TEXT, `releaseSeleccionadoId` TEXT, PRIMARY KEY(`musicBrainzId`))",
+        "fields": [
+          {
+            "fieldPath": "musicBrainzId",
+            "columnName": "musicBrainzId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualizadoEn",
+            "columnName": "actualizadoEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaLanzamiento",
+            "columnName": "fechaLanzamiento",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "portadaUrl",
+            "columnName": "portadaUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "releaseSeleccionadoId",
+            "columnName": "releaseSeleccionadoId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "musicBrainzId"
+          ]
+        }
+      },
+      {
+        "tableName": "artistas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`musicBrainzId` TEXT NOT NULL, `nombre` TEXT NOT NULL, `actualizadoEn` INTEGER NOT NULL, `nombreOrdenacion` TEXT, `tipo` TEXT, `pais` TEXT, `imagenUrl` TEXT, PRIMARY KEY(`musicBrainzId`))",
+        "fields": [
+          {
+            "fieldPath": "musicBrainzId",
+            "columnName": "musicBrainzId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualizadoEn",
+            "columnName": "actualizadoEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreOrdenacion",
+            "columnName": "nombreOrdenacion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pais",
+            "columnName": "pais",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imagenUrl",
+            "columnName": "imagenUrl",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "musicBrainzId"
+          ]
+        }
+      },
+      {
+        "tableName": "resenas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `usuarioId` INTEGER NOT NULL, `puntuacion` INTEGER NOT NULL, `creadaEn` INTEGER NOT NULL, `actualizadaEn` INTEGER NOT NULL, `cancionId` TEXT, `albumId` TEXT, `texto` TEXT, `recomienda` INTEGER NOT NULL, `quiereReescuchar` INTEGER NOT NULL, FOREIGN KEY(`usuarioId`) REFERENCES `usuarios`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`cancionId`) REFERENCES `canciones`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`albumId`) REFERENCES `albumes`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuarioId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "puntuacion",
+            "columnName": "puntuacion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creadaEn",
+            "columnName": "creadaEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualizadaEn",
+            "columnName": "actualizadaEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cancionId",
+            "columnName": "cancionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "albumId",
+            "columnName": "albumId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "texto",
+            "columnName": "texto",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "recomienda",
+            "columnName": "recomienda",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quiereReescuchar",
+            "columnName": "quiereReescuchar",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_resenas_usuarioId_cancionId",
+            "unique": true,
+            "columnNames": [
+              "usuarioId",
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_resenas_usuarioId_cancionId` ON `${TABLE_NAME}` (`usuarioId`, `cancionId`)"
+          },
+          {
+            "name": "index_resenas_usuarioId_albumId",
+            "unique": true,
+            "columnNames": [
+              "usuarioId",
+              "albumId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_resenas_usuarioId_albumId` ON `${TABLE_NAME}` (`usuarioId`, `albumId`)"
+          },
+          {
+            "name": "index_resenas_cancionId",
+            "unique": false,
+            "columnNames": [
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_resenas_cancionId` ON `${TABLE_NAME}` (`cancionId`)"
+          },
+          {
+            "name": "index_resenas_albumId",
+            "unique": false,
+            "columnNames": [
+              "albumId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_resenas_albumId` ON `${TABLE_NAME}` (`albumId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "usuarios",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "usuarioId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "canciones",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cancionId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          },
+          {
+            "table": "albumes",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "albumId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "favoritos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `usuarioId` INTEGER NOT NULL, `creadoEn` INTEGER NOT NULL, `cancionId` TEXT, `albumId` TEXT, FOREIGN KEY(`usuarioId`) REFERENCES `usuarios`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`cancionId`) REFERENCES `canciones`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`albumId`) REFERENCES `albumes`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuarioId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creadoEn",
+            "columnName": "creadoEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cancionId",
+            "columnName": "cancionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "albumId",
+            "columnName": "albumId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_favoritos_usuarioId_cancionId",
+            "unique": true,
+            "columnNames": [
+              "usuarioId",
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_favoritos_usuarioId_cancionId` ON `${TABLE_NAME}` (`usuarioId`, `cancionId`)"
+          },
+          {
+            "name": "index_favoritos_usuarioId_albumId",
+            "unique": true,
+            "columnNames": [
+              "usuarioId",
+              "albumId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_favoritos_usuarioId_albumId` ON `${TABLE_NAME}` (`usuarioId`, `albumId`)"
+          },
+          {
+            "name": "index_favoritos_cancionId",
+            "unique": false,
+            "columnNames": [
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_favoritos_cancionId` ON `${TABLE_NAME}` (`cancionId`)"
+          },
+          {
+            "name": "index_favoritos_albumId",
+            "unique": false,
+            "columnNames": [
+              "albumId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_favoritos_albumId` ON `${TABLE_NAME}` (`albumId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "usuarios",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "usuarioId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "canciones",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cancionId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          },
+          {
+            "table": "albumes",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "albumId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "listas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `usuarioId` INTEGER NOT NULL, `nombre` TEXT NOT NULL, `creadaEn` INTEGER NOT NULL, `actualizadaEn` INTEGER NOT NULL, `descripcion` TEXT, `portadaUrl` TEXT, FOREIGN KEY(`usuarioId`) REFERENCES `usuarios`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuarioId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creadaEn",
+            "columnName": "creadaEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualizadaEn",
+            "columnName": "actualizadaEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descripcion",
+            "columnName": "descripcion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "portadaUrl",
+            "columnName": "portadaUrl",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_listas_usuarioId",
+            "unique": false,
+            "columnNames": [
+              "usuarioId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_listas_usuarioId` ON `${TABLE_NAME}` (`usuarioId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "usuarios",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "usuarioId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "album_cancion",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`albumId` TEXT NOT NULL, `releaseId` TEXT NOT NULL, `numeroDisco` INTEGER NOT NULL, `posicion` INTEGER NOT NULL, `cancionId` TEXT NOT NULL, `tituloPista` TEXT NOT NULL, `duracionMs` INTEGER, PRIMARY KEY(`albumId`, `releaseId`, `numeroDisco`, `posicion`), FOREIGN KEY(`albumId`) REFERENCES `albumes`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`cancionId`) REFERENCES `canciones`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "albumId",
+            "columnName": "albumId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "releaseId",
+            "columnName": "releaseId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroDisco",
+            "columnName": "numeroDisco",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posicion",
+            "columnName": "posicion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cancionId",
+            "columnName": "cancionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tituloPista",
+            "columnName": "tituloPista",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "duracionMs",
+            "columnName": "duracionMs",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "albumId",
+            "releaseId",
+            "numeroDisco",
+            "posicion"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_album_cancion_cancionId",
+            "unique": false,
+            "columnNames": [
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_album_cancion_cancionId` ON `${TABLE_NAME}` (`cancionId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "albumes",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "albumId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          },
+          {
+            "table": "canciones",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cancionId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "album_artista",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`albumId` TEXT NOT NULL, `artistaId` TEXT NOT NULL, `ordenCredito` INTEGER NOT NULL, `nombreAcreditado` TEXT NOT NULL, `separador` TEXT NOT NULL, PRIMARY KEY(`albumId`, `ordenCredito`), FOREIGN KEY(`albumId`) REFERENCES `albumes`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`artistaId`) REFERENCES `artistas`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "albumId",
+            "columnName": "albumId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artistaId",
+            "columnName": "artistaId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordenCredito",
+            "columnName": "ordenCredito",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreAcreditado",
+            "columnName": "nombreAcreditado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "separador",
+            "columnName": "separador",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "albumId",
+            "ordenCredito"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_album_artista_artistaId",
+            "unique": false,
+            "columnNames": [
+              "artistaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_album_artista_artistaId` ON `${TABLE_NAME}` (`artistaId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "albumes",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "albumId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          },
+          {
+            "table": "artistas",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "artistaId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cancion_artista",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cancionId` TEXT NOT NULL, `artistaId` TEXT NOT NULL, `ordenCredito` INTEGER NOT NULL, `nombreAcreditado` TEXT NOT NULL, `separador` TEXT NOT NULL, PRIMARY KEY(`cancionId`, `ordenCredito`), FOREIGN KEY(`cancionId`) REFERENCES `canciones`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`artistaId`) REFERENCES `artistas`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "cancionId",
+            "columnName": "cancionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artistaId",
+            "columnName": "artistaId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordenCredito",
+            "columnName": "ordenCredito",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreAcreditado",
+            "columnName": "nombreAcreditado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "separador",
+            "columnName": "separador",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cancionId",
+            "ordenCredito"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cancion_artista_artistaId",
+            "unique": false,
+            "columnNames": [
+              "artistaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cancion_artista_artistaId` ON `${TABLE_NAME}` (`artistaId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "canciones",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cancionId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          },
+          {
+            "table": "artistas",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "artistaId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "lista_cancion",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`listaId` INTEGER NOT NULL, `cancionId` TEXT NOT NULL, `posicion` INTEGER NOT NULL, `agregadaEn` INTEGER NOT NULL, PRIMARY KEY(`listaId`, `cancionId`), FOREIGN KEY(`listaId`) REFERENCES `listas`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`cancionId`) REFERENCES `canciones`(`musicBrainzId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "listaId",
+            "columnName": "listaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cancionId",
+            "columnName": "cancionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posicion",
+            "columnName": "posicion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agregadaEn",
+            "columnName": "agregadaEn",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "listaId",
+            "cancionId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lista_cancion_cancionId",
+            "unique": false,
+            "columnNames": [
+              "cancionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lista_cancion_cancionId` ON `${TABLE_NAME}` (`cancionId`)"
+          },
+          {
+            "name": "index_lista_cancion_listaId_posicion",
+            "unique": true,
+            "columnNames": [
+              "listaId",
+              "posicion"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_lista_cancion_listaId_posicion` ON `${TABLE_NAME}` (`listaId`, `posicion`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "listas",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "listaId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "canciones",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cancionId"
+            ],
+            "referencedColumns": [
+              "musicBrainzId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '149e55f76a0b8d1e2822636b35e7fdd6')"
+    ]
+  }
+}
