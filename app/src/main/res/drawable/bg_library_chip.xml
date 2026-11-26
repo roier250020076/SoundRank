@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La píldora mide 32dp; su área táctil conserva los 48dp del botón. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/bg_chip"
+    android:insetTop="8dp"
+    android:insetBottom="8dp" />

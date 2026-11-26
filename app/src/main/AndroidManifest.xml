@@ -50,6 +50,12 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.SoundRank.Login" />
+        <!-- Biblioteca: se abre desde Listas en la barra inferior. -->
+        <activity
+            android:name=".controlador.ventanas_principales.activitybiblioteca"
+            android:exported="true"
+            android:label="@string/library_title"
+            android:theme="@style/Theme.SoundRank.Login" />
         <!-- Detalle de Álbum: se abre al presionar un álbum -->
         <activity
             android:name=".controlador.ventanas_principales.activitydetallealbum"

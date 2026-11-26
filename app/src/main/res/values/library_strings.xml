@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Tu biblioteca</string>
+    <string name="library_filter_favorites">Favoritos</string>
+    <string name="library_filter_lists">Mis listas</string>
+    <string name="library_filter_saved">Guardado</string>
+    <string name="library_albums_title">Álbumes favoritos</string>
+    <string name="library_see_all">Ver todos</string>
+    <string name="library_songs_title">Canciones favoritas</string>
+    <string name="library_songs_count">32 canciones</string>
+    <string name="library_new_list">+ Nueva</string>
+    <string name="library_create_list">Crear una lista</string>
+    <string name="library_album_damn">DAMN.</string>
+    <string name="library_album_sos">SOS</string>
+    <string name="library_album_blonde">Blonde</string>
+    <string name="library_album_igor">IGOR</string>
+    <string name="library_artist_kendrick">Kendrick Lamar</string>
+    <string name="library_artist_sza">SZA</string>
+    <string name="library_artist_frank">Frank Ocean</string>
+    <string name="library_artist_tyler">Tyler</string>
+    <string name="library_song_luther">luther</string>
+    <string name="library_song_luther_artist">Kendrick Lamar &amp; SZA</string>
+    <string name="library_song_night">NIGHTS LIKE THIS</string>
+    <string name="library_song_night_artist">The Kid LAROI</string>
+    <string name="library_song_birds">BIRDS OF A FEATHER</string>
+    <string name="library_song_birds_artist">Billie Eilish</string>
+    <string name="library_cover_luther">lut\nher</string>
+    <string name="library_cover_night">NIG\nHTS</string>
+    <string name="library_cover_birds">BIRDS</string>
+    <string name="library_cover_album_luther">GNX</string>
+    <string name="library_cover_album_night">THE KID LAROI</string>
+    <string name="library_cover_album_birds">OF A FEATHER</string>
+    <string name="library_mark_favorite">Marcar %1$s como favorito</string>
+    <string name="library_unmark_favorite">Desmarcar %1$s como favorito</string>
+    <string name="library_preview_message">Esta biblioteca usa datos de ejemplo. La conexión con tus datos se añadirá más adelante.</string>
+    <string name="library_create_preview">La creación de listas se conectará a tu biblioteca más adelante.</string>
+    <string name="library_saved_empty_title">Todavía no hay elementos guardados</string>
+    <string name="library_saved_empty_body">Aquí aparecerán los álbumes y canciones que guardes para después.</string>
+</resources>

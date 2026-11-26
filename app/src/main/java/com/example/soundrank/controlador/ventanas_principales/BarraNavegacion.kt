@@ -6,7 +6,6 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import com.example.soundrank.R
 
 // Barra de navegación inferior compartida por las ventanas principales.
@@ -37,17 +36,12 @@ object BarraNavegacion {
         activity.findViewById<View>(R.id.navPerfil).setOnClickListener {
             abrir(activity, actual, Pestana.PERFIL, activityperfil::class.java)
         }
+        activity.findViewById<View>(R.id.navListas).setOnClickListener {
+            abrir(activity, actual, Pestana.LISTAS, activitybiblioteca::class.java)
+        }
         activity.findViewById<View>(R.id.btnCalificar).setOnClickListener {
             val intent = Intent(activity, activitycalificar::class.java)
             activity.startActivity(intent)
-        }
-
-        // Estas pantallas todavía no existen
-        val pendientes = listOf(R.id.navListas)
-        for (id in pendientes) {
-            activity.findViewById<View>(id).setOnClickListener {
-                Toast.makeText(activity, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
-            }
         }
     }
 
