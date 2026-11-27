@@ -15,7 +15,7 @@ class ContenidoAdapter(private val pulsar: (FilaContenido)->Unit): RecyclerView.
         v.findViewById<TextView>(R.id.tvFilaTitulo).text=f.contenido.titulo
         v.findViewById<TextView>(R.id.tvFilaArtista).text=f.contenido.artista
         v.findViewById<TextView>(R.id.tvFilaDetalle).text=f.detalle
-        v.findViewById<ImageView>(R.id.ivFilaPortada).load(f.contenido.portada) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
+        com.example.soundrank.herramientas.Portadas.cargar(v.findViewById(R.id.ivFilaPortada),f.contenido.portada)
         v.setOnClickListener { pulsar(f) }
     }
     class Holder(view: View):RecyclerView.ViewHolder(view)

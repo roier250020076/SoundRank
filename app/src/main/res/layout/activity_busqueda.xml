@@ -218,4 +218,5 @@
         android:textColor="@color/sr_text_secondary"
         android:textSize="12sp"
         android:visibility="gone" />
+<Button android:id="@+id/btnReintentarParcial" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inicio_reintentar" android:visibility="gone" />
 </LinearLayout>

@@ -37,6 +37,8 @@ class activitybusqueda : AppCompatActivity() {
     private val adapter = BusquedaAdapter { if (it.tipo != TipoResultado.ARTISTA) ContenidoNavegacion.abrir(this,it.id,it.tipo == TipoResultado.CANCION) }
     private var filtro: TipoResultado? = null
     private var resultados = emptyList<ResultadoBusqueda>()
+    private var fallos=emptySet<TipoResultado>()
+    private var completada=false
     private var reintento = 0
     private val solicitudes = MutableStateFlow(0)
 
@@ -75,6 +77,7 @@ class activitybusqueda : AppCompatActivity() {
         }
         pintarFiltros()
         findViewById<View>(R.id.btnReintentarBusqueda).setOnClickListener { solicitudes.value = ++reintento }
+        findViewById<View>(R.id.btnReintentarParcial).setOnClickListener { solicitudes.value = ++reintento }
         val musica = MusicaRepository(SoundRankDatabase.obtenerInstancia(applicationContext))
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -82,19 +85,25 @@ class activitybusqueda : AppCompatActivity() {
                     consulta.flatMapLatest { texto ->
                         flow {
                             resultados = emptyList()
+                            fallos=emptySet()
+                            completada=false
+                            findViewById<View>(R.id.btnReintentarParcial).isVisible=false
                             if (texto.isBlank()) {
                                 estado(R.string.busqueda_inicial_titulo, R.string.busqueda_inicial_descripcion)
                             } else {
                                 estado(cargando = true)
                                 delay(600)
-                                emit(musica.buscarRemoto(texto))
+                                musica.observarBusquedaRemota(texto).collect { emit(it) }
                             }
                         }.catch { error ->
                             Log.e("SoundRankBusqueda", "Error al consultar catálogo", error)
                             estado(R.string.busqueda_error_titulo, R.string.busqueda_error_descripcion, error = true)
                         }
                     }.collect {
-                        resultados = it
+                        estado(R.string.busqueda_vacia_titulo,R.string.busqueda_vacia_descripcion)
+                        resultados = it.resultados
+                        fallos=it.fallos
+                        completada=it.completada
                         findViewById<View>(R.id.progresoBusqueda).isVisible = false
                         mostrarResultados()
                     }
@@ -122,17 +131,35 @@ class activitybusqueda : AppCompatActivity() {
     private fun mostrarResultados() {
         if (consulta.value.isBlank() || findViewById<View>(R.id.progresoBusqueda).isVisible ||
             findViewById<View>(R.id.btnReintentarBusqueda).isVisible) return
+        if(resultados.isEmpty() && !completada) { estado(cargando=true); return }
+        if(resultados.isEmpty() && fallos.isNotEmpty()) {
+            estado(R.string.busqueda_error_titulo,R.string.busqueda_error_descripcion,error=true)
+            return
+        }
         val visibles = resultados.filter { filtro == null || it.tipo == filtro }
         estado(R.string.busqueda_vacia_titulo, R.string.busqueda_vacia_descripcion)
         adapter.submitList(visibles)
         findViewById<View>(R.id.rvBusqueda).isVisible = visibles.isNotEmpty()
         findViewById<View>(R.id.panelEstadoBusqueda).isVisible = visibles.isEmpty()
+        if(visibles.isEmpty() && filtro in fallos) {
+            findViewById<TextView>(R.id.tvEstadoBusquedaTitulo).setText(R.string.busqueda_error_titulo)
+            findViewById<TextView>(R.id.tvEstadoBusquedaDescripcion).setText(R.string.busqueda_error_descripcion)
+        }
         findViewById<TextView>(R.id.tvConteoBusqueda).text = resources.getQuantityString(
             R.plurals.busqueda_numero_resultados, visibles.size, visibles.size
         )
         findViewById<TextView>(R.id.tvLimiteBusqueda).apply {
             isVisible = resultados.groupingBy { it.tipo }.eachCount().values.any { it >= LIMITE }
-            text = getString(R.string.busqueda_limite, LIMITE)
+            if(fallos.isNotEmpty()) {
+                isVisible=true
+                val nombres=fallos.joinToString(", ") { getString(when(it) {
+                    TipoResultado.CANCION -> R.string.busqueda_canciones
+                    TipoResultado.ALBUM -> R.string.busqueda_albumes
+                    TipoResultado.ARTISTA -> R.string.busqueda_artistas
+                }) }
+                text=getString(R.string.busqueda_parcial,nombres)
+            } else text = getString(R.string.busqueda_limite, LIMITE)
+            this@activitybusqueda.findViewById<View>(R.id.btnReintentarParcial).isVisible=fallos.isNotEmpty() && completada
         }
     }
 

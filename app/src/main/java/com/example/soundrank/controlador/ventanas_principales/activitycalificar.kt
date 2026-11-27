@@ -37,6 +37,11 @@ class activitycalificar : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calificar)
 
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.calificarRoot)) { view,insets ->
+            val areas=insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.ime())
+            view.setPadding(areas.left,areas.top,areas.right,areas.bottom)
+            insets
+        }
         // Configurar la barra de navegación inferior
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.INICIO)
 
@@ -107,7 +112,7 @@ class activitycalificar : AppCompatActivity() {
                 findViewById<TextView>(R.id.tvCalificarContenido).text=c.titulo
                 findViewById<TextView>(R.id.tvCalificarArtista).text=c.artista
                 findViewById<TextView>(R.id.tvCalificarTipo).setText(if(cancion) R.string.busqueda_tipo_cancion else R.string.busqueda_tipo_album)
-                findViewById<ImageView>(R.id.ivCalificarPortada).load(c.portada) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
+                com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivCalificarPortada),c.portada)
                 val propia=repo.propia(id,cancion)
                 if(saved == null) {
                     sbRating.progress=propia?.puntuacion ?: 0

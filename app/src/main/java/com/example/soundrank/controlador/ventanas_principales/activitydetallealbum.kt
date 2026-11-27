@@ -53,7 +53,7 @@ class activitydetallealbum : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDetalleTitulo).text=c.titulo
         findViewById<TextView>(R.id.tvDetalleArtista).text=c.artista
         findViewById<TextView>(R.id.tvDetalleMetadata).text=c.metadata
-        findViewById<ImageView>(R.id.ivDetallePortada).load(c.portada) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
+        com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivDetallePortada),c.portada)
         val promedio=repo.promedio(mbid,cancion)
         findViewById<TextView>(R.id.tvDetallePromedio).text=getString(R.string.mb_promedio,promedio?.let { "%.1f/10".format(it) } ?: getString(R.string.mb_sin_puntos))
         val propia=repo.propia(mbid,cancion)

@@ -3,26 +3,23 @@ package com.example.soundrank.modelo.repository
 import com.example.soundrank.modelo.remoto.*
 import com.example.soundrank.modelo.entity.*
 import com.google.gson.JsonObject
+import kotlinx.coroutines.flow.last
 
 /** Solo metadatos musicales; nunca importa puntuaciones externas. */
 class CatalogoRemoto(private val local: MusicaRepository) {
-    private val cache = linkedMapOf<String, Pair<Long, List<ResultadoBusqueda>>>()
     private suspend fun buscar(tipo: String, query: String, limit: Int = 15) = MusicBrainz.solicitar {
         MusicBrainz.api.buscar(tipo, mapOf("query" to query, "fmt" to "json", "limit" to limit.toString()))
     }
-    suspend fun buscar(texto: String): List<ResultadoBusqueda> {
-        synchronized(cache) { cache[texto]?.takeIf { System.currentTimeMillis() - it.first < 300000 }?.let { return it.second } }
-        val literal = texto.filter { it.isLetterOrDigit() || it.isWhitespace() }.trim()
-        if (literal.isEmpty()) return emptyList()
-        val q = "\"$literal\""
-        val canciones = buscar("recording", "recording:$q OR artist:$q").lista("recordings")
-        val albumes = buscar("release-group", "releasegroup:$q OR artist:$q").lista("release-groups")
-        val artistas = buscar("artist", "artist:$q").lista("artists")
-        val resultados = canciones.map { ResultadoBusqueda(it.texto("id")!!, it.texto("title").orEmpty(), creditos(it), TipoResultado.CANCION) } +
-            albumes.map { ResultadoBusqueda(it.texto("id")!!, it.texto("title").orEmpty(), creditos(it), TipoResultado.ALBUM) } +
-            artistas.map { ResultadoBusqueda(it.texto("id")!!, it.texto("name").orEmpty(), it.texto("country"), TipoResultado.ARTISTA) }
-        synchronized(cache) { if (cache.size >= 20) cache.remove(cache.keys.first()); cache[texto] = System.currentTimeMillis() to resultados }
-        return resultados
+    private val busqueda=BusquedaParcial { endpoint,query ->
+        try {
+            buscar(endpoint,query).also { android.util.Log.d("SoundRankMB","$endpoint elementos="+it.lista(if(endpoint=="release-group") "release-groups" else if(endpoint=="artist") "artists" else "recordings").size) }
+        } catch(e: kotlinx.coroutines.CancellationException) { throw e }
+        catch(e: Exception) { android.util.Log.e("SoundRankMB","Falló $endpoint",e); throw e }
+    }
+    fun observarBusqueda(texto: String)=busqueda.observar(texto)
+    suspend fun buscar(texto: String)=observarBusqueda(texto).last().let {
+        if(it.fallos.isNotEmpty()) error("MusicBrainz no pudo completar todas las categorías")
+        it.resultados
     }
     suspend fun tendencias(): List<ResultadoBusqueda> = buscar("release-group", "primarytype:album", 3)
         .lista("release-groups").map { ResultadoBusqueda(it.texto("id")!!, it.texto("title").orEmpty(), creditos(it), TipoResultado.ALBUM) }

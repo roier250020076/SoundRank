@@ -31,7 +31,7 @@ class AlbumAdapter(private val alPulsar: (AlbumResumen) -> Unit) :
 
         fun bind(item: AlbumResumen, alPulsar: (AlbumResumen) -> Unit) {
 
-            itemView.findViewById<ImageView>(R.id.ivAlbumReal)?.load(item.album.portadaUrl) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
+            com.example.soundrank.herramientas.Portadas.cargar(itemView.findViewById(R.id.ivAlbumReal),item.album.portadaUrl)
             titulo.text = item.album.titulo
             artistas.text = item.artistas?.takeIf { it.isNotBlank() }
                 ?: itemView.context.getString(R.string.inicio_sin_artista)

@@ -25,4 +25,5 @@
         <item quantity="one">%d resultado</item>
         <item quantity="other">%d resultados</item>
     </plurals>
+<string name="busqueda_parcial">Resultados parciales. No se pudo cargar: %1$s. Puedes reintentar.</string>
 </resources>

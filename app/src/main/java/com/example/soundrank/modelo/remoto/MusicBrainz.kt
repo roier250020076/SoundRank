@@ -18,7 +18,10 @@ interface MusicBrainzApi {
 object MusicBrainz {
     const val USER_AGENT = "SoundRank/1.0 (https://github.com/roier250020076/SoundRank)"
     val cliente = OkHttpClient.Builder().addInterceptor { chain ->
-        chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
+        val request=chain.request().newBuilder().header("User-Agent", USER_AGENT).header("Accept","application/json").build()
+        android.util.Log.d("SoundRankMB", "GET " + request.url)
+        try { chain.proceed(request).also { android.util.Log.d("SoundRankMB", "HTTP " + it.code + " " + request.url) } }
+        catch(e: java.io.IOException) { android.util.Log.e("SoundRankMB", "Conexión: " + request.url,e); throw e }
     }.connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(25, java.util.concurrent.TimeUnit.SECONDS).build()
     val api: MusicBrainzApi = Retrofit.Builder().baseUrl("https://musicbrainz.org/ws/2/")

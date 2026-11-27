@@ -12,6 +12,7 @@ import java.util.Locale
 /** Catálogo local con metadatos remotos bajo demanda. */
 class MusicaRepository(private val db: SoundRankDatabase) {
     private val remoto by lazy { CatalogoRemoto(this) }
+    fun observarBusquedaRemota(texto: String) = remoto.observarBusqueda(texto)
     suspend fun buscarRemoto(texto: String) = remoto.buscar(texto)
     suspend fun tendencias() = remoto.tendencias()
     suspend fun relacionado(id: String) = db.albumDao().relacionado(id)
