@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.content.Intent
 import android.util.Log
 import android.view.View
-import android.widget.Button
+
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -15,12 +15,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.soundrank.R
 import com.example.soundrank.controlador.ventanas_principales.adapter.*
-import com.example.soundrank.herramientas.DatosPruebaInicio
+
 import com.example.soundrank.modelo.database.SoundRankDatabase
 import com.example.soundrank.modelo.database.relaciones.*
 import com.example.soundrank.modelo.repository.MusicaRepository
 import com.example.soundrank.modelo.repository.ResenaRepository
-import kotlinx.coroutines.CancellationException
+
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
@@ -60,7 +60,7 @@ class activityinicio : AppCompatActivity() {
             }
         }
         findViewById<View>(R.id.btnReintentarInicio).setOnClickListener { observarInicio() }
-        configurarPruebaLocal()
+
         observarInicio()
     }
 
@@ -112,28 +112,6 @@ class activityinicio : AppCompatActivity() {
     private fun mostrarSeccion(listaId: Int, vacioId: Int, vacia: Boolean) {
         findViewById<View>(listaId).isVisible = !vacia
         findViewById<View>(vacioId).isVisible = vacia
-    }
-
-    private fun configurarPruebaLocal() {
-        findViewById<View>(R.id.panelPruebaInicio).isVisible = DatosPruebaInicio.disponibles(this)
-        val boton = findViewById<Button>(R.id.btnCargarPruebaInicio)
-        boton.setOnClickListener {
-            lifecycleScope.launch {
-                boton.isEnabled = false
-                try {
-                    DatosPruebaInicio.cargar(applicationContext, db)
-                    Toast.makeText(this@activityinicio, R.string.inicio_prueba_cargada, Toast.LENGTH_SHORT).show()
-                    // No rellenamos adapters aquí: los Flow de Room notifican los cambios.
-                } catch (cancelacion: CancellationException) {
-                    throw cancelacion
-                } catch (error: Exception) {
-                    Log.e("SoundRankInicio", "Error al insertar muestras locales", error)
-                    Toast.makeText(this@activityinicio, R.string.inicio_prueba_error, Toast.LENGTH_LONG).show()
-                } finally {
-                    boton.isEnabled = true
-                }
-            }
-        }
     }
 
     private fun detallePendiente(titulo: String) {

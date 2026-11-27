@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editar_perfil_titulo">Editar perfil</string>
+    <string name="editar_perfil_nombre">Nombre para mostrar</string>
+    <string name="editar_perfil_nombre_hint">Cómo quieres aparecer</string>
+    <string name="editar_perfil_bio">Biografía</string>
+    <string name="editar_perfil_bio_hint">Cuéntanos sobre tus gustos musicales</string>
+    <string name="editar_perfil_usuario">El nombre para mostrar solo cambia cómo apareces en tu perfil. Tu nombre registrado y tu usuario de acceso se mantienen.</string>
+    <string name="editar_perfil_avatar">Avatar del perfil</string>
+    <string name="editar_perfil_guardar">Guardar cambios</string>
+    <string name="editar_perfil_cancelar">Cancelar</string>
+    <string name="editar_perfil_nombre_error">Escribe un nombre</string>
+    <string name="editar_perfil_guardado">Perfil guardado</string>
+    <string name="editar_perfil_error">No se pudo guardar. Inténtalo de nuevo.</string>
+    <string name="editar_perfil_descartar">¿Salir sin guardar los cambios?</string>
+    <string name="editar_perfil_salir">Descartar cambios</string>
+    <string name="editar_perfil_seguir">Seguir editando</string>
+    <string name="perfil_usuario_formato">\@%1$s</string>
+</resources>

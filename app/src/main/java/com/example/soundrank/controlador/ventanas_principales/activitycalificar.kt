@@ -10,7 +10,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
-import android.widget.Toast
+
 import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 import java.util.Locale
@@ -60,7 +60,7 @@ class activitycalificar : AppCompatActivity() {
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
-        actualizarPuntuacion(sbRating.progress)
+        tvRatingScore.setText(R.string.inicio_puntuacion_vacia)
 
         // 4. Contador de caracteres para la reseña
         etResena.addTextChangedListener(object : TextWatcher {
@@ -85,11 +85,6 @@ class activitycalificar : AppCompatActivity() {
             }
         }
 
-        // 6. Botón "Publicar reseña"
-        findViewById<View>(R.id.btnPublicarResena).setOnClickListener {
-            Toast.makeText(this, R.string.rate_published_toast, Toast.LENGTH_SHORT).show()
-            finish()
-        }
     }
 
     private fun crearEstrellas() {

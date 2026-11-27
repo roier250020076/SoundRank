@@ -18,9 +18,6 @@
     <string name="inicio_resena_detalle">%1$.1f/10 · %2$s</string>
     <string name="inicio_error_local">No se pudieron cargar los datos locales.</string>
     <string name="inicio_reintentar">Reintentar</string>
-    <string name="inicio_cargar_prueba">Cargar prueba local</string>
-    <string name="inicio_prueba_aviso">Prueba local: estos registros son sintéticos y no pertenecen a tu cuenta.</string>
-    <string name="inicio_prueba_cargada">Registros de prueba guardados en Room.</string>
-    <string name="inicio_prueba_error">No se pudieron guardar los registros de prueba.</string>
+
     <string name="inicio_detalle_pendiente">Seleccionaste “%1$s”. Su detalle todavía no está conectado a los datos locales.</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perfil_conteo_vacio">0</string>
+    <string name="perfil_favoritos_vacios">Todavía no tienes favoritos.</string>
+    <string name="perfil_listas_vacias">Todavía no tienes listas.</string>
+</resources>

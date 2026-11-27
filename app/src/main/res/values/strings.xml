@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SoundRank</string>
 
@@ -8,11 +9,11 @@
     <string name="register_logo_letter">S</string>
     <string name="register_logo_description">Logo de SoundRank</string>
     <string name="register_label_name">Nombre</string>
-    <string name="register_hint_name">Rogelio</string>
+    <string name="register_hint_name">Tu nombre</string>
     <string name="register_label_username">Nombre de usuario</string>
-    <string name="register_hint_username">@rogelio</string>
+    <string name="register_hint_username">Tu nombre de usuario</string>
     <string name="register_label_email">Correo</string>
-    <string name="register_hint_email">rogelio@email.com</string>
+    <string name="register_hint_email">Tu correo electrónico</string>
     <string name="register_label_password">Contraseña</string>
     <string name="register_hint_password">••••••••••••</string>
     <string name="register_label_confirm_password">Confirmar contraseña</string>
@@ -21,13 +22,12 @@
     <string name="register_have_account">¿Ya tienes cuenta?</string>
     <string name="register_login">Inicia sesión</string>
 
-
     <!-- Login -->
     <string name="login_logo_letter">S</string>
     <string name="login_logo_description">Logo de SoundRank</string>
     <string name="login_tagline">Tu música. Tu criterio.</string>
     <string name="login_label_user">Correo o usuario</string>
-    <string name="login_hint_user">rogelio@email.com</string>
+    <string name="login_hint_user">Tu correo o usuario</string>
     <string name="login_label_password">Contraseña</string>
     <string name="login_hint_password">••••••••••••</string>
     <string name="login_button">Iniciar sesión</string>
@@ -58,20 +58,6 @@
     <string name="inicio_nav_lists">Listas</string>
     <string name="inicio_nav_profile">Perfil</string>
 
-    <!-- Inicio: datos de ejemplo (después vendrán de la base de datos) -->
-    <string name="inicio_album_gnx">GNX</string>
-    <string name="inicio_album_hit_me_hard">HIT ME HARD</string>
-    <string name="inicio_album_sos">SOS</string>
-    <string name="inicio_artist_kendrick">Kendrick Lamar</string>
-    <string name="inicio_artist_billie">Billie Eilish</string>
-    <string name="inicio_artist_sza">SZA</string>
-    <string name="inicio_song_not_like_us">Not Like Us</string>
-    <string name="inicio_song_birds">Birds of a Feather</string>
-    <string name="inicio_rating_not_like_us">9.4/10</string>
-    <string name="inicio_rating_birds">9.1/10</string>
-    <string name="inicio_activity_text">Simone calificó “Die With A Smile”</string>
-    <string name="inicio_activity_detail">9/10 · hace 18 min</string>
-
     <!-- Feed -->
     <string name="feed_title">Feed</string>
     <string name="feed_following">Siguiendo</string>
@@ -81,77 +67,34 @@
     <string name="feed_like">Me gusta</string>
     <string name="feed_comments">Comentarios</string>
 
-    <!-- Feed: datos de ejemplo (después vendrán de la base de datos) -->
-    <string name="feed_user_simone">Simone</string>
-    <string name="feed_time_simone">hace 12 min</string>
-    <string name="feed_album_chromakopia">Chromakopia</string>
-    <string name="feed_artist_tyler">Tyler, The Creator</string>
-    <string name="feed_rating_chromakopia">9.0/10</string>
-    <string name="feed_review_simone">“Producción increíble; cada canción tiene personalidad.”</string>
-    <string name="feed_user_manuel">Manuel</string>
-    <string name="feed_time_manuel">hace 36 min</string>
-    <string name="feed_album_brat">BRAT</string>
-    <string name="feed_artist_charli">Charli xcx</string>
-    <string name="feed_rating_brat">8.5/10</string>
-    <string name="feed_review_manuel">“No esperaba que me gustara tanto. Súper adictivo.”</string>
-
     <!-- Perfil -->
-    <string name="profile_name">Rogelio</string>
-    <string name="profile_username_tagline">@rogelio · melómano en proceso</string>
-    <string name="profile_bio">Escucho de todo, pero siempre vuelvo al hip-hop y R&amp;B.</string>
+
     <string name="profile_edit_button">Editar perfil</string>
-    <string name="profile_stat_reviews_count">148</string>
+
     <string name="profile_stat_reviews_label">Reseñas</string>
-    <string name="profile_stat_lists_count">32</string>
+
     <string name="profile_stat_lists_label">Listas</string>
-    <string name="profile_stat_followers_count">286</string>
+
     <string name="profile_stat_followers_label">Seguidores</string>
-    <string name="profile_stat_following_count">191</string>
+
     <string name="profile_stat_following_label">Siguiendo</string>
     <string name="profile_favorites_title">Favoritos</string>
     <string name="profile_favorites_link">Ver lista</string>
     <string name="profile_my_lists_title">Mis listas</string>
     <string name="profile_my_lists_link">Ver todas</string>
-    <string name="profile_list_1_title">10/10 sin discusión</string>
-    <string name="profile_list_1_subtitle">18 canciones</string>
-    <string name="profile_list_2_title">Para manejar de noche</string>
-    <string name="profile_list_2_subtitle">27 canciones</string>
-    <string name="profile_album_damn">DAMN.</string>
-    <string name="profile_artist_kendrick">Kendrick</string>
-    <string name="profile_album_igor">IGOR</string>
-    <string name="profile_artist_tyler">Tyler</string>
-    <string name="profile_album_blonde">Blonde</string>
-    <string name="profile_artist_frank">Frank Ocean</string>
 
     <!-- Detalle Álbum -->
-    <string name="album_detail_title">GNX</string>
-    <string name="album_detail_subtitle">Kendrick Lamar · 2024 · Hip-Hop</string>
-    <string name="album_detail_rating_score">9.2</string>
+
     <string name="album_detail_rating_label">promedio</string>
-    <string name="album_detail_rating_5_stars">★★★★★   78%</string>
-    <string name="album_detail_rating_4_stars">★★★★☆   17%</string>
-    <string name="album_detail_rating_3_stars">★★★☆☆     5%</string>
+
     <string name="album_detail_rate_button">Calificar este álbum</string>
     <string name="album_detail_songs_title">Canciones</string>
-    <string name="album_detail_tracks_count">12 pistas</string>
-    <string name="album_detail_track_1_num">1</string>
-    <string name="album_detail_track_1_title">wacced out murals</string>
-    <string name="album_detail_track_1_duration">5:17</string>
-    <string name="album_detail_track_2_num">2</string>
-    <string name="album_detail_track_2_title">squabble up</string>
-    <string name="album_detail_track_2_duration">2:37</string>
-    <string name="album_detail_track_3_num">3</string>
-    <string name="album_detail_track_3_title">luther (feat. SZA)</string>
-    <string name="album_detail_track_3_duration">2:57</string>
-    <string name="album_detail_track_4_num">4</string>
-    <string name="album_detail_track_4_title">tv off</string>
-    <string name="album_detail_track_4_duration">3:40</string>
 
     <!-- Calificar -->
     <string name="rate_title">Calificar</string>
     <string name="rate_album_tag">Álbum</string>
     <string name="rate_question_title">¿Qué puntuación le das?</string>
-    <string name="rate_initial_score">9.0</string>
+
     <string name="rate_review_title">Escribe una reseña</string>
     <string name="rate_review_hint">¿Qué te hizo sentir este álbum? ¿Qué destacarías?</string>
     <string name="rate_review_counter_format">%1$d / 500</string>
@@ -159,5 +102,5 @@
     <string name="rate_tag_recommend">Lo recomiendo</string>
     <string name="rate_tag_relisten">Reescuchar</string>
     <string name="rate_publish_button">Publicar reseña</string>
-    <string name="rate_published_toast">¡Reseña publicada con éxito!</string>
+
 </resources>

@@ -2,7 +2,11 @@ package com.example.soundrank.controlador.ventanas_principales
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
+import android.widget.TextView
+import android.widget.ImageView
+import androidx.core.view.isVisible
+import com.example.soundrank.herramientas.PerfilLocal
+import com.example.soundrank.herramientas.SesionUsuario
 import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 
@@ -15,28 +19,30 @@ class activityperfil : AppCompatActivity() {
 
         // Configurar la barra de navegación marcando "Perfil" como pestaña activa
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.PERFIL)
-
-        // Abrir Detalle del Álbum al presionar el álbum DAMN.
-        findViewById<View>(R.id.albumDamn).setOnClickListener {
-            val intent = android.content.Intent(this, activitydetallealbum::class.java)
-            startActivity(intent)
-        }
-
-        // Elementos interactivos que mostrarán aviso hasta implementar edición/listas completas
-        val pendientes = listOf(
-            R.id.btnEditarPerfil, R.id.ivAvatarPerfil,
-            R.id.statResenas, R.id.statListas, R.id.statSeguidores, R.id.statSiguiendo,
-            R.id.tvVerListaFavoritos, R.id.tvVerTodasListas,
-            R.id.albumSos, R.id.albumIgor, R.id.albumBlonde,
-            R.id.cardLista1, R.id.cardLista2
-        )
-
-        for (id in pendientes) {
-            findViewById<View>(id).setOnClickListener { proximamente() }
+        findViewById<View>(R.id.btnEditarPerfil).setOnClickListener {
+            startActivity(android.content.Intent(this, activityeditarperfil::class.java))
         }
     }
 
-    private fun proximamente() {
-        Toast.makeText(this, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
+    override fun onResume() {
+        super.onResume()
+        val sesion = SesionUsuario(applicationContext)
+        val id = sesion.id
+        if (id == null) {
+            startActivity(android.content.Intent(this,
+                com.example.soundrank.controlador.autenticacion.activitylogin::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            finish()
+            return
+        }
+        val perfil = PerfilLocal(applicationContext, id, sesion.nombre)
+        findViewById<TextView>(R.id.tvNombrePerfil).text = perfil.nombre
+        findViewById<TextView>(R.id.tvTaglinePerfil).text = getString(R.string.perfil_usuario_formato, sesion.username)
+        findViewById<TextView>(R.id.tvBioPerfil).apply {
+            text = perfil.biografia
+            isVisible = perfil.biografia.isNotBlank()
+        }
+        findViewById<ImageView>(R.id.ivAvatarPerfil).setImageResource(R.drawable.ic_person)
     }
+
 }

@@ -1,13 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools" style="@style/SoundRank.Card" android:layout_marginBottom="8dp">
-    <ImageView android:layout_width="@dimen/home_avatar_size" android:layout_height="@dimen/home_avatar_size"
-        android:background="@drawable/bg_avatar" android:padding="8dp"
-        android:importantForAccessibility="no" android:src="@drawable/ic_person" android:tint="@color/sr_text_secondary" />
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-        android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
-        <TextView android:id="@+id/tvItemTitulo" style="@style/SoundRank.Card.Title"
-            android:maxLines="2" android:textSize="13sp" tools:text="Usuario calificó una canción" />
-        <TextView android:id="@+id/tvItemDetalle" style="@style/SoundRank.Card.Subtitle" tools:text="8.5/10 · hace un momento" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SoundRank.Card"
+    android:layout_marginBottom="8dp">
+    <ImageView
+        android:layout_width="@dimen/home_avatar_size"
+        android:layout_height="@dimen/home_avatar_size"
+        android:background="@drawable/bg_avatar"
+        android:padding="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_person"
+        android:tint="@color/sr_text_secondary" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tvItemTitulo"
+            style="@style/SoundRank.Card.Title"
+            android:maxLines="2"
+            android:textSize="13sp"
+            tools:text="Usuario calificó una canción" />
+        <TextView
+            android:id="@+id/tvItemDetalle"
+            style="@style/SoundRank.Card.Subtitle" />
     </LinearLayout>
 </LinearLayout>

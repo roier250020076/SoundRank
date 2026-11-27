@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SoundRank">
         <activity
+            android:name=".controlador.ventanas_principales.activityeditarperfil"
+            android:exported="false"
+            android:label="@string/editar_perfil_titulo"
+            android:theme="@style/Theme.SoundRank.Login"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"

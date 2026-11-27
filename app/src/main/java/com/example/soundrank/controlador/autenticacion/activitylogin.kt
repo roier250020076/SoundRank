@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.soundrank.R
 import com.example.soundrank.controlador.ventanas_principales.activityinicio
 import com.example.soundrank.modelo.database.BaseDatos
+import com.example.soundrank.herramientas.SesionUsuario
 
 // Controlador para gestionar el inicio de sesión de usuarios
 class activitylogin : AppCompatActivity() {
@@ -44,6 +45,7 @@ class activitylogin : AppCompatActivity() {
 
             // 3. Si existe, entra a la app; si no, avisa
             if (user != null) {
+                SesionUsuario(applicationContext).iniciar(user)
                 Toast.makeText(this, "Bienvenido ${user.username}", Toast.LENGTH_SHORT).show()
                 startActivity(Intent(this, activityinicio::class.java))
                 finish() // Cierra el login para que "atrás" no regrese aquí

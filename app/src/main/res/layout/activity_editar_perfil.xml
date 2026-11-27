@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editarPerfilRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/sr_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/home_padding_horizontal">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/editar_perfil_titulo" android:textColor="@color/sr_text_primary"
+            android:textSize="24sp" android:textStyle="bold" android:accessibilityHeading="true" />
+        <ImageView android:id="@+id/ivEditarAvatar" android:layout_width="96dp" android:layout_height="96dp"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="24dp"
+            android:background="@drawable/bg_avatar" android:clipToOutline="true"
+            android:padding="16dp" android:src="@drawable/ic_person"
+            android:scaleType="fitCenter" android:contentDescription="@string/editar_perfil_avatar" />
+        <TextView style="@style/SoundRank.Label" android:labelFor="@id/etNombrePerfil" android:text="@string/editar_perfil_nombre" />
+        <EditText android:id="@+id/etNombrePerfil" style="@style/SoundRank.Input"
+            android:hint="@string/editar_perfil_nombre_hint" android:inputType="textPersonName|textCapWords"
+            android:maxLength="80" android:singleLine="true" android:imeOptions="actionNext" android:importantForAutofill="no" />
+        <TextView style="@style/SoundRank.Label" android:labelFor="@id/etBiografiaPerfil" android:text="@string/editar_perfil_bio" />
+        <EditText android:id="@+id/etBiografiaPerfil" style="@style/SoundRank.Input"
+            android:layout_height="wrap_content" android:minHeight="120dp" android:gravity="top|start"
+            android:hint="@string/editar_perfil_bio_hint" android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="300" android:maxLines="8" android:importantForAutofill="no" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="@string/editar_perfil_usuario"
+            android:textColor="@color/sr_text_secondary" android:textSize="14sp" />
+        <Button android:id="@+id/btnGuardarPerfil" style="@style/SoundRank.Button.Primary"
+            android:layout_marginTop="24dp" android:text="@string/editar_perfil_guardar" />
+        <Button android:id="@+id/btnCancelarPerfil" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/editar_perfil_cancelar" />
+    </LinearLayout>
+</ScrollView>

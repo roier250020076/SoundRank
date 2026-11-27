@@ -1,25 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sr_background">
-
-    <!-- Contenido desplegable -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/barraNavegacion"
         android:clipToPadding="false"
         android:fillViewport="true">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="@dimen/spacing_l">
-
-            <!-- Barra superior -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -29,7 +23,6 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="@dimen/home_padding_horizontal"
                 android:paddingBottom="12dp">
-
                 <ImageView
                     android:id="@+id/btnRegresar"
                     android:layout_width="28dp"
@@ -41,7 +34,6 @@
                     android:padding="2dp"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="@color/sr_text_primary" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -52,69 +44,56 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <!-- Tarjeta del Álbum seleccionado -->
             <LinearLayout
                 style="@style/SoundRank.Card"
                 android:layout_marginTop="12dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp">
-
-                <!-- Portada pequeña -->
                 <LinearLayout
                     android:layout_width="64dp"
                     android:layout_height="64dp"
-                    android:background="@drawable/bg_cover_red_small"
+                    android:background="@drawable/bg_list_icon"
                     android:clipToOutline="true"
                     android:gravity="bottom"
                     android:orientation="vertical"
                     android:padding="6dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_title"
+                        android:text="@string/limpieza_seleccionar_contenido"
                         android:textColor="@color/sr_text_primary"
                         android:textSize="10sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="@string/inicio_artist_kendrick"
                         android:textColor="@color/sr_text_primary"
                         android:textSize="8sp" />
                 </LinearLayout>
-
-                <!-- Info del álbum -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_title"
+                        android:text="@string/limpieza_seleccionar_contenido"
                         android:textColor="@color/sr_text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="sans-serif"
-                        android:text="@string/inicio_artist_kendrick"
                         android:textColor="@color/sr_text_secondary"
                         android:textSize="13sp" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -130,8 +109,6 @@
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
-
-            <!-- Sección: ¿Qué puntuación le das? -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -143,8 +120,6 @@
                 android:textColor="@color/sr_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-
-            <!-- Puntuación numérica -->
             <TextView
                 android:id="@+id/tvRatingScore"
                 android:layout_width="wrap_content"
@@ -152,12 +127,10 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="16dp"
                 android:fontFamily="sans-serif"
-                android:text="@string/rate_initial_score"
+                android:text="@string/inicio_puntuacion_vacia"
                 android:textColor="@color/sr_accent"
                 android:textSize="38sp"
                 android:textStyle="bold" />
-
-            <!-- Fila de 10 estrellas -->
             <LinearLayout
                 android:id="@+id/containerEstrellas"
                 android:layout_width="wrap_content"
@@ -165,8 +138,6 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal" />
-
-            <!-- Barra deslizable (SeekBar) -->
             <SeekBar
                 android:id="@+id/sbRating"
                 android:layout_width="match_parent"
@@ -175,12 +146,11 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="@dimen/home_padding_horizontal"
                 android:max="100"
-                android:progress="90"
+                android:progress="0"
                 android:progressBackgroundTint="@color/sr_surface_stroke"
                 android:progressTint="@color/sr_accent"
-                android:thumbTint="@color/sr_accent" />
-
-            <!-- Sección: Escribe una reseña -->
+                android:thumbTint="@color/sr_accent"
+                android:enabled="false" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -192,8 +162,6 @@
                 android:textColor="@color/sr_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-
-            <!-- Campo de reseña multilínea con contador -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -202,7 +170,6 @@
                 android:layout_marginEnd="@dimen/home_padding_horizontal"
                 android:background="@drawable/bg_input"
                 android:padding="12dp">
-
                 <EditText
                     android:id="@+id/etResena"
                     android:layout_width="match_parent"
@@ -219,8 +186,8 @@
                     android:minLines="5"
                     android:textColor="@color/sr_text_primary"
                     android:textColorHint="@color/sr_text_hint"
-                    android:textSize="14sp" />
-
+                    android:textSize="14sp"
+                    android:enabled="false" />
                 <TextView
                     android:id="@+id/tvContadorCaracteres"
                     android:layout_width="wrap_content"
@@ -232,8 +199,6 @@
                     android:textColor="@color/sr_text_hint"
                     android:textSize="11sp" />
             </RelativeLayout>
-
-            <!-- Etiquetas / Chips seleccionables -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -241,41 +206,36 @@
                 android:layout_marginTop="14dp"
                 android:layout_marginEnd="@dimen/home_padding_horizontal"
                 android:orientation="horizontal">
-
                 <TextView
                     android:id="@+id/chipFavorito"
                     style="@style/SoundRank.Chip"
-                    android:text="@string/rate_tag_favorite" />
-
+                    android:text="@string/rate_tag_favorite"
+                    android:enabled="false" />
                 <TextView
                     android:id="@+id/chipRecomiendo"
                     style="@style/SoundRank.Chip"
-                    android:text="@string/rate_tag_recommend" />
-
+                    android:text="@string/rate_tag_recommend"
+                    android:enabled="false" />
                 <TextView
                     android:id="@+id/chipReescuchar"
                     style="@style/SoundRank.Chip"
-                    android:text="@string/rate_tag_relisten" />
+                    android:text="@string/rate_tag_relisten"
+                    android:enabled="false" />
             </LinearLayout>
-
-            <!-- Botón Publicar reseña -->
             <Button
                 android:id="@+id/btnPublicarResena"
                 style="@style/SoundRank.Button.Primary"
                 android:layout_marginStart="@dimen/home_padding_horizontal"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="@dimen/home_padding_horizontal"
-                android:text="@string/rate_publish_button" />
-
+                android:text="@string/rate_publish_button"
+                android:enabled="false" />
         </LinearLayout>
     </ScrollView>
-
-    <!-- Barra de navegación inferior compartida -->
     <include
         android:id="@+id/barraNavegacion"
         layout="@layout/include_barra_navegacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true" />
-
 </RelativeLayout>

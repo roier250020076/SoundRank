@@ -1,27 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de Feed: reseñas de las personas que sigues + barra de navegación abajo -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sr_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:overScrollMode="never"
         android:scrollbars="none">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingTop="@dimen/spacing_m"
             android:paddingBottom="@dimen/spacing_l">
-
-            <!-- ===== Encabezado: Feed ........ Siguiendo ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -30,7 +25,6 @@
                 android:orientation="horizontal"
                 android:paddingStart="@dimen/home_padding_horizontal"
                 android:paddingEnd="@dimen/home_padding_horizontal">
-
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -40,14 +34,11 @@
                     android:textColor="@color/sr_text_primary"
                     android:textSize="@dimen/text_home_title"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tvSiguiendo"
                     style="@style/SoundRank.Section.Link"
                     android:text="@string/feed_following" />
             </LinearLayout>
-
-            <!-- ===== Filtros ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,280 +46,34 @@
                 android:orientation="horizontal"
                 android:paddingStart="@dimen/home_padding_horizontal"
                 android:paddingEnd="@dimen/home_padding_horizontal">
-
                 <TextView
                     android:id="@+id/chipTodo"
                     style="@style/SoundRank.Chip"
                     android:text="@string/feed_filter_all" />
-
                 <TextView
                     android:id="@+id/chipResenas"
                     style="@style/SoundRank.Chip"
                     android:text="@string/feed_filter_reviews" />
-
                 <TextView
                     android:id="@+id/chipListas"
                     style="@style/SoundRank.Chip"
                     android:text="@string/feed_filter_lists" />
             </LinearLayout>
-
-            <!-- Línea separadora debajo de los filtros -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/divider_height"
                 android:layout_marginTop="@dimen/spacing_m"
                 android:background="@color/sr_divider" />
-
-            <!-- ===== Publicación: Simone ===== -->
-            <LinearLayout
-                style="@style/SoundRank.Post"
-                android:layout_marginTop="@dimen/spacing_m">
-
-                <!-- Usuario -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="@dimen/home_avatar_size"
-                        android:layout_height="@dimen/home_avatar_size"
-                        android:background="@drawable/bg_avatar" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/SoundRank.Card.Title"
-                            android:text="@string/feed_user_simone"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            style="@style/SoundRank.Card.Subtitle"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/feed_time_simone"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Álbum calificado -->
-                <LinearLayout
-                    android:id="@+id/albumChromakopia"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        style="@style/SoundRank.Post.Cover"
-                        android:background="@drawable/bg_cover_red_small"
-                        android:importantForAccessibility="no"
-                        android:text="@string/feed_album_chromakopia" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/SoundRank.Card.Title"
-                            android:text="@string/feed_album_chromakopia"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            style="@style/SoundRank.Card.Subtitle"
-                            android:text="@string/feed_artist_tyler" />
-
-                        <TextView
-                            style="@style/SoundRank.Rating"
-                            android:layout_marginStart="0dp"
-                            android:layout_marginTop="@dimen/spacing_s"
-                            android:text="@string/feed_rating_chromakopia" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Reseña -->
-                <TextView
-                    style="@style/SoundRank.Post.Review"
-                    android:text="@string/feed_review_simone" />
-
-                <!-- Me gusta y comentarios -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_m"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:id="@+id/btnLikeSimone"
-                        style="@style/SoundRank.Post.Action"
-                        android:contentDescription="@string/feed_like">
-
-                        <ImageView
-                            android:id="@+id/ivLikeSimone"
-                            style="@style/SoundRank.Post.ActionIcon"
-                            android:src="@drawable/ic_heart" />
-
-                        <TextView
-                            android:id="@+id/tvLikesSimone"
-                            style="@style/SoundRank.Post.ActionCount"
-                            android:text="24" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/btnComentariosSimone"
-                        style="@style/SoundRank.Post.Action"
-                        android:contentDescription="@string/feed_comments">
-
-                        <ImageView
-                            style="@style/SoundRank.Post.ActionIcon"
-                            android:src="@drawable/ic_comment" />
-
-                        <TextView
-                            style="@style/SoundRank.Post.ActionCount"
-                            android:text="7" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- ===== Publicación: Manuel ===== -->
-            <LinearLayout
-                style="@style/SoundRank.Post"
-                android:layout_marginTop="12dp">
-
-                <!-- Usuario -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="@dimen/home_avatar_size"
-                        android:layout_height="@dimen/home_avatar_size"
-                        android:background="@drawable/bg_avatar" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/SoundRank.Card.Title"
-                            android:text="@string/feed_user_manuel"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            style="@style/SoundRank.Card.Subtitle"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/feed_time_manuel"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Álbum calificado -->
-                <LinearLayout
-                    android:id="@+id/albumBrat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        style="@style/SoundRank.Post.Cover"
-                        android:background="@drawable/bg_cover_purple_small"
-                        android:importantForAccessibility="no"
-                        android:text="@string/feed_album_brat" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/SoundRank.Card.Title"
-                            android:text="@string/feed_album_brat"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            style="@style/SoundRank.Card.Subtitle"
-                            android:text="@string/feed_artist_charli" />
-
-                        <TextView
-                            style="@style/SoundRank.Rating"
-                            android:layout_marginStart="0dp"
-                            android:layout_marginTop="@dimen/spacing_s"
-                            android:text="@string/feed_rating_brat" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Reseña -->
-                <TextView
-                    style="@style/SoundRank.Post.Review"
-                    android:text="@string/feed_review_manuel" />
-
-                <!-- Me gusta y comentarios -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_m"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:id="@+id/btnLikeManuel"
-                        style="@style/SoundRank.Post.Action"
-                        android:contentDescription="@string/feed_like">
-
-                        <ImageView
-                            android:id="@+id/ivLikeManuel"
-                            style="@style/SoundRank.Post.ActionIcon"
-                            android:src="@drawable/ic_heart" />
-
-                        <TextView
-                            android:id="@+id/tvLikesManuel"
-                            style="@style/SoundRank.Post.ActionCount"
-                            android:text="12" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/btnComentariosManuel"
-                        style="@style/SoundRank.Post.Action"
-                        android:contentDescription="@string/feed_comments">
-
-                        <ImageView
-                            style="@style/SoundRank.Post.ActionIcon"
-                            android:src="@drawable/ic_comment" />
-
-                        <TextView
-                            style="@style/SoundRank.Post.ActionCount"
-                            android:text="3" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
+            <TextView
+                android:text="@string/limpieza_feed_vacio"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/sr_text_secondary"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </ScrollView>
-
-    <!-- ===== Barra de navegación inferior ===== -->
-    <include layout="@layout/include_barra_navegacion" />
-
+    <include
+        layout="@layout/include_barra_navegacion" />
 </LinearLayout>

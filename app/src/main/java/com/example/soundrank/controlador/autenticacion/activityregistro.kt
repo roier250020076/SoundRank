@@ -36,7 +36,7 @@ class activityregistro : AppCompatActivity() {
         // Botón "Crear cuenta"
         btnRegister.setOnClickListener {
             val nombre = etNombre.text.toString().trim()
-            val username = etUsername.text.toString().trim().removePrefix("@") // "@rogelio" -> "rogelio"
+            val username = etUsername.text.toString().trim().removePrefix("@")
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString()
             val confirmPassword = etConfirmPassword.text.toString()

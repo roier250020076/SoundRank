@@ -63,6 +63,7 @@ abstract class SoundRankDatabase : RoomDatabase() {
         private val VALIDACIONES = object : Callback() {
             override fun onOpen(db: SupportSQLiteDatabase) {
                 super.onOpen(db)
+                com.example.soundrank.herramientas.LimpiezaMuestras.ejecutar(db)
                 val destino = """
                     ((NEW.cancionId IS NOT NULL AND NEW.albumId IS NULL
                         AND length(trim(NEW.cancionId)) > 0)

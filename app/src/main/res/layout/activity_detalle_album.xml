@@ -1,25 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sr_background">
-
-    <!-- Contenido desplegable -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/barraNavegacion"
         android:clipToPadding="false"
         android:fillViewport="true">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="@dimen/spacing_l">
-
-            <!-- Barra superior con botón regresar y corazón -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -27,7 +21,6 @@
                 android:paddingTop="16dp"
                 android:paddingEnd="@dimen/home_padding_horizontal"
                 android:paddingBottom="12dp">
-
                 <ImageView
                     android:id="@+id/btnRegresar"
                     android:layout_width="32dp"
@@ -39,7 +32,6 @@
                     android:padding="4dp"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="@color/sr_text_primary" />
-
                 <ImageView
                     android:id="@+id/btnFavorito"
                     android:layout_width="32dp"
@@ -51,41 +43,36 @@
                     android:focusable="true"
                     android:padding="4dp"
                     android:src="@drawable/ic_heart"
-                    app:tint="@color/sr_text_primary" />
+                    app:tint="@color/sr_text_primary"
+                    android:enabled="false" />
             </RelativeLayout>
-
-            <!-- Portada grande del álbum -->
             <LinearLayout
                 android:layout_width="220dp"
                 android:layout_height="220dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_cover_red"
+                android:background="@drawable/bg_list_icon"
                 android:clipToOutline="true"
                 android:gravity="bottom"
                 android:orientation="vertical"
                 android:padding="20dp">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
-                    android:text="@string/album_detail_title"
+                    android:text="@string/limpieza_sin_album"
                     android:textColor="@color/sr_text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="sans-serif"
-                    android:text="@string/inicio_artist_kendrick"
+                    android:text="@string/limpieza_seleccionar_contenido"
                     android:textColor="@color/sr_text_primary"
                     android:textSize="14sp" />
             </LinearLayout>
-
-            <!-- Título del álbum y Subtítulo de metadata -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -94,51 +81,43 @@
                 android:orientation="vertical"
                 android:paddingStart="@dimen/home_padding_horizontal"
                 android:paddingEnd="@dimen/home_padding_horizontal">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
-                    android:text="@string/album_detail_title"
+                    android:text="@string/limpieza_sin_album"
                     android:textColor="@color/sr_text_primary"
                     android:textSize="26sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="sans-serif"
-                    android:text="@string/album_detail_subtitle"
+                    android:text="@string/limpieza_seleccionar_contenido"
                     android:textColor="@color/sr_text_secondary"
                     android:textSize="14sp" />
             </LinearLayout>
-
-            <!-- Tarjeta de calificación y promedio -->
             <LinearLayout
                 style="@style/SoundRank.Card"
                 android:layout_marginTop="20dp"
                 android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:padding="16dp">
-
-                <!-- Promedio lado izquierdo -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_rating_score"
+                        android:text="@string/inicio_puntuacion_vacia"
                         android:textColor="@color/sr_accent"
                         android:textSize="36sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -148,260 +127,53 @@
                         android:textColor="@color/sr_text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
-
-                <!-- Desglose de estrellas lado derecho -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1.2"
                     android:gravity="center_vertical"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_rating_5_stars"
-                        android:textColor="@color/sr_gold"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_rating_4_stars"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_rating_3_stars"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
+                    android:orientation="vertical"></LinearLayout>
             </LinearLayout>
-
-            <!-- Botón verde "Calificar este álbum" -->
             <Button
                 android:id="@+id/btnCalificarAlbum"
                 style="@style/SoundRank.Button.Primary"
                 android:layout_marginStart="@dimen/home_padding_horizontal"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="@dimen/home_padding_horizontal"
-                android:text="@string/album_detail_rate_button" />
-
-            <!-- Sección: Canciones -->
-            <LinearLayout style="@style/SoundRank.Section">
-
+                android:text="@string/album_detail_rate_button"
+                android:enabled="false" />
+            <LinearLayout
+                style="@style/SoundRank.Section">
                 <TextView
                     style="@style/SoundRank.Section.Title"
                     android:text="@string/album_detail_songs_title" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="@string/album_detail_tracks_count"
+                    android:text="@string/limpieza_cero_pistas"
                     android:textColor="@color/sr_accent"
                     android:textSize="14sp" />
             </LinearLayout>
-
-            <!-- Lista de canciones -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/home_padding_horizontal"
-                android:paddingEnd="@dimen/home_padding_horizontal">
-
-                <!-- Canción 1 -->
-                <LinearLayout
-                    android:id="@+id/cancion1"
+                android:orientation="vertical">
+                <TextView
+                    android:text="@string/limpieza_canciones_vacias"
+                    android:textSize="14sp"
+                    android:layout_marginTop="16dp"
+                    android:textColor="@color/sr_text_secondary"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_1_num"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_track_1_title"
-                        android:textColor="@color/sr_text_primary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_1_duration"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/sr_divider" />
-
-                <!-- Canción 2 -->
-                <LinearLayout
-                    android:id="@+id/cancion2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_2_num"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_track_2_title"
-                        android:textColor="@color/sr_text_primary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_2_duration"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/sr_divider" />
-
-                <!-- Canción 3 -->
-                <LinearLayout
-                    android:id="@+id/cancion3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_3_num"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_track_3_title"
-                        android:textColor="@color/sr_text_primary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_3_duration"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/sr_divider" />
-
-                <!-- Canción 4 -->
-                <LinearLayout
-                    android:id="@+id/cancion4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_4_num"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/album_detail_track_4_title"
-                        android:textColor="@color/sr_text_primary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
-                        android:text="@string/album_detail_track_4_duration"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
+                    android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                    android:layout_height="wrap_content" />
             </LinearLayout>
-
         </LinearLayout>
     </ScrollView>
-
-    <!-- Barra de navegación inferior compartida -->
     <include
         android:id="@+id/barraNavegacion"
         layout="@layout/include_barra_navegacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true" />
-
 </RelativeLayout>
