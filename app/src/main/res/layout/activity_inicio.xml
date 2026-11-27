@@ -113,7 +113,7 @@
                 style="@style/SoundRank.Section">
                 <TextView
                     style="@style/SoundRank.Section.Title"
-                    android:text="@string/inicio_albumes_locales" />
+                    android:text="@string/mb_tendencias" />
                 <TextView
                     android:id="@+id/tvVerTodo"
                     style="@style/SoundRank.Section.Link"
@@ -129,6 +129,13 @@
                 android:textColor="@color/sr_text_secondary"
                 android:textSize="14sp"
                 android:visibility="gone" />
+            <TextView
+                android:text="@string/mb_tendencias_nota"
+                android:textSize="12sp"
+                android:textColor="@color/sr_text_secondary"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                android:layout_height="wrap_content" />
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAlbumesInicio"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

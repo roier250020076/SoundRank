@@ -9,8 +9,19 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import java.util.Locale
 
-/** Catálogo exclusivamente local. No consulta servicios de red ni inserta muestras. */
+/** Catálogo local con metadatos remotos bajo demanda. */
 class MusicaRepository(private val db: SoundRankDatabase) {
+    private val remoto by lazy { CatalogoRemoto(this) }
+    suspend fun buscarRemoto(texto: String) = remoto.buscar(texto)
+    suspend fun tendencias() = remoto.tendencias()
+    suspend fun relacionado(id: String) = db.albumDao().relacionado(id)
+    suspend fun asegurar(id: String, cancion: Boolean) {
+        val fecha = if (cancion) obtenerCancion(id)?.actualizadoEn else obtenerAlbum(id)?.actualizadoEn
+        if (fecha != null && System.currentTimeMillis() - fecha < 86400000) return
+        try { if (cancion) remoto.cancion(id) else remoto.album(id) }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { if (fecha == null) throw e }
+    }
     /**
      * Busca títulos y artistas acreditados. Los comodines escritos por el usuario
      * se tratan como texto literal. Room vuelve a emitir al cambiar el catálogo.

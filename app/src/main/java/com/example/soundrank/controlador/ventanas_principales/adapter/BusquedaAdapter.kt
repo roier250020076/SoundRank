@@ -14,16 +14,16 @@ import com.example.soundrank.modelo.repository.ResultadoBusqueda
 import com.example.soundrank.modelo.repository.TipoResultado
 
 /** Presentación compartida por los tres tipos de resultado del catálogo. */
-class BusquedaAdapter : ListAdapter<ResultadoBusqueda, BusquedaAdapter.Holder>(Diferencias) {
+class BusquedaAdapter(private val alPulsar: (ResultadoBusqueda) -> Unit = {}) : ListAdapter<ResultadoBusqueda, BusquedaAdapter.Holder>(Diferencias) {
     init { stateRestorationPolicy = StateRestorationPolicy.PREVENT_WHEN_EMPTY }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_busqueda_resultado, parent, false))
 
-    override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(getItem(position))
+    override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(getItem(position), alPulsar)
 
     class Holder(view: View) : RecyclerView.ViewHolder(view) {
-        fun bind(item: ResultadoBusqueda) {
+        fun bind(item: ResultadoBusqueda, alPulsar: (ResultadoBusqueda) -> Unit) {
             itemView.findViewById<TextView>(R.id.tvResultadoTitulo).text = item.titulo
             itemView.findViewById<TextView>(R.id.tvResultadoSubtitulo).apply {
                 text = item.subtitulo
@@ -39,8 +39,9 @@ class BusquedaAdapter : ListAdapter<ResultadoBusqueda, BusquedaAdapter.Holder>(D
                 if (item.tipo == TipoResultado.ARTISTA) R.drawable.ic_person else R.drawable.ic_music_placeholder
             )
             // Esta etapa muestra resultados; no abre detalles fijos ni pantallas adicionales.
-            itemView.isClickable = false
-            itemView.isFocusable = false
+            itemView.setOnClickListener { alPulsar(item) }
+            itemView.isClickable = item.tipo != TipoResultado.ARTISTA
+            itemView.isFocusable = item.tipo != TipoResultado.ARTISTA
         }
     }
 

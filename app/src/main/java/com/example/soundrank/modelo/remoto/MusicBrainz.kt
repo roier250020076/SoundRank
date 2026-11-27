@@ -1,0 +1,37 @@
+package com.example.soundrank.modelo.remoto
+
+import com.google.gson.JsonObject
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.GET
+import retrofit2.http.Path
+import retrofit2.http.QueryMap
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.delay
+
+interface MusicBrainzApi {
+    @GET("{entity}") suspend fun buscar(@Path("entity") entity: String, @QueryMap params: Map<String, String>): JsonObject
+    @GET("{entity}/{id}") suspend fun obtener(@Path("entity") entity: String, @Path("id") id: String, @QueryMap params: Map<String, String>): JsonObject
+}
+object MusicBrainz {
+    const val USER_AGENT = "SoundRank/1.0 (https://github.com/roier250020076/SoundRank)"
+    val cliente = OkHttpClient.Builder().addInterceptor { chain ->
+        chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
+    }.connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(25, java.util.concurrent.TimeUnit.SECONDS).build()
+    val api: MusicBrainzApi = Retrofit.Builder().baseUrl("https://musicbrainz.org/ws/2/")
+        .client(cliente).addConverterFactory(GsonConverterFactory.create()).build().create(MusicBrainzApi::class.java)
+    private val mutex = Mutex()
+    private var ultima = 0L
+    suspend fun <T> solicitar(bloque: suspend () -> T): T = mutex.withLock {
+        val espera = 1100 - (android.os.SystemClock.elapsedRealtime() - ultima)
+        if (espera > 0) delay(espera)
+        ultima = android.os.SystemClock.elapsedRealtime()
+        bloque()
+    }
+}
+fun JsonObject.texto(key: String): String? = get(key)?.takeUnless { it.isJsonNull }?.asString
+fun JsonObject.obj(key: String): JsonObject? = get(key)?.takeIf { it.isJsonObject }?.asJsonObject
+fun JsonObject.lista(key: String): List<JsonObject> = getAsJsonArray(key)?.mapNotNull { it.takeIf { it.isJsonObject }?.asJsonObject }.orEmpty()

@@ -46,6 +46,7 @@ class activitybiblioteca : AppCompatActivity() {
         for (id in filtros) {
             findViewById<View>(id).setOnClickListener { seleccionarFiltro(id) }
         }
+        ColeccionesUsuario.conectar(this,R.id.rvFavoritosBiblioteca,R.id.tvEstadoFavoritos,false)
         seleccionarFiltro(filtroActual)
 
         for (id in listOf(R.id.btnCrearListaBiblioteca, R.id.btnNuevaListaBiblioteca)) {
@@ -60,7 +61,7 @@ class activitybiblioteca : AppCompatActivity() {
         for (filtro in filtros) findViewById<View>(filtro).isSelected = filtro == filtroActual
         val favoritos = filtroActual == R.id.chipBibliotecaFavoritos
         findViewById<View>(R.id.seccionAlbumesBiblioteca).isVisible = favoritos
-        findViewById<View>(R.id.seccionCancionesBiblioteca).isVisible = favoritos
+        findViewById<View>(R.id.seccionCancionesBiblioteca).isVisible = false
         findViewById<View>(R.id.seccionListasBiblioteca).isVisible =
             filtroActual != R.id.chipBibliotecaGuardado
         findViewById<View>(R.id.estadoGuardadoBiblioteca).isVisible =

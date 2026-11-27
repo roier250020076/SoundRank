@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalCoroutinesApi::class)
 class activitybusqueda : AppCompatActivity() {
     private val consulta = MutableStateFlow("")
-    private val adapter = BusquedaAdapter()
+    private val adapter = BusquedaAdapter { if (it.tipo != TipoResultado.ARTISTA) ContenidoNavegacion.abrir(this,it.id,it.tipo == TipoResultado.CANCION) }
     private var filtro: TipoResultado? = null
     private var resultados = emptyList<ResultadoBusqueda>()
     private var reintento = 0
@@ -86,8 +86,8 @@ class activitybusqueda : AppCompatActivity() {
                                 estado(R.string.busqueda_inicial_titulo, R.string.busqueda_inicial_descripcion)
                             } else {
                                 estado(cargando = true)
-                                delay(300)
-                                musica.buscarEnCatalogo(texto, LIMITE).collect { emit(it) }
+                                delay(600)
+                                emit(musica.buscarRemoto(texto))
                             }
                         }.catch { error ->
                             Log.e("SoundRankBusqueda", "Error al consultar catálogo", error)
@@ -156,5 +156,5 @@ class activitybusqueda : AppCompatActivity() {
         super.onSaveInstanceState(outState)
     }
 
-    companion object { private const val LIMITE = 100 }
+    companion object { private const val LIMITE = 15 }
 }

@@ -137,7 +137,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="@string/inicio_en_dispositivo"
+            android:text="@string/mb_fuente"
             android:textColor="@color/sr_text_secondary"
             android:textSize="11sp" />
     </LinearLayout>

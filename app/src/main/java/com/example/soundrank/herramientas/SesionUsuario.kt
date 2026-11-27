@@ -10,8 +10,10 @@ class SesionUsuario(context: Context) {
     val nombre get() = preferencias.getString("nombre", "").orEmpty()
     val username get() = preferencias.getString("username", "").orEmpty()
 
+    val email get() = preferencias.getString("email", "").orEmpty()
+
     fun iniciar(usuario: User) {
         preferencias.edit().clear().putInt("id", usuario.id)
-            .putString("nombre", usuario.nombre).putString("username", usuario.username).apply()
+            .putString("nombre", usuario.nombre).putString("username", usuario.username).putString("email", usuario.email).apply()
     }
 }

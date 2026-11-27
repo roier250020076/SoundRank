@@ -28,6 +28,9 @@ interface AlbumDao : CrudDao<Album> {
     """)
     fun observarResumenes(limite: Int, patron: String = "%"): Flow<List<AlbumResumen>>
 
+    @Query("SELECT a.* FROM albumes a JOIN album_cancion ac ON ac.albumId = a.musicBrainzId WHERE ac.cancionId = :id ORDER BY a.fechaLanzamiento, a.musicBrainzId LIMIT 1")
+    suspend fun relacionado(id: String): Album?
+
     @Query("SELECT * FROM albumes WHERE musicBrainzId = :id")
     suspend fun porId(id: String): Album?
 

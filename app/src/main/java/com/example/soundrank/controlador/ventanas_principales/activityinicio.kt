@@ -44,8 +44,8 @@ class activityinicio : AppCompatActivity() {
         db = SoundRankDatabase.obtenerInstancia(applicationContext)
         musica = MusicaRepository(db)
         resenas = ResenaRepository(db)
-        albumAdapter = AlbumAdapter { detallePendiente(it.album.titulo) }
-        cancionAdapter = CancionAdapter { detallePendiente(it.cancion.titulo) }
+        albumAdapter = AlbumAdapter { ContenidoNavegacion.abrir(this,it.album.musicBrainzId,false) }
+        cancionAdapter = CancionAdapter { ContenidoNavegacion.abrir(this,it.cancion.musicBrainzId,true) }
         actividadAdapter = ActividadRecienteAdapter {
             detallePendiente(it.tituloContenido ?: getString(R.string.inicio_sin_contenido))
         }
@@ -59,8 +59,9 @@ class activityinicio : AppCompatActivity() {
                     .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
             }
         }
-        findViewById<View>(R.id.btnReintentarInicio).setOnClickListener { observarInicio() }
+        findViewById<View>(R.id.btnReintentarInicio).setOnClickListener { cargarTendencias(); observarInicio() }
 
+        cargarTendencias()
         observarInicio()
     }
 
@@ -98,10 +99,10 @@ class activityinicio : AppCompatActivity() {
                     }
                     .collect { datos ->
                         findViewById<View>(R.id.progresoInicio).isVisible = false
-                        albumAdapter.submitList(datos.albumes)
+
                         cancionAdapter.submitList(datos.canciones)
                         actividadAdapter.submitList(datos.actividad)
-                        mostrarSeccion(R.id.rvAlbumesInicio, R.id.tvSinAlbumesInicio, datos.albumes.isEmpty())
+
                         mostrarSeccion(R.id.rvCancionesInicio, R.id.tvSinCancionesInicio, datos.canciones.isEmpty())
                         mostrarSeccion(R.id.rvActividadInicio, R.id.tvSinActividadInicio, datos.actividad.isEmpty())
                     }
@@ -112,6 +113,21 @@ class activityinicio : AppCompatActivity() {
     private fun mostrarSeccion(listaId: Int, vacioId: Int, vacia: Boolean) {
         findViewById<View>(listaId).isVisible = !vacia
         findViewById<View>(vacioId).isVisible = vacia
+    }
+
+    private fun cargarTendencias() {
+        findViewById<android.widget.TextView>(R.id.tvSinAlbumesInicio).setText(R.string.mb_cargando)
+        mostrarSeccion(R.id.rvAlbumesInicio,R.id.tvSinAlbumesInicio,true)
+        lifecycleScope.launch {
+            try {
+                val items=musica.tendencias().map { com.example.soundrank.modelo.database.relaciones.AlbumResumen(
+                    com.example.soundrank.modelo.entity.Album(it.id,it.titulo,System.currentTimeMillis(),portadaUrl="https://coverartarchive.org/release-group/"+it.id+"/front-250"),it.subtitulo) }
+                findViewById<android.widget.TextView>(R.id.tvSinAlbumesInicio).setText(R.string.inicio_sin_albumes)
+                albumAdapter.submitList(items)
+                mostrarSeccion(R.id.rvAlbumesInicio,R.id.tvSinAlbumesInicio,items.isEmpty())
+            } catch(e: kotlinx.coroutines.CancellationException) { throw e }
+            catch(e: Exception) { mostrarSeccion(R.id.rvAlbumesInicio,R.id.tvSinAlbumesInicio,true); findViewById<android.widget.TextView>(R.id.tvSinAlbumesInicio).setText(R.string.mb_error); findViewById<View>(R.id.btnReintentarInicio).isVisible=true }
+        }
     }
 
     private fun detallePendiente(titulo: String) {

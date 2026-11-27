@@ -2,6 +2,12 @@ package com.example.soundrank.controlador.ventanas_principales
 
 import android.content.res.ColorStateList
 import android.os.Bundle
+import coil.load
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import android.widget.Toast
+import com.example.soundrank.modelo.repository.ContenidoRepository
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
@@ -18,6 +24,8 @@ import java.util.Locale
 // Controlador para la pantalla de Calificar (Publicar Reseña)
 class activitycalificar : AppCompatActivity() {
 
+    private val repo by lazy { ContenidoRepository(applicationContext) }
+    private var guardando = false
     private lateinit var tvRatingScore: TextView
     private lateinit var containerEstrellas: LinearLayout
     private lateinit var sbRating: SeekBar
@@ -85,6 +93,44 @@ class activitycalificar : AppCompatActivity() {
             }
         }
 
+        cargarContenido(savedInstanceState)
+    }
+
+    private fun cargarContenido(saved: Bundle?) {
+        val id=intent.getStringExtra("mbid") ?: return
+        val cancion=intent.getBooleanExtra("cancion",false)
+        lifecycleScope.launch {
+            try {
+                repo.usuario()
+                repo.musica.asegurar(id,cancion)
+                val c=repo.contenido(id,cancion)
+                findViewById<TextView>(R.id.tvCalificarContenido).text=c.titulo
+                findViewById<TextView>(R.id.tvCalificarArtista).text=c.artista
+                findViewById<TextView>(R.id.tvCalificarTipo).setText(if(cancion) R.string.busqueda_tipo_cancion else R.string.busqueda_tipo_album)
+                findViewById<ImageView>(R.id.ivCalificarPortada).load(c.portada) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
+                val propia=repo.propia(id,cancion)
+                if(saved == null) {
+                    sbRating.progress=propia?.puntuacion ?: 0
+                    etResena.setText(propia?.texto.orEmpty())
+                    findViewById<View>(R.id.chipRecomiendo).isSelected=propia?.recomienda ?: false
+                    findViewById<View>(R.id.chipReescuchar).isSelected=propia?.quiereReescuchar ?: false
+                }
+                actualizarPuntuacion(sbRating.progress)
+                for(v in listOf<View>(sbRating,etResena,findViewById(R.id.btnPublicarResena),findViewById(R.id.chipRecomiendo),findViewById(R.id.chipReescuchar))) v.isEnabled=true
+                findViewById<View>(R.id.btnPublicarResena).setOnClickListener {
+                    if(!guardando) lifecycleScope.launch {
+                        guardando=true; it.isEnabled=false
+                        try {
+                            repo.guardar(id,cancion,sbRating.progress,etResena.text.toString(),findViewById<View>(R.id.chipRecomiendo).isSelected,findViewById<View>(R.id.chipReescuchar).isSelected)
+                            Toast.makeText(this@activitycalificar,R.string.mb_guardada,Toast.LENGTH_SHORT).show(); finish()
+                        } catch(e: CancellationException) { throw e }
+                        catch(e: Exception) { Toast.makeText(this@activitycalificar,e.message ?: getString(R.string.mb_error),Toast.LENGTH_LONG).show() }
+                        finally { guardando=false; it.isEnabled=true }
+                    }
+                }
+            } catch(e: CancellationException) { throw e }
+            catch(e: Exception) { Toast.makeText(this@activitycalificar,e.message ?: getString(R.string.mb_error),Toast.LENGTH_LONG).show() }
+        }
     }
 
     private fun crearEstrellas() {

@@ -96,14 +96,22 @@
                         android:text="@string/library_see_all" />
                 </LinearLayout>
                 <TextView
-                    android:text="@string/limpieza_albumes_vacios"
+                    android:id="@+id/tvEstadoFavoritos"
+                    android:text="@string/mb_vacio"
                     android:textSize="14sp"
                     android:layout_marginTop="16dp"
                     android:textColor="@color/sr_text_secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFavoritosBiblioteca"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             </LinearLayout>
             <LinearLayout
+                android:visibility="gone"
                 android:id="@+id/seccionCancionesBiblioteca"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -123,7 +131,7 @@
                         android:textSize="11sp" />
                 </LinearLayout>
                 <TextView
-                    android:text="@string/limpieza_canciones_vacias"
+                    android:text="@string/mb_vacio"
                     android:textSize="14sp"
                     android:layout_marginTop="16dp"
                     android:textColor="@color/sr_text_secondary"

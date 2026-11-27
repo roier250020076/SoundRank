@@ -1,0 +1,18 @@
+<resources>
+<string name="mb_fuente">MusicBrainz</string>
+<string name="mb_cargando">Cargando…</string>
+<string name="mb_error">No se pudo cargar. Comprueba tu conexión e inténtalo de nuevo.</string>
+<string name="mb_sesion">Inicia sesión nuevamente para conectar tu cuenta.</string>
+<string name="mb_promedio">Promedio SoundRank: %1$s</string>
+<string name="mb_propia">Tu puntuación: %1$s</string>
+<string name="mb_sin_puntos">Sin calificaciones</string>
+<string name="mb_guardar">Guardar reseña</string>
+<string name="mb_guardada">Reseña guardada</string>
+<string name="mb_favorito">Agregar a favoritos</string>
+<string name="mb_quitar_favorito">Quitar de favoritos</string>
+<string name="mb_reintentar">Reintentar</string>
+<string name="mb_resenas">Tus reseñas</string>
+<string name="mb_vacio">Todavía no hay elementos.</string>
+<string name="mb_tendencias">Tendencias</string>
+<string name="mb_tendencias_nota">Selección de MusicBrainz; todavía no refleja la actividad de SoundRank.</string>
+</resources>

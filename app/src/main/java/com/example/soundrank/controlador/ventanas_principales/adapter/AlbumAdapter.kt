@@ -4,6 +4,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.ImageView
+import coil.load
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -29,6 +31,7 @@ class AlbumAdapter(private val alPulsar: (AlbumResumen) -> Unit) :
 
         fun bind(item: AlbumResumen, alPulsar: (AlbumResumen) -> Unit) {
 
+            itemView.findViewById<ImageView>(R.id.ivAlbumReal)?.load(item.album.portadaUrl) { placeholder(R.drawable.ic_music_placeholder); error(R.drawable.ic_music_placeholder) }
             titulo.text = item.album.titulo
             artistas.text = item.artistas?.takeIf { it.isNotBlank() }
                 ?: itemView.context.getString(R.string.inicio_sin_artista)

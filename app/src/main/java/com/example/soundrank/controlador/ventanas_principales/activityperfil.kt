@@ -17,6 +17,8 @@ class activityperfil : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_perfil)
 
+        ColeccionesUsuario.conectar(this,R.id.rvFavoritosPerfil,R.id.tvEstadoFavoritosPerfil,false)
+        ColeccionesUsuario.conectar(this,R.id.rvResenasPerfil,R.id.tvEstadoResenasPerfil,true)
         // Configurar la barra de navegación marcando "Perfil" como pestaña activa
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.PERFIL)
         findViewById<View>(R.id.btnEditarPerfil).setOnClickListener {

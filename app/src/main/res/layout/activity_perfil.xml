@@ -104,6 +104,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
+                        android:id="@+id/tvConteoResenas"
                         android:text="@string/perfil_conteo_vacio"
                         android:textColor="@color/sr_text_primary"
                         android:textSize="18sp"
@@ -148,6 +149,7 @@
                     android:text="@string/profile_favorites_title" />
             </LinearLayout>
             <TextView
+                android:id="@+id/tvEstadoFavoritosPerfil"
                 android:text="@string/perfil_favoritos_vacios"
                 android:textSize="14sp"
                 android:layout_marginTop="12dp"
@@ -155,6 +157,12 @@
                 android:layout_width="match_parent"
                 android:layout_marginHorizontal="@dimen/home_padding_horizontal"
                 android:layout_height="wrap_content" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFavoritosPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             <LinearLayout
                 style="@style/SoundRank.Section">
                 <TextView
@@ -169,6 +177,21 @@
                 android:layout_width="match_parent"
                 android:layout_marginHorizontal="@dimen/home_padding_horizontal"
                 android:layout_height="wrap_content" />
+            <TextView
+                style="@style/SoundRank.Section.Title"
+                android:layout_margin="@dimen/home_padding_horizontal"
+                android:text="@string/mb_resenas" />
+            <TextView
+                android:id="@+id/tvEstadoResenasPerfil"
+                style="@style/SoundRank.Card.Subtitle"
+                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                android:text="@string/mb_vacio" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvResenasPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
         </LinearLayout>
     </ScrollView>
     <include
