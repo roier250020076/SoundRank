@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="busqueda_filtro_seleccionado">Seleccionado</string>
+    <string name="busqueda_filtro_no_seleccionado">No seleccionado</string>
+    <string name="busqueda_titulo">Búsqueda</string>
+    <string name="busqueda_hint">Canciones, álbumes o artistas</string>
+    <string name="busqueda_limpiar">Borrar búsqueda</string>
+    <string name="busqueda_todo">Todo</string>
+    <string name="busqueda_canciones">Canciones</string>
+    <string name="busqueda_albumes">Álbumes</string>
+    <string name="busqueda_artistas">Artistas</string>
+    <string name="busqueda_tipo_cancion">Canción</string>
+    <string name="busqueda_tipo_album">Álbum</string>
+    <string name="busqueda_tipo_artista">Artista</string>
+    <string name="busqueda_resultados">Resultados</string>
+    <string name="busqueda_inicial_titulo">Busca en tu biblioteca</string>
+    <string name="busqueda_inicial_descripcion">Encuentra música entre los datos guardados en este dispositivo.</string>
+    <string name="busqueda_vacia_titulo">No hay coincidencias</string>
+    <string name="busqueda_vacia_descripcion">Prueba otro nombre o cambia el filtro.</string>
+    <string name="busqueda_cargando">Buscando en tu biblioteca…</string>
+    <string name="busqueda_error_titulo">No se pudo completar la búsqueda</string>
+    <string name="busqueda_error_descripcion">Inténtalo de nuevo.</string>
+    <string name="busqueda_limite">Se muestran hasta %1$d coincidencias por tipo.</string>
+    <plurals name="busqueda_numero_resultados">
+        <item quantity="one">%d resultado</item>
+        <item quantity="other">%d resultados</item>
+    </plurals>
+</resources>

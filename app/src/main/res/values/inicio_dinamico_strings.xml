@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inicio_albumes_locales">Álbumes locales</string>
+    <string name="inicio_canciones_locales">Canciones locales</string>
+    <string name="inicio_resenas_locales">Reseñas recientes</string>
+    <string name="inicio_promedio_local">Promedio local</string>
+    <string name="inicio_en_dispositivo">En este dispositivo</string>
+    <string name="inicio_cargando">Cargando biblioteca local…</string>
+    <string name="inicio_sin_albumes">Todavía no hay álbumes en este dispositivo.</string>
+    <string name="inicio_sin_canciones">Todavía no hay canciones en este dispositivo.</string>
+    <string name="inicio_sin_resenas">Todavía no hay reseñas locales.</string>
+    <string name="inicio_sin_artista">Artista no disponible</string>
+    <string name="inicio_sin_contenido">Contenido no disponible</string>
+    <string name="inicio_sin_calificar">Sin calificaciones locales</string>
+    <string name="inicio_puntuacion_vacia">—</string>
+    <string name="inicio_puntuacion_formato">%1$.1f/10</string>
+    <string name="inicio_resena_titulo">%1$s calificó %2$s</string>
+    <string name="inicio_resena_detalle">%1$.1f/10 · %2$s</string>
+    <string name="inicio_error_local">No se pudieron cargar los datos locales.</string>
+    <string name="inicio_reintentar">Reintentar</string>
+    <string name="inicio_cargar_prueba">Cargar prueba local</string>
+    <string name="inicio_prueba_aviso">Prueba local: estos registros son sintéticos y no pertenecen a tu cuenta.</string>
+    <string name="inicio_prueba_cargada">Registros de prueba guardados en Room.</string>
+    <string name="inicio_prueba_error">No se pudieron guardar los registros de prueba.</string>
+    <string name="inicio_detalle_pendiente">Seleccionaste “%1$s”. Su detalle todavía no está conectado a los datos locales.</string>
+</resources>

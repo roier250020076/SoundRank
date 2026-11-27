@@ -2,9 +2,25 @@ package com.example.soundrank.modelo.database.dao
 
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
+import com.example.soundrank.modelo.database.relaciones.ResenaResumen
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ResenaDao : CrudDao<Resena> {
+    @Query("""
+        SELECT r.*, u.nombre AS autor,
+            COALESCE(a.titulo, c.titulo) AS tituloContenido
+        FROM resenas r
+        JOIN usuarios u ON u.id = r.usuarioId
+        LEFT JOIN albumes a ON a.musicBrainzId = r.albumId
+        LEFT JOIN canciones c ON c.musicBrainzId = r.cancionId
+        ORDER BY r.actualizadaEn DESC, r.id DESC LIMIT :limite
+    """)
+    fun observarRecientes(limite: Int): Flow<List<ResenaResumen>>
+
+    @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId ORDER BY actualizadaEn DESC, id DESC")
+    fun observarPorUsuario(usuarioId: Int): Flow<List<Resena>>
+
     @Query("SELECT * FROM resenas WHERE id = :id")
     suspend fun porId(id: Long): Resena?
 

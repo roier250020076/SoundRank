@@ -2,9 +2,13 @@ package com.example.soundrank.modelo.database.dao
 
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ListaCancionDao : CrudDao<ListaCancion> {
+    @Query("SELECT c.* FROM canciones c JOIN lista_cancion lc ON c.musicBrainzId = lc.cancionId WHERE lc.listaId = :listaId ORDER BY lc.posicion")
+    fun observarCancionesOrdenadas(listaId: Long): Flow<List<Cancion>>
+
     @Query("SELECT * FROM lista_cancion WHERE listaId = :listaId ORDER BY posicion")
     suspend fun entradas(listaId: Long): List<ListaCancion>
 

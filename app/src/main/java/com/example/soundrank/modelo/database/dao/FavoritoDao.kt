@@ -2,9 +2,13 @@ package com.example.soundrank.modelo.database.dao
 
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FavoritoDao : CrudDao<Favorito> {
+    @Query("SELECT * FROM favoritos WHERE usuarioId = :usuarioId ORDER BY creadoEn DESC, id DESC")
+    fun observarPorUsuario(usuarioId: Int): Flow<List<Favorito>>
+
     @Query("SELECT * FROM favoritos WHERE id = :id")
     suspend fun porId(id: Long): Favorito?
 

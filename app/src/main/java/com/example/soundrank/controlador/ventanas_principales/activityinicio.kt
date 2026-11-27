@@ -1,42 +1,149 @@
 package com.example.soundrank.controlador.ventanas_principales
 
 import android.os.Bundle
+import android.content.Intent
+import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.soundrank.R
+import com.example.soundrank.controlador.ventanas_principales.adapter.*
+import com.example.soundrank.herramientas.DatosPruebaInicio
+import com.example.soundrank.modelo.database.SoundRankDatabase
+import com.example.soundrank.modelo.database.relaciones.*
+import com.example.soundrank.modelo.repository.MusicaRepository
+import com.example.soundrank.modelo.repository.ResenaRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
 
-// Controlador de la pantalla de Inicio (la primera que se ve después de iniciar sesión)
+/** Primera pantalla conectada al catálogo local; no utiliza los usuarios del login. */
 class activityinicio : AppCompatActivity() {
+    private lateinit var db: SoundRankDatabase
+    private lateinit var musica: MusicaRepository
+    private lateinit var resenas: ResenaRepository
+    private lateinit var albumAdapter: AlbumAdapter
+    private lateinit var cancionAdapter: CancionAdapter
+    private lateinit var actividadAdapter: ActividadRecienteAdapter
+    private var observacion: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_inicio)
-
-        // Barra de abajo: marca "Inicio" como pestaña activa
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.INICIO)
 
-        // Abrir Detalle del Álbum al presionar el álbum GNX
-        findViewById<View>(R.id.albumGnx).setOnClickListener {
-            val intent = android.content.Intent(this, activitydetallealbum::class.java)
-            startActivity(intent)
+        db = SoundRankDatabase.obtenerInstancia(applicationContext)
+        musica = MusicaRepository(db)
+        resenas = ResenaRepository(db)
+        albumAdapter = AlbumAdapter { detallePendiente(it.album.titulo) }
+        cancionAdapter = CancionAdapter { detallePendiente(it.cancion.titulo) }
+        actividadAdapter = ActividadRecienteAdapter {
+            detallePendiente(it.tituloContenido ?: getString(R.string.inicio_sin_contenido))
         }
+        configurarLista(R.id.rvAlbumesInicio, albumAdapter, horizontal = true)
+        configurarLista(R.id.rvCancionesInicio, cancionAdapter)
+        configurarLista(R.id.rvActividadInicio, actividadAdapter)
 
-        // Por ahora estas pantallas todavía no existen:
-        // muestran "Próximamente" hasta que se creen sus activities
-        val pendientes = listOf(
-            R.id.btnBuscar, R.id.barraBusqueda,
-            R.id.tvVerTodo, R.id.tvSegunPuntuaciones, R.id.tvAmigos,
-            R.id.albumHitMeHard, R.id.albumSos,
-            R.id.cancionNotLikeUs, R.id.cancionBirds, R.id.actividadSimone
-        )
+        for (id in listOf(R.id.btnBuscar, R.id.barraBusqueda, R.id.tvVerTodo)) {
+            findViewById<View>(id).setOnClickListener {
+                startActivity(Intent(this, activitybusqueda::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+            }
+        }
+        findViewById<View>(R.id.btnReintentarInicio).setOnClickListener { observarInicio() }
+        configurarPruebaLocal()
+        observarInicio()
+    }
 
-        for (id in pendientes) {
-            findViewById<View>(id).setOnClickListener { proximamente() }
+    private fun configurarLista(id: Int, adapter: RecyclerView.Adapter<*>, horizontal: Boolean = false) {
+        findViewById<RecyclerView>(id).apply {
+            layoutManager = LinearLayoutManager(
+                this@activityinicio,
+                if (horizontal) RecyclerView.HORIZONTAL else RecyclerView.VERTICAL,
+                false
+            )
+            this.adapter = adapter
+            isNestedScrollingEnabled = false
+            itemAnimator = null
         }
     }
 
-    private fun proximamente() {
-        Toast.makeText(this, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
+    private fun observarInicio() {
+        observacion?.cancel()
+        observacion = lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                findViewById<View>(R.id.progresoInicio).isVisible = true
+                findViewById<View>(R.id.tvErrorInicio).isVisible = false
+                findViewById<View>(R.id.btnReintentarInicio).isVisible = false
+                // Previews acotadas dentro del scroll actual, no listas verticales ilimitadas.
+                combine(
+                    musica.observarAlbumes(limite = 12),
+                    musica.observarCanciones(limite = 8),
+                    resenas.observarRecientes(limite = 6)
+                ) { albumes, canciones, actividad -> DatosInicio(albumes, canciones, actividad) }
+                    .catch { error ->
+                        Log.e("SoundRankInicio", "Error al observar Room", error)
+                        findViewById<View>(R.id.progresoInicio).isVisible = false
+                        findViewById<View>(R.id.tvErrorInicio).isVisible = true
+                        findViewById<View>(R.id.btnReintentarInicio).isVisible = true
+                    }
+                    .collect { datos ->
+                        findViewById<View>(R.id.progresoInicio).isVisible = false
+                        albumAdapter.submitList(datos.albumes)
+                        cancionAdapter.submitList(datos.canciones)
+                        actividadAdapter.submitList(datos.actividad)
+                        mostrarSeccion(R.id.rvAlbumesInicio, R.id.tvSinAlbumesInicio, datos.albumes.isEmpty())
+                        mostrarSeccion(R.id.rvCancionesInicio, R.id.tvSinCancionesInicio, datos.canciones.isEmpty())
+                        mostrarSeccion(R.id.rvActividadInicio, R.id.tvSinActividadInicio, datos.actividad.isEmpty())
+                    }
+            }
+        }
     }
+
+    private fun mostrarSeccion(listaId: Int, vacioId: Int, vacia: Boolean) {
+        findViewById<View>(listaId).isVisible = !vacia
+        findViewById<View>(vacioId).isVisible = vacia
+    }
+
+    private fun configurarPruebaLocal() {
+        findViewById<View>(R.id.panelPruebaInicio).isVisible = DatosPruebaInicio.disponibles(this)
+        val boton = findViewById<Button>(R.id.btnCargarPruebaInicio)
+        boton.setOnClickListener {
+            lifecycleScope.launch {
+                boton.isEnabled = false
+                try {
+                    DatosPruebaInicio.cargar(applicationContext, db)
+                    Toast.makeText(this@activityinicio, R.string.inicio_prueba_cargada, Toast.LENGTH_SHORT).show()
+                    // No rellenamos adapters aquí: los Flow de Room notifican los cambios.
+                } catch (cancelacion: CancellationException) {
+                    throw cancelacion
+                } catch (error: Exception) {
+                    Log.e("SoundRankInicio", "Error al insertar muestras locales", error)
+                    Toast.makeText(this@activityinicio, R.string.inicio_prueba_error, Toast.LENGTH_LONG).show()
+                } finally {
+                    boton.isEnabled = true
+                }
+            }
+        }
+    }
+
+    private fun detallePendiente(titulo: String) {
+        // Las demás pantallas siguen fuera de este alcance; no abrir un detalle fijo incorrecto.
+        Toast.makeText(this, getString(R.string.inicio_detalle_pendiente, titulo), Toast.LENGTH_SHORT).show()
+    }
+
+    private data class DatosInicio(
+        val albumes: List<AlbumResumen>,
+        val canciones: List<CancionResumen>,
+        val actividad: List<ResenaResumen>
+    )
 }

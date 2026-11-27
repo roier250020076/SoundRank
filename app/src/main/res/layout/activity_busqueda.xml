@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/busquedaRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sr_background"
+    android:orientation="vertical"
+    tools:context=".controlador.ventanas_principales.activitybusqueda">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="20dp">
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnVolverBusqueda"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/register_back"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_arrow_back"
+            app:tint="@color/sr_text_primary" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:fontFamily="sans-serif"
+            android:text="@string/busqueda_titulo"
+            android:textColor="@color/sr_text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/ic_search"
+            app:tint="@color/sr_text_secondary" />
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etBusqueda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/busqueda_hint"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLength="200"
+            android:singleLine="true"
+            android:textColor="@color/sr_text_primary"
+            android:textColorHint="@color/sr_text_hint"
+            android:textCursorDrawable="@drawable/cursor_accent"
+            android:textSize="16sp" />
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnLimpiarBusqueda"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/busqueda_limpiar"
+            android:padding="14dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_close"
+            app:tint="@color/sr_text_secondary" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/home_padding_horizontal"
+        android:paddingEnd="12dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chipBusquedaTodo"
+                style="@style/SoundRank.Library.Filter"
+                android:text="@string/busqueda_todo" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chipBusquedaCanciones"
+                style="@style/SoundRank.Library.Filter"
+                android:text="@string/busqueda_canciones" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chipBusquedaAlbumes"
+                style="@style/SoundRank.Library.Filter"
+                android:text="@string/busqueda_albumes" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chipBusquedaArtistas"
+                style="@style/SoundRank.Library.Filter"
+                android:text="@string/busqueda_artistas" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/home_padding_horizontal">
+        <TextView
+            android:id="@+id/tvConteoBusqueda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/busqueda_resultados"
+            android:textColor="@color/sr_text_primary"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/inicio_en_dispositivo"
+            android:textColor="@color/sr_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBusqueda"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="4"
+            tools:listitem="@layout/item_busqueda_resultado"
+            tools:visibility="visible" />
+        <ProgressBar
+            android:id="@+id/progresoBusqueda"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/busqueda_cargando"
+            android:indeterminateTint="@color/sr_accent"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/panelEstadoBusqueda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            tools:visibility="gone">
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_search"
+                app:tint="@color/sr_text_secondary" />
+            <TextView
+                android:id="@+id/tvEstadoBusquedaTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/busqueda_inicial_titulo"
+                android:textColor="@color/sr_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvEstadoBusquedaDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/busqueda_inicial_descripcion"
+                android:textColor="@color/sr_text_secondary"
+                android:textSize="14sp" />
+            <Button
+                android:id="@+id/btnReintentarBusqueda"
+                style="@style/SoundRank.Button.Primary"
+                android:layout_marginTop="20dp"
+                android:text="@string/inicio_reintentar"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+    <TextView
+        android:id="@+id/tvLimiteBusqueda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/home_padding_horizontal"
+        android:paddingBottom="12dp"
+        android:textColor="@color/sr_text_secondary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+</LinearLayout>

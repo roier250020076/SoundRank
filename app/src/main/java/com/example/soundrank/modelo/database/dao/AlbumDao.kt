@@ -2,9 +2,32 @@ package com.example.soundrank.modelo.database.dao
 
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
+import com.example.soundrank.modelo.database.relaciones.AlbumResumen
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface AlbumDao : CrudDao<Album> {
+    @Query("""
+        SELECT a.*,
+            (SELECT GROUP_CONCAT(nombre, ', ') FROM (
+                SELECT artista.nombre AS nombre
+                FROM album_artista credito
+                JOIN artistas artista ON artista.musicBrainzId = credito.artistaId
+                WHERE credito.albumId = a.musicBrainzId
+                ORDER BY credito.ordenCredito
+            )) AS artistas
+        FROM albumes a
+        WHERE a.titulo LIKE :patron ESCAPE '\'
+            OR EXISTS (
+                SELECT 1 FROM album_artista ac
+                JOIN artistas ar ON ar.musicBrainzId = ac.artistaId
+                WHERE ac.albumId = a.musicBrainzId
+                    AND (ar.nombre LIKE :patron ESCAPE '\' OR ac.nombreAcreditado LIKE :patron ESCAPE '\')
+            )
+        ORDER BY a.actualizadoEn DESC, a.musicBrainzId LIMIT :limite
+    """)
+    fun observarResumenes(limite: Int, patron: String = "%"): Flow<List<AlbumResumen>>
+
     @Query("SELECT * FROM albumes WHERE musicBrainzId = :id")
     suspend fun porId(id: String): Album?
 
