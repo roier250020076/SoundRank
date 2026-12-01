@@ -47,7 +47,16 @@ class activityinicio : AppCompatActivity() {
         albumAdapter = AlbumAdapter { ContenidoNavegacion.abrir(this,it.album.musicBrainzId,false) }
         cancionAdapter = CancionAdapter { ContenidoNavegacion.abrir(this,it.cancion.musicBrainzId,true) }
         actividadAdapter = ActividadRecienteAdapter {
-            detallePendiente(it.tituloContenido ?: getString(R.string.inicio_sin_contenido))
+            val resena=it.resena
+            lifecycleScope.launch {
+                try {
+                    val usuario=com.example.soundrank.modelo.repository.SesionRepository(applicationContext,db).usuario()
+                    val mbid=resena.cancionId ?: requireNotNull(resena.albumId)
+                    val propia=resena.usuarioId == usuario
+                    ContenidoNavegacion.abrir(this@activityinicio,mbid,resena.cancionId != null,propia,if(propia) resena.id else null)
+                } catch(e: kotlinx.coroutines.CancellationException) { throw e }
+                catch(e: Exception) { Toast.makeText(this@activityinicio,R.string.mb_abrir_resena_error,Toast.LENGTH_LONG).show() }
+            }
         }
         configurarLista(R.id.rvAlbumesInicio, albumAdapter, horizontal = true)
         configurarLista(R.id.rvCancionesInicio, cancionAdapter)
@@ -128,11 +137,6 @@ class activityinicio : AppCompatActivity() {
             } catch(e: kotlinx.coroutines.CancellationException) { throw e }
             catch(e: Exception) { mostrarSeccion(R.id.rvAlbumesInicio,R.id.tvSinAlbumesInicio,true); findViewById<android.widget.TextView>(R.id.tvSinAlbumesInicio).setText(R.string.mb_error); findViewById<View>(R.id.btnReintentarInicio).isVisible=true }
         }
-    }
-
-    private fun detallePendiente(titulo: String) {
-        // Las demás pantallas siguen fuera de este alcance; no abrir un detalle fijo incorrecto.
-        Toast.makeText(this, getString(R.string.inicio_detalle_pendiente, titulo), Toast.LENGTH_SHORT).show()
     }
 
     private data class DatosInicio(

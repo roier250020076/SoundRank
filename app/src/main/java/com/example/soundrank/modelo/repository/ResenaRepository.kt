@@ -13,6 +13,15 @@ class ResenaRepository(private val db: SoundRankDatabase) {
 
     fun observarPorUsuario(usuarioId: Int) = dao.observarPorUsuario(usuarioId).distinctUntilChanged()
     suspend fun obtener(id: Long) = dao.porId(id)
+    suspend fun paraEditar(id: Long, usuarioId: Int, contenidoId: String, cancion: Boolean): Resena {
+        val resena = requireNotNull(dao.porId(id)) { "La reseña ya no existe" }
+        require(resena.usuarioId == usuarioId &&
+            if(cancion) resena.cancionId == contenidoId && resena.albumId == null
+            else resena.albumId == contenidoId && resena.cancionId == null) {
+            "La reseña no corresponde al usuario o contenido seleccionado"
+        }
+        return resena
+    }
     suspend fun porUsuario(usuarioId: Int) = dao.porUsuario(usuarioId)
     suspend fun deCancion(usuarioId: Int, cancionId: String) = dao.deUsuarioEnCancion(usuarioId, cancionId)
     suspend fun deAlbum(usuarioId: Int, albumId: String) = dao.deUsuarioEnAlbum(usuarioId, albumId)

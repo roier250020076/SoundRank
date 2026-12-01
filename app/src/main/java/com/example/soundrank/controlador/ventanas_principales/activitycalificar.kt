@@ -104,16 +104,18 @@ class activitycalificar : AppCompatActivity() {
     private fun cargarContenido(saved: Bundle?) {
         val id=intent.getStringExtra("mbid") ?: return
         val cancion=intent.getBooleanExtra("cancion",false)
+        val resenaId=if(intent.hasExtra("resenaId")) intent.getLongExtra("resenaId",0) else null
         lifecycleScope.launch {
             try {
                 repo.usuario()
+                val propia=repo.propia(id,cancion,resenaId)
                 repo.musica.asegurar(id,cancion)
                 val c=repo.contenido(id,cancion)
                 findViewById<TextView>(R.id.tvCalificarContenido).text=c.titulo
                 findViewById<TextView>(R.id.tvCalificarArtista).text=c.artista
                 findViewById<TextView>(R.id.tvCalificarTipo).setText(if(cancion) R.string.busqueda_tipo_cancion else R.string.busqueda_tipo_album)
                 com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivCalificarPortada),c.portada)
-                val propia=repo.propia(id,cancion)
+                findViewById<android.widget.Button>(R.id.btnPublicarResena).setText(if(propia != null) R.string.mb_guardar_cambios else R.string.mb_guardar)
                 if(saved == null) {
                     sbRating.progress=propia?.puntuacion ?: 0
                     etResena.setText(propia?.texto.orEmpty())
@@ -126,7 +128,7 @@ class activitycalificar : AppCompatActivity() {
                     if(!guardando) lifecycleScope.launch {
                         guardando=true; it.isEnabled=false
                         try {
-                            repo.guardar(id,cancion,sbRating.progress,etResena.text.toString(),findViewById<View>(R.id.chipRecomiendo).isSelected,findViewById<View>(R.id.chipReescuchar).isSelected)
+                            repo.guardar(id,cancion,sbRating.progress,etResena.text.toString(),findViewById<View>(R.id.chipRecomiendo).isSelected,findViewById<View>(R.id.chipReescuchar).isSelected,propia?.id)
                             Toast.makeText(this@activitycalificar,R.string.mb_guardada,Toast.LENGTH_SHORT).show(); finish()
                         } catch(e: CancellationException) { throw e }
                         catch(e: Exception) { Toast.makeText(this@activitycalificar,e.message ?: getString(R.string.mb_error),Toast.LENGTH_LONG).show() }

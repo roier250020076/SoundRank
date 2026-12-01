@@ -185,7 +185,7 @@
                 android:id="@+id/tvEstadoResenasPerfil"
                 style="@style/SoundRank.Card.Subtitle"
                 android:layout_marginHorizontal="@dimen/home_padding_horizontal"
-                android:text="@string/mb_vacio" />
+                android:text="@string/mb_resenas_vacias" />
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvResenasPerfil"
                 android:layout_width="match_parent"

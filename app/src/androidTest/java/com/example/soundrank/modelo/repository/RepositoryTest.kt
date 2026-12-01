@@ -102,6 +102,18 @@ class RepositoryTest {
     }
 
     @Test
+    fun editarResenaPorIdMantieneAutorYFila() = runBlocking {
+        catalogo()
+        val id=resenas.guardar(Resena(usuarioId=7,puntuacion=40,creadaEn=10,albumId="album",texto="Original"))
+        val anterior=resenas.paraEditar(id,7,"album",false)
+        assertEquals(id,resenas.guardar(anterior.copy(puntuacion=95,texto="Editada",actualizadaEn=20)))
+        val propias=withTimeout(10000) { resenas.observarPorUsuario(7).first() }
+        assertEquals(1,propias.size); assertEquals(id,propias.single().id); assertEquals("Editada",propias.single().texto)
+        try { resenas.paraEditar(id,8,"album",false); fail("Debe rechazar otro autor") } catch(_: IllegalArgumentException) { }
+        try { resenas.paraEditar(id,7,"c1",true); fail("Debe rechazar otro contenido") } catch(_: IllegalArgumentException) { }
+    }
+
+    @Test
     fun favoritosSonIdempotentesYSePuedenQuitar() = runBlocking {
         catalogo()
         assertTrue(favoritos.marcarAlbum(7, "album", 1))

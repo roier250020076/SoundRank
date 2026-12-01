@@ -14,7 +14,7 @@ object ColeccionesUsuario {
     fun conectar(a: AppCompatActivity, listaId: Int, estadoId: Int, resenas: Boolean) {
         val lista=a.findViewById<RecyclerView>(listaId)
         val estado=a.findViewById<TextView>(estadoId)
-        val adapter=ContenidoAdapter { val c=it.contenido; ContenidoNavegacion.abrir(a,c.id,c.cancion,resenas) }
+        val adapter=ContenidoAdapter { val c=it.contenido; ContenidoNavegacion.abrir(a,c.id,c.cancion,resenas,it.resenaId) }
         lista.adapter=adapter
         a.lifecycleScope.launch {
             a.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -22,7 +22,7 @@ object ColeccionesUsuario {
                     val repo=ContenidoRepository(a.applicationContext)
                     val flow=if(resenas) repo.observarResenas() else repo.observarFavoritos()
                     flow.collect { filas ->
-                        adapter.mostrar(filas); estado.isVisible=filas.isEmpty(); estado.setText(R.string.mb_vacio)
+                        adapter.mostrar(filas); estado.isVisible=filas.isEmpty(); estado.setText(if(resenas) R.string.mb_resenas_vacias else R.string.mb_vacio)
                         if(resenas) a.findViewById<TextView>(R.id.tvConteoResenas)?.text=filas.size.toString()
                     }
                 } catch(e: CancellationException) { throw e }

@@ -11,8 +11,11 @@
 <string name="mb_favorito">Agregar a favoritos</string>
 <string name="mb_quitar_favorito">Quitar de favoritos</string>
 <string name="mb_reintentar">Reintentar</string>
-<string name="mb_resenas">Tus reseñas</string>
+<string name="mb_resenas">Mis reseñas</string>
 <string name="mb_vacio">Todavía no hay elementos.</string>
 <string name="mb_tendencias">Tendencias</string>
 <string name="mb_tendencias_nota">Selección de MusicBrainz; todavía no refleja la actividad de SoundRank.</string>
+<string name="mb_guardar_cambios">Guardar cambios</string>
+<string name="mb_resenas_vacias">Todavía no has publicado reseñas.</string>
+<string name="mb_abrir_resena_error">No se pudo abrir la reseña. Inicia sesión e inténtalo de nuevo.</string>
 </resources>

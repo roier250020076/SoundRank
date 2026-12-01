@@ -19,5 +19,4 @@
     <string name="inicio_error_local">No se pudieron cargar los datos locales.</string>
     <string name="inicio_reintentar">Reintentar</string>
 
-    <string name="inicio_detalle_pendiente">Seleccionaste “%1$s”. Su detalle todavía no está conectado a los datos locales.</string>
 </resources>
