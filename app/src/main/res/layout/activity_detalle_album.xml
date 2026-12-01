@@ -15,11 +15,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="@dimen/home_padding_horizontal">
-            <Button
-                android:id="@+id/btnRegresar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/register_back" />
+            <ImageButton android:id="@+id/btnRegresar" style="@style/SoundRank.Button.Back" android:layout_marginBottom="16dp" />
             <ImageView
                 android:id="@+id/ivDetallePortada"
                 android:layout_width="220dp"
@@ -55,6 +51,8 @@
                 android:accessibilityLiveRegion="polite" />
             <Button
                 android:id="@+id/btnReintentarDetalle"
+                style="@style/SoundRank.Button.Secondary"
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mb_reintentar" />
@@ -66,6 +64,9 @@
                 android:enabled="false" />
             <Button
                 android:id="@+id/btnFavorito"
+                style="@style/SoundRank.Button.Secondary"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_heart"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mb_favorito"

@@ -59,6 +59,13 @@ class activitydetallealbum : AppCompatActivity() {
         val propia=repo.propia(mbid,cancion)
         findViewById<TextView>(R.id.tvDetallePropia).text=getString(R.string.mb_propia,propia?.let { "%.1f/10".format(it.puntuacion/10.0) } ?: getString(R.string.mb_sin_puntos))
         findViewById<View>(R.id.btnCalificarAlbum).isEnabled=true
-        findViewById<Button>(R.id.btnFavorito).apply { isEnabled=true; setText(if(repo.esFavorito(mbid,cancion)) R.string.mb_quitar_favorito else R.string.mb_favorito) }
+        val favorito = repo.esFavorito(mbid,cancion)
+        findViewById<Button>(R.id.btnFavorito).apply {
+            isEnabled = true
+            isSelected = favorito
+            setText(if (favorito) R.string.mb_quitar_favorito else R.string.mb_favorito)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(
+                if (favorito) R.drawable.ic_heart_filled else R.drawable.ic_heart, 0, 0, 0)
+        }
     }
 }

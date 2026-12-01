@@ -27,7 +27,7 @@
             android:textColor="@color/sr_text_secondary" android:textSize="14sp" />
         <Button android:id="@+id/btnGuardarPerfil" style="@style/SoundRank.Button.Primary"
             android:layout_marginTop="24dp" android:text="@string/editar_perfil_guardar" />
-        <Button android:id="@+id/btnCancelarPerfil" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button android:id="@+id/btnCancelarPerfil" style="@style/SoundRank.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="48dp" android:text="@string/editar_perfil_cancelar" />
     </LinearLayout>
 </ScrollView>

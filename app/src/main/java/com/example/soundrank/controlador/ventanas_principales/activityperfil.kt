@@ -21,6 +21,13 @@ class activityperfil : AppCompatActivity() {
         ColeccionesUsuario.conectar(this,R.id.rvResenasPerfil,R.id.tvEstadoResenasPerfil,true)
         // Configurar la barra de navegación marcando "Perfil" como pestaña activa
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.PERFIL)
+        findViewById<View>(R.id.btnCerrarSesion).setOnClickListener {
+            SesionUsuario(applicationContext).cerrar()
+            startActivity(android.content.Intent(this,
+                com.example.soundrank.controlador.autenticacion.activitylogin::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            finish()
+        }
         findViewById<View>(R.id.btnEditarPerfil).setOnClickListener {
             startActivity(android.content.Intent(this, activityeditarperfil::class.java))
         }

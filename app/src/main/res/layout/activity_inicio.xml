@@ -103,7 +103,7 @@
                 android:textColor="@color/sr_text_primary"
                 android:visibility="gone" />
             <Button
-                android:id="@+id/btnReintentarInicio"
+                android:id="@+id/btnReintentarInicio" style="@style/SoundRank.Button.Secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginStart="@dimen/home_padding_horizontal"

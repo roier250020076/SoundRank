@@ -3,7 +3,7 @@
   <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/barraNavegacion" android:clipToPadding="false" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="@dimen/spacing_l">
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="@dimen/home_padding_horizontal" android:paddingTop="16dp" android:paddingEnd="@dimen/home_padding_horizontal" android:paddingBottom="12dp">
-        <ImageView android:id="@+id/btnRegresar" android:layout_width="28dp" android:layout_height="28dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:clickable="true" android:contentDescription="@string/register_back" android:focusable="true" android:padding="2dp" android:src="@drawable/ic_arrow_back" app:tint="@color/sr_text_primary" />
+        <ImageButton android:id="@+id/btnRegresar" style="@style/SoundRank.Button.Back" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:fontFamily="sans-serif" android:text="@string/rate_title" android:textColor="@color/sr_text_primary" android:textSize="22sp" android:textStyle="bold" />
       </LinearLayout>
       <LinearLayout style="@style/SoundRank.Card" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">

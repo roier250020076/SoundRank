@@ -16,14 +16,7 @@
         android:paddingBottom="@dimen/spacing_l">
 
         <!-- ===== Regresar ===== -->
-        <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="@dimen/icon_button_size"
-            android:layout_height="@dimen/icon_button_size"
-            android:layout_marginStart="-8dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/register_back"
-            android:src="@drawable/ic_arrow_back" />
+        <ImageButton android:id="@+id/btnBack" style="@style/SoundRank.Button.Back" android:layout_marginBottom="8dp" />
 
         <!-- ===== Título + logo ===== -->
         <LinearLayout

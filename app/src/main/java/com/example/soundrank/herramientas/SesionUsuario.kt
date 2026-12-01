@@ -12,6 +12,10 @@ class SesionUsuario(context: Context) {
 
     val email get() = preferencias.getString("email", "").orEmpty()
 
+    fun cerrar() {
+        preferencias.edit().clear().apply()
+    }
+
     fun iniciar(usuario: User) {
         preferencias.edit().clear().putInt("id", usuario.id)
             .putString("nombre", usuario.nombre).putString("username", usuario.username).putString("email", usuario.email).apply()

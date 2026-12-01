@@ -21,7 +21,7 @@
             android:id="@+id/btnVolverBusqueda"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_button_secondary"
             android:contentDescription="@string/register_back"
             android:padding="12dp"
             app:srcCompat="@drawable/ic_arrow_back"
