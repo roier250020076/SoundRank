@@ -52,6 +52,25 @@ class RepositoryTest {
         }
     }
 
+    @Test
+    fun agregarFavoritasRespetaCuentaOrdenYSeleccionCompleta() = runBlocking {
+        catalogo()
+        val id = listas.crear(7, "Para el viaje", "De mis favoritos")
+        favoritos.marcarCancion(7, "c1")
+        favoritos.marcarCancion(7, "c2")
+        for ((usuario, seleccion) in listOf(8 to listOf("c1"), 7 to listOf("c1", "c3"))) {
+            try {
+                listas.agregarFavoritas(usuario, id, seleccion)
+                fail("La selección no es válida")
+            } catch (_: IllegalArgumentException) {
+                assertTrue(listas.cancionesOrdenadas(id).isEmpty())
+            }
+        }
+        listas.agregarFavoritas(7, id, listOf("c2", "c1", "c2"))
+        listas.agregarFavoritas(7, id, listOf("c1"))
+        assertEquals(listOf("c2", "c1"), listas.cancionesOrdenadas(id).map { it.musicBrainzId })
+    }
+
     private suspend fun debeRechazar(accion: suspend () -> Unit) {
         try {
             accion()

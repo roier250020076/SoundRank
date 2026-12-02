@@ -156,11 +156,9 @@
                         android:focusable="true"
                         android:text="@string/library_new_list" />
                 </LinearLayout>
-                <TextView
-                    android:text="@string/perfil_listas_vacias"
-                    android:textSize="14sp"
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/misListas"
                     android:layout_marginTop="16dp"
-                    android:textColor="@color/sr_text_secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
             </LinearLayout>

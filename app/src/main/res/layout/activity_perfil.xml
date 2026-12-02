@@ -124,6 +124,7 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
                     <TextView
+                        android:id="@+id/tvConteoListas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
@@ -184,12 +185,18 @@
                 <TextView
                     style="@style/SoundRank.Section.Title"
                     android:text="@string/profile_my_lists_title" />
+                <Button
+                    android:id="@+id/btnNuevaListaPerfil"
+                    style="@style/SoundRank.Library.Link"
+                    android:layout_width="wrap_content"
+                    android:minHeight="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:textAllCaps="false"
+                    android:text="@string/library_new_list" />
             </LinearLayout>
-            <TextView
-                android:text="@string/perfil_listas_vacias"
-                android:textSize="14sp"
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/misListas"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/sr_text_secondary"
                 android:layout_width="match_parent"
                 android:layout_marginHorizontal="@dimen/home_padding_horizontal"
                 android:layout_height="wrap_content" />

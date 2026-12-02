@@ -4,7 +4,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 
-import android.widget.Toast
+import android.content.Intent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle
 import androidx.appcompat.app.AppCompatActivity
@@ -48,10 +48,12 @@ class activitybiblioteca : AppCompatActivity() {
         }
         ColeccionesUsuario.conectar(this,R.id.rvFavoritosBiblioteca,R.id.tvEstadoFavoritos,false)
         seleccionarFiltro(filtroActual)
+        conectarMisListas(this)
 
         for (id in listOf(R.id.btnCrearListaBiblioteca, R.id.btnNuevaListaBiblioteca)) {
             findViewById<View>(id).setOnClickListener {
-                Toast.makeText(this, R.string.library_create_preview, Toast.LENGTH_SHORT).show()
+                seleccionarFiltro(R.id.chipBibliotecaListas)
+                startActivity(Intent(this, ListaActivity::class.java))
             }
         }
     }

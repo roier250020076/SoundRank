@@ -16,6 +16,10 @@ class activityperfil : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_perfil)
+        conectarMisListas(this)
+        findViewById<View>(R.id.btnNuevaListaPerfil).setOnClickListener {
+            startActivity(android.content.Intent(this, ListaActivity::class.java))
+        }
 
         ColeccionesUsuario.conectar(this,R.id.rvFavoritosPerfil,R.id.tvEstadoFavoritosPerfil,false)
         ColeccionesUsuario.conectar(this,R.id.rvResenasPerfil,R.id.tvEstadoResenasPerfil,true)

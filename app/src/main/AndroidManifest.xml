@@ -12,6 +12,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SoundRank">
+        <activity android:name=".controlador.ventanas_principales.ListaActivity"
+            android:exported="false" android:theme="@style/Theme.SoundRank.Login"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controlador.ventanas_principales.activityeditarperfil"
             android:exported="false"

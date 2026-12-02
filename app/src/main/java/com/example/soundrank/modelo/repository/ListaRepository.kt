@@ -40,6 +40,15 @@ class ListaRepository(private val db: SoundRankDatabase) {
     suspend fun quitarCancion(listaId: Long, cancionId: String, fecha: Long = System.currentTimeMillis()) =
         db.listaCancionDao().quitarCancion(listaId, cancionId, fecha)
 
+    suspend fun agregarFavoritas(usuarioId: Int, listaId: Long, seleccion: List<String>) = db.withTransaction {
+        require(obtener(listaId)?.usuarioId == usuarioId) { "No se encontró la lista." }
+        val existentes = db.listaCancionDao().entradas(listaId).map { it.cancionId }.toSet()
+        val nuevas = seleccion.distinct().filterNot { it in existentes }
+        val favoritas = db.favoritoDao().porUsuario(usuarioId).mapNotNull { it.cancionId }.toSet()
+        require(nuevas.all { it in favoritas }) { "Tus favoritos cambiaron. Revisa la selección." }
+        nuevas.forEach { agregarCancion(listaId, it) }
+    }
+
     suspend fun reordenar(listaId: Long, cancionesEnOrden: List<String>, fecha: Long = System.currentTimeMillis()) =
         db.listaCancionDao().reordenar(listaId, cancionesEnOrden, fecha)
 }
