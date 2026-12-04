@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * cancion_artista: crédito ordenado de recording. ordenCredito empieza en 0; nombreAcreditado/separador permiten representar colaboraciones sin perder el artist MBID.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

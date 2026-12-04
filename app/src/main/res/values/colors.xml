@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
 
     <!-- SoundRank -->
     <color name="sr_background">#FF0A0E0C</color>
@@ -18,7 +11,7 @@
     <color name="sr_text_primary">#FFFFFFFF</color>
     <color name="sr_text_secondary">#FFA6ABA7</color>
     <color name="sr_text_hint">#FF8C918D</color>
-    <color name="sr_divider">#FF2B312D</color>
+
     <color name="sr_ripple_dark">#33000000</color>
     <color name="sr_ripple_light">#1FFFFFFF</color>
 
@@ -26,16 +19,7 @@
     <color name="sr_card">#FF161B18</color>
     <color name="sr_nav_background">#FF141815</color>
     <color name="sr_nav_inactive">#FFC9CDCA</color>
-    <color name="sr_cover_red">#FF6E1A1A</color>
-    <color name="sr_cover_red_circle">#FFB8402C</color>
-    <color name="sr_cover_blue">#FF13213A</color>
-    <color name="sr_cover_blue_circle">#FF2D5C8A</color>
-    <color name="sr_cover_purple">#FF34163F</color>
-    <color name="sr_cover_purple_circle">#FF6C2C84</color>
-    <color name="sr_cover_green">#FF17301F</color>
-    <color name="sr_cover_green_circle">#FF2E6A44</color>
-    <color name="sr_cover_gold">#FF754D14</color>
-    <color name="sr_cover_gold_circle">#FFB87B28</color>
+
     <color name="sr_avatar">#FF3A4528</color>
 
     <!-- Perfil -->
@@ -46,5 +30,5 @@
     <color name="sr_icon_container_green">#FF23381B</color>
 
     <!-- Detalle Álbum -->
-    <color name="sr_gold">#FFD700</color>
+
 </resources>

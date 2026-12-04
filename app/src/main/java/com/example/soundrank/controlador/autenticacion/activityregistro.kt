@@ -1,5 +1,12 @@
 package com.example.soundrank.controlador.autenticacion
 
+/**
+ * Formulario activity_register.xml, abierto por tvRegister del login.
+ * btnRegister valida campos, correo, confirmación y duplicados; crea User y lo inserta en BaseDatos.
+ * btnBack y tvLogin cierran esta Activity; un registro correcto también regresa al login.
+ * Crear la cuenta no crea automáticamente favoritos ni filas de Usuario en Room.
+ */
+
 import android.os.Bundle
 import android.util.Patterns
 import android.widget.Button

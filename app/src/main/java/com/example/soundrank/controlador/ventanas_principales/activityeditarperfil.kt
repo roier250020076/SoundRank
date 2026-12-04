@@ -1,5 +1,13 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Formulario activity_editar_perfil.xml: edita nombre visible y biografía de la cuenta autenticada.
+ * PerfilLocal usa el ID del login como clave; guardar no cambia username, correo ni contraseña.
+ * btnGuardarPerfil valida nombre, escribe preferencias en Dispatchers.IO y vuelve si commit fue exitoso.
+ * btnCancelarPerfil y Atrás llaman salir: si hay cambios preguntan si descartarlos.
+ * El botón positivo del diálogo cierra; el negativo permite seguir editando.
+ */
+
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Toast
@@ -45,13 +53,16 @@ class activityeditarperfil : AppCompatActivity() {
         bio = findViewById(R.id.etBiografiaPerfil)
         nombre.setText(perfil.nombre)
         bio.setText(perfil.biografia)
+        // Comprueba cambios pendientes y ofrece descartarlos antes de volver.
         findViewById<View>(R.id.btnCancelarPerfil).setOnClickListener { salir() }
+        // Valida formulario y persiste nombre/biografía de esta cuenta.
         findViewById<View>(R.id.btnGuardarPerfil).setOnClickListener { guardar() }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = salir()
         })
     }
 
+    /** Si hay cambios sin guardar muestra diálogo de descarte; bloquea salida mientras escribe. */
     private fun salir() {
         if (guardando) return
         if (nombre.text.toString() != perfil.nombre || bio.text.toString() != perfil.biografia) {
@@ -61,6 +72,7 @@ class activityeditarperfil : AppCompatActivity() {
         } else finish()
     }
 
+    /** Valida nombre no vacío, guarda preferencias fuera del hilo principal y cierra solo con éxito. */
     private fun guardar() {
         if (guardando) return
         val nuevoNombre = nombre.text.toString().trim()

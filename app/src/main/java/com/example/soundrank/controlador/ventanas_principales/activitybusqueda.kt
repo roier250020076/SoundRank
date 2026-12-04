@@ -1,5 +1,15 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Pantalla activity_busqueda.xml: texto -> consulta StateFlow -> espera de 600 ms -> MusicaRepository.
+ * flatMapLatest descarta la búsqueda anterior al escribir; repeatOnLifecycle observa solo estando STARTED.
+ * BusquedaParcial entrega canciones, álbumes y artistas progresivamente, incluso si una categoría falla.
+ * Los chips solo filtran resultados recibidos; no lanzan otra consulta HTTP.
+ * btnVolverBusqueda cierra; btnLimpiarBusqueda borra el campo; ambos reintentos repiten la consulta.
+ * BusquedaAdapter abre Detalle para canción/álbum. Los artistas son informativos y no navegan.
+ * onSaveInstanceState conserva texto y filtro al recrear la Activity.
+ */
+
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -55,6 +65,7 @@ class activitybusqueda : AppCompatActivity() {
         campo.setText(savedInstanceState?.getString("consulta").orEmpty())
         consulta.value = campo.text.toString().trim()
         findViewById<RecyclerView>(R.id.rvBusqueda).adapter = adapter
+        // Cierra búsqueda y vuelve a la Activity anterior; no modifica el catálogo.
         findViewById<View>(R.id.btnVolverBusqueda).setOnClickListener { finish() }
         findViewById<View>(R.id.btnLimpiarBusqueda).apply {
             isVisible = campo.text.isNotEmpty()
@@ -76,7 +87,9 @@ class activitybusqueda : AppCompatActivity() {
             findViewById<View>(id).setOnClickListener { filtro = tipo; pintarFiltros(); mostrarResultados() }
         }
         pintarFiltros()
+        // Repite la consulta actual incrementando solicitudes; mantiene texto y filtro.
         findViewById<View>(R.id.btnReintentarBusqueda).setOnClickListener { solicitudes.value = ++reintento }
+        // Reintenta categorías con la misma consulta; las respuestas válidas pueden venir de caché.
         findViewById<View>(R.id.btnReintentarParcial).setOnClickListener { solicitudes.value = ++reintento }
         val musica = MusicaRepository(SoundRankDatabase.obtenerInstancia(applicationContext))
         lifecycleScope.launch {
@@ -112,6 +125,7 @@ class activitybusqueda : AppCompatActivity() {
         }
     }
 
+    /** Mapea IDs XML a TipoResultado; null representa Todo. */
     private fun filtros() = listOf(
         R.id.chipBusquedaTodo to null,
         R.id.chipBusquedaCanciones to TipoResultado.CANCION,
@@ -119,6 +133,7 @@ class activitybusqueda : AppCompatActivity() {
         R.id.chipBusquedaArtistas to TipoResultado.ARTISTA
     )
 
+    /** Marca chip activo y actualiza descripción de accesibilidad sin ejecutar red. */
     private fun pintarFiltros() = filtros().forEach { (id, tipo) ->
         findViewById<View>(id).apply {
             isSelected = filtro == tipo
@@ -128,6 +143,7 @@ class activitybusqueda : AppCompatActivity() {
         }
     }
 
+    /** Filtra en memoria, entrega filas al adaptador y distingue vacío, cargando y fallo parcial. */
     private fun mostrarResultados() {
         if (consulta.value.isBlank() || findViewById<View>(R.id.progresoBusqueda).isVisible ||
             findViewById<View>(R.id.btnReintentarBusqueda).isVisible) return
@@ -163,6 +179,7 @@ class activitybusqueda : AppCompatActivity() {
         }
     }
 
+    /** Centraliza visibilidad de progreso/lista/error y los textos de estado. */
     private fun estado(titulo: Int = R.string.busqueda_resultados, descripcion: Int = R.string.busqueda_cargando,
                        cargando: Boolean = false, error: Boolean = false) {
         findViewById<View>(R.id.progresoBusqueda).isVisible = cargando
@@ -177,6 +194,7 @@ class activitybusqueda : AppCompatActivity() {
         )
     }
 
+    /** Guarda consulta y filtro para recuperarlos tras recreación del sistema. */
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("consulta", findViewById<EditText>(R.id.etBusqueda).text.toString())
         outState.putString("filtro", filtro?.name)

@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * albumes; MusicaRepository consulta metadatos y CoverResolucion guarda portada/release. relacionado cruza album_cancion; observarResumenes incorpora créditos ordenados para Inicio.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import com.example.soundrank.modelo.database.relaciones.AlbumResumen
@@ -7,6 +13,9 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface AlbumDao : CrudDao<Album> {
+    @Query("UPDATE albumes SET portadaUrl = :url, releaseSeleccionadoId = COALESCE(:release, releaseSeleccionadoId) WHERE musicBrainzId = :id")
+    suspend fun guardarPortada(id: String, url: String, release: String?)
+
     @Query("""
         SELECT a.*,
             (SELECT GROUP_CONCAT(nombre, ', ') FROM (

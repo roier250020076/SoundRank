@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * favoritos: usuarioId es de Room y exactamente uno de cancionId/albumId define destino. Índices únicos impiden duplicados por cuenta; borrar favorito no borra música.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

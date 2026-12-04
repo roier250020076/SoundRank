@@ -103,61 +103,6 @@
             android:layout_marginTop="@dimen/spacing_m"
             android:text="@string/login_button" />
 
-        <!-- ===== Separador "o continúa con" ===== -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_l"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="@dimen/divider_height"
-                android:layout_weight="1"
-                android:background="@color/sr_divider" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_m"
-                android:layout_marginEnd="@dimen/spacing_m"
-                android:text="@string/login_divider"
-                android:textColor="@color/sr_text_secondary"
-                android:textSize="@dimen/text_caption" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="@dimen/divider_height"
-                android:layout_weight="1"
-                android:background="@color/sr_divider" />
-        </LinearLayout>
-
-        <!-- ===== Google / Apple ===== -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_l"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:id="@+id/btnGoogle"
-                style="@style/SoundRank.Button.Social"
-                android:layout_width="match_parent">
-
-                <TextView
-                    style="@style/SoundRank.Button.Social.Text"
-                    android:layout_marginEnd="@dimen/spacing_s"
-                    android:importantForAccessibility="no"
-                    android:text="@string/login_google_letter" />
-
-                <TextView
-                    style="@style/SoundRank.Button.Social.Text"
-                    android:text="@string/login_google" />
-            </LinearLayout>
-
-        </LinearLayout>
-
         <!-- Empuja el pie de página hasta abajo -->
         <Space
             android:layout_width="match_parent"

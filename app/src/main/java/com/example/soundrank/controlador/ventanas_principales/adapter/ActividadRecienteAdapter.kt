@@ -1,5 +1,10 @@
 package com.example.soundrank.controlador.ventanas_principales.adapter
 
+/**
+ * ResenaResumen de Inicio -> item_inicio_actividad.xml. Formatea autor/título, puntuación y tiempo relativo; callback decide editar reseña propia o abrir contenido ajeno.
+ * El adaptador enlaza vistas y callbacks; no guarda favoritos/reseñas ni decide la identidad de la sesión.
+ */
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup

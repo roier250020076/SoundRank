@@ -1,4 +1,11 @@
 package com.example.soundrank.modelo.repository
+
+/**
+ * Puente entre SesionUsuario (ID de soundrank.db) y Usuario (ID de soundrank_room.db).
+ * usuario busca por username y verifica email; si no existe inserta Usuario sin credenciales en Room.
+ * Devuelve el ID de Room para favoritos/reseñas/listas. No debe reutilizarse el ID del login como dueño Room.
+ * La transacción evita que búsquedas/inserciones concurrentes creen identidades inconsistentes.
+ */
 import android.content.Context
 import androidx.room.withTransaction
 import com.example.soundrank.herramientas.SesionUsuario

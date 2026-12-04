@@ -1,5 +1,12 @@
 package com.example.soundrank.controlador.autenticacion
 
+/**
+ * Entrada LAUNCHER del AndroidManifest; infla activity_login.xml.
+ * btnLogin lee etUser/etPassword y llama BaseDatos.login: consulta SQLite soundrank.db.
+ * Si coincide, SesionUsuario.iniciar guarda la identidad y abre activityinicio; finish cierra el login.
+ * tvRegister abre activityregistro. Ninguna credencial se envía a MusicBrainz ni a Room.
+ */
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button

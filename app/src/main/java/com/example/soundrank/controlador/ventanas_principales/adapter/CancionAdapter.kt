@@ -1,5 +1,11 @@
 package com.example.soundrank.controlador.ventanas_principales.adapter
 
+/**
+ * CancionResumen de Room/Inicio -> item_inicio_cancion.xml. Muestra promedio local y resuelve portada por recording MBID a 250 px. Clic devuelve la canción a Inicio.
+ * El adaptador enlaza vistas y callbacks; no guarda favoritos/reseñas ni decide la identidad de la sesión.
+ */
+
+import com.example.soundrank.modelo.repository.FuentePortada
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,6 +36,8 @@ class CancionAdapter(private val alPulsar: (CancionResumen) -> Unit) :
 
         fun bind(item: CancionResumen, alPulsar: (CancionResumen) -> Unit) {
 
+            com.example.soundrank.herramientas.Portadas.cargar(itemView.findViewById(R.id.ivInicioCancionPortada),
+                FuentePortada(cancion = item.cancion.musicBrainzId))
             val context = itemView.context
             titulo.text = item.cancion.titulo
             artistas.text = item.artistas?.takeIf { it.isNotBlank() }

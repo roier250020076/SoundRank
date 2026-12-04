@@ -1,5 +1,13 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Biblioteca activity_biblioteca.xml, accesible desde Listas en la barra inferior.
+ * ColeccionesUsuario presenta favoritos; conectarMisListas observa listas de la cuenta en Room.
+ * Chips Favoritos/Listas/Guardado alternan secciones locales y conservan selección al recrear la pantalla.
+ * Guardado muestra un estado vacío; no hay descarga de audio implementada.
+ * btnCrearListaBiblioteca y btnNuevaListaBiblioteca abren ListaActivity sin listaId para crear.
+ */
+
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -58,6 +66,7 @@ class activitybiblioteca : AppCompatActivity() {
         }
     }
 
+    /** Alterna secciones sin peticiones remotas; Guardado es actualmente un mensaje vacío. */
     private fun seleccionarFiltro(id: Int) {
         filtroActual = if (id in filtros) id else R.id.chipBibliotecaFavoritos
         for (filtro in filtros) findViewById<View>(filtro).isSelected = filtro == filtroActual
@@ -70,6 +79,7 @@ class activitybiblioteca : AppCompatActivity() {
             filtroActual == R.id.chipBibliotecaGuardado
     }
 
+    /** Conserva el chip elegido al recrear la Activity. */
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt(CLAVE_FILTRO, filtroActual)
         super.onSaveInstanceState(outState)

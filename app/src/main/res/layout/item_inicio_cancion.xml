@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- CancionAdapter enlaza recording local y promedio de reseñas. Portadas busca álbum relacionado a 250 px; clic abre Detalle con cancion=true. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     style="@style/SoundRank.Card"
     android:layout_marginBottom="8dp">
     <ImageView
+        android:id="@+id/ivInicioCancionPortada"
         android:layout_width="@dimen/home_cover_small_size"
         android:layout_height="@dimen/home_cover_small_size"
         android:background="@drawable/bg_card"
-        android:padding="12dp"
+        android:scaleType="centerCrop"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_music_placeholder" />
     <LinearLayout

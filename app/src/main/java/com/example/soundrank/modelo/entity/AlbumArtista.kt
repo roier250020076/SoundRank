@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * album_artista: crédito ordenado de un álbum; clave álbum+ordenCredito, nombreAcreditado y separador preservan la presentación original. El artista referenciado no se elimina en cascada.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

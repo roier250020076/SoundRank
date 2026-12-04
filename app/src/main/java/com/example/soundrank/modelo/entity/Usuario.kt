@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * usuarios de soundrank_room.db: identidad social local, sin contraseña. SesionRepository la enlaza por username/email al login; favoritos, reseñas y listas apuntan a este ID.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey

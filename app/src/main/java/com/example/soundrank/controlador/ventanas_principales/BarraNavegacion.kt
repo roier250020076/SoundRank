@@ -1,5 +1,12 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Conecta los IDs del include_barra_navegacion.xml en cada pantalla XML.
+ * navInicio -> activityinicio; navFeed -> activityfeed; navListas -> activitybiblioteca; navPerfil -> activityperfil.
+ * btnCalificar (+) abre activitycalificar sin contenido seleccionado. La pestaña actual no vuelve a abrirse.
+ * REORDER_TO_FRONT reutiliza una Activity existente; icono/texto activos toman sr_accent.
+ */
+
 import android.app.Activity
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -27,18 +34,23 @@ object BarraNavegacion {
         activity.findViewById<TextView>(textoId).setTextColor(verde)
 
         // 2. Qué hace cada botón
+        // Navega a Inicio, reutilizando instancia existente si corresponde.
         activity.findViewById<View>(R.id.navInicio).setOnClickListener {
             abrir(activity, actual, Pestana.INICIO, activityinicio::class.java)
         }
+        // Navega al feed de reseñas de las cuentas del dispositivo.
         activity.findViewById<View>(R.id.navFeed).setOnClickListener {
             abrir(activity, actual, Pestana.FEED, activityfeed::class.java)
         }
+        // Navega al perfil de la sesión actual.
         activity.findViewById<View>(R.id.navPerfil).setOnClickListener {
             abrir(activity, actual, Pestana.PERFIL, activityperfil::class.java)
         }
+        // Navega a Biblioteca, donde se ven favoritos y playlists.
         activity.findViewById<View>(R.id.navListas).setOnClickListener {
             abrir(activity, actual, Pestana.LISTAS, activitybiblioteca::class.java)
         }
+        // Abre Calificar sin MBID; el formulario necesita contenido seleccionado para publicar.
         activity.findViewById<View>(R.id.btnCalificar).setOnClickListener {
             val intent = Intent(activity, activitycalificar::class.java)
             activity.startActivity(intent)

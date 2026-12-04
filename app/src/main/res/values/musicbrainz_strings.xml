@@ -2,7 +2,7 @@
 <string name="mb_fuente">MusicBrainz</string>
 <string name="mb_cargando">Cargando…</string>
 <string name="mb_error">No se pudo cargar. Comprueba tu conexión e inténtalo de nuevo.</string>
-<string name="mb_sesion">Inicia sesión nuevamente para conectar tu cuenta.</string>
+
 <string name="mb_promedio">Promedio SoundRank: %1$s</string>
 <string name="mb_propia">Tu puntuación: %1$s</string>
 <string name="mb_sin_puntos">Sin calificaciones</string>

@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * album_cancion: une release-group (albumId) con recording (cancionId) por edición, disco y posición reales. Disco/posición empiezan en 1; una grabación puede aparecer varias veces.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

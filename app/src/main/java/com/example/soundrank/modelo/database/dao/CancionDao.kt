@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * canciones; MusicaRepository obtiene/observa recordings. observarResumenes une créditos y calcula promedio de reseñas locales /10, con filtro de título/artista y límite.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import com.example.soundrank.modelo.database.relaciones.CancionResumen

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="limpieza_feed_vacio">Todavía no hay publicaciones.</string>
-    <string name="limpieza_albumes_vacios">Todavía no tienes álbumes favoritos.</string>
-    <string name="limpieza_canciones_vacias">Todavía no hay canciones.</string>
+
     <string name="limpieza_cero_canciones">0 canciones</string>
-    <string name="limpieza_cero_pistas">0 pistas</string>
-    <string name="limpieza_sin_album">No hay un álbum seleccionado</string>
+
     <string name="limpieza_seleccionar_contenido">Selecciona una canción o un álbum desde Búsqueda.</string>
 </resources>

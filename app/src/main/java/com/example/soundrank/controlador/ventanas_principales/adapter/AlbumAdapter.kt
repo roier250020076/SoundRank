@@ -1,11 +1,15 @@
 package com.example.soundrank.controlador.ventanas_principales.adapter
 
+/**
+ * AlbumResumen de activityinicio -> item_inicio_album.xml. Portadas.cargar usa FuentePortada.deAlbum (250 px). Clic devuelve el álbum a Inicio para abrir Detalle.
+ * El adaptador enlaza vistas y callbacks; no guarda favoritos/reseñas ni decide la identidad de la sesión.
+ */
+
+import com.example.soundrank.modelo.repository.FuentePortada
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.ImageView
-import coil.load
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -31,7 +35,7 @@ class AlbumAdapter(private val alPulsar: (AlbumResumen) -> Unit) :
 
         fun bind(item: AlbumResumen, alPulsar: (AlbumResumen) -> Unit) {
 
-            com.example.soundrank.herramientas.Portadas.cargar(itemView.findViewById(R.id.ivAlbumReal),item.album.portadaUrl)
+            com.example.soundrank.herramientas.Portadas.cargar(itemView.findViewById(R.id.ivAlbumReal), FuentePortada.deAlbum(item.album))
             titulo.text = item.album.titulo
             artistas.text = item.artistas?.takeIf { it.isNotBlank() }
                 ?: itemView.context.getString(R.string.inicio_sin_artista)

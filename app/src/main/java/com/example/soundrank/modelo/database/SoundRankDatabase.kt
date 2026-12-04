@@ -1,5 +1,14 @@
 package com.example.soundrank.modelo.database
 
+/**
+ * Room: archivo soundrank_room.db, versión 1, catálogo y actividad de las cuentas del dispositivo.
+ * @Database registra entidades; KSP genera DAO/SQL y exporta esquema a app/schemas.
+ * obtenerInstancia mantiene singleton con applicationContext; crearEnMemoria sirve a pruebas instrumentadas.
+ * VALIDACIONES.onOpen ejecuta limpieza de muestras antiguas y crea triggers INSERT/UPDATE de integridad.
+ * ForeignKey/índices están en entidades; triggers refuerzan destino exclusivo y rangos de puntuación/posición.
+ * No se usa migración destructiva ni se abre soundrank.db desde Room.
+ */
+
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room

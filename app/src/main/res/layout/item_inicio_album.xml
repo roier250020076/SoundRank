@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AlbumAdapter enlaza AlbumResumen: título, créditos y portada a 250 px. El clic de tarjeta vuelve al callback de Inicio para abrir Detalle con release-group MBID. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     style="@style/SoundRank.Album">
     <FrameLayout

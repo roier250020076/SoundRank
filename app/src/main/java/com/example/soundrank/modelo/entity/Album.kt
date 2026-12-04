@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * albumes: musicBrainzId es release-group, releaseSeleccionadoId identifica una edición externa. portadaUrl guarda la URL resuelta; actualizadoEn controla frescura de metadatos.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

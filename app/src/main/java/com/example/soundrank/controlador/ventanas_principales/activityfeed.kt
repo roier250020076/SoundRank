@@ -1,39 +1,47 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Host XML activity_feed.xml con ComposeView feedContenido y barra inferior compartida.
+ * SocialViewModel carga reseñas de todas las cuentas locales en onStart y detiene observación en onStop.
+ * FeedSocial recibe callbacks: avatar/nombre -> abrirPerfilPublico(usuarioId); tarjeta -> abrirResena(id).
+ * Ambos destinos son SocialActivity. La portada musical no representa al autor.
+ */
+
+import com.example.soundrank.controlador.viewmodel.SocialViewModel
+import com.example.soundrank.ui.theme.TemaMusical
+import com.example.soundrank.ui.social.FeedSocial
 import android.os.Bundle
 import android.view.View
-
-import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.example.soundrank.R
 
-// Controlador de la pantalla de Feed (reseñas de las personas que sigues)
 class activityfeed : AppCompatActivity() {
+    private val modelo: SocialViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_feed)
-
-        // Barra de abajo: marca "Feed" como pestaña activa
+        val root = findViewById<View>(R.id.feedRoot)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.updatePadding(left = barras.left, top = barras.top, right = barras.right, bottom = barras.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.FEED)
-
-        // ===== Filtros: solo uno puede estar seleccionado a la vez =====
-        val filtros = listOf(
-            findViewById<View>(R.id.chipTodo),
-            findViewById<View>(R.id.chipResenas),
-            findViewById<View>(R.id.chipListas)
-        )
-        filtros[0].isSelected = true // "Todo" seleccionado al abrir
-
-        for (filtro in filtros) {
-            filtro.setOnClickListener {
-                for (otro in filtros) otro.isSelected = (otro == filtro)
-                // TODO: filtrar las publicaciones cuando vengan de la base de datos
+        findViewById<ComposeView>(R.id.feedContenido).setContent {
+            TemaMusical {
+                FeedSocial(modelo, abrirPerfil = { abrirPerfilPublico(it) },
+                    abrirResena = { abrirResena(it) })
             }
         }
-
-        findViewById<View>(R.id.tvSiguiendo).setOnClickListener {
-            Toast.makeText(this, R.string.login_coming_soon, Toast.LENGTH_SHORT).show()
-        }
     }
+
+    override fun onStart() { super.onStart(); modelo.cargar() }
+    override fun onStop() { modelo.detener(); super.onStop() }
 }

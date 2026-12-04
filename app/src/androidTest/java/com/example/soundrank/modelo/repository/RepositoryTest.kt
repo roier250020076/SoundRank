@@ -71,6 +71,31 @@ class RepositoryTest {
         assertEquals(listOf("c2", "c1"), listas.cancionesOrdenadas(id).map { it.musicBrainzId })
     }
 
+    @Test
+    fun feedIncluyeTodosLosAutoresYPerfilMuestraSoloSusColecciones() = runBlocking {
+        catalogo()
+        db.usuarioDao().insertar(Usuario(id = 8, nombre = "Otra persona", username = "otra", email = "otra@example.invalid"))
+        val propia = resenas.guardar(Resena(usuarioId = 7, puntuacion = 85, creadaEn = 10,
+            actualizadaEn = 30, cancionId = "c1", texto = "Reseña completa"))
+        val ajena = resenas.guardar(Resena(usuarioId = 8, puntuacion = 90, creadaEn = 20, albumId = "album"))
+        favoritos.marcarCancion(7, "c2")
+        favoritos.marcarCancion(8, "c3")
+        val lista = listas.crear(7, "Lista del autor")
+        listas.crear(8, "Lista ajena")
+        val social = SocialRepository(context, db)
+        val feed = withTimeout(10000) { social.feed().first() }
+        assertEquals(listOf(propia, ajena), feed.map { it.resena.id })
+        assertEquals(listOf(7, 8), feed.map { it.autor.id })
+        assertEquals("Reseña completa", social.resena(propia).first()!!.resena.texto)
+        val perfil = withTimeout(10000) { social.perfil(7).first() }
+        assertEquals(listOf("c2"), perfil.favoritos.map { it.id })
+        assertEquals(listOf(propia), perfil.resenas.map { it.resena.id })
+        assertEquals(listOf(lista), perfil.listas.map { it.lista.id })
+        assertNull(social.resena(Long.MAX_VALUE).first())
+        resenas.eliminar(propia, 7)
+        assertNull(social.resena(propia).first())
+    }
+
     private suspend fun debeRechazar(accion: suspend () -> Unit) {
         try {
             accion()

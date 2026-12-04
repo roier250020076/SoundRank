@@ -1,32 +1,49 @@
 package com.example.soundrank.modelo.repository
-import com.example.soundrank.modelo.remoto.*
-import com.google.gson.JsonParser
-import okhttp3.Request
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.CancellationException
-object PortadasRepository {
-    private val cache=java.util.concurrent.ConcurrentHashMap<String,Pair<Long,String?>>()
-    suspend fun resolver(url: String?): String? {
-        if(url==null) return null
-        val id=Regex("/release-group/([0-9a-fA-F-]{36})(?:/|$)").find(url)?.groupValues?.get(1) ?: return url.replace("http://","https://")
-        cache[id]?.takeIf { System.currentTimeMillis()-it.first < 300000 }?.let { return it.second }
-        return withContext(Dispatchers.IO) {
-            try {
-                MusicBrainz.cliente.newCall(Request.Builder().url("https://coverartarchive.org/release-group/$id").build()).execute().use { response ->
-                    if(!response.isSuccessful) {
-                        android.util.Log.d("SoundRankMB","Portada $id HTTP "+response.code)
-                        if(response.code==404) cache[id]=System.currentTimeMillis() to null
-                        return@withContext null
-                    }
-                    val body=JsonParser.parseString(response.body!!.string()).asJsonObject
-                    val front=body.lista("images").firstOrNull { it.get("front")?.asBoolean==true }
-                    val image=(front?.obj("thumbnails")?.texto("250") ?: front?.texto("image"))?.replace("http://","https://")
-                    cache[id]=System.currentTimeMillis() to image
-                    image
-                }
-            } catch(e: CancellationException) { throw e }
-            catch(e: Exception) { android.util.Log.w("SoundRankMB","Portada no disponible $id",e); null }
-        }
+
+/**
+ * API común de resolución para Portadas.cargar; FuentePortada acepta URL, grupo, release, recording o lista.
+ * candidatas delega a CoverResolucion; para una lista recorre canciones en orden hasta la primera con imagen.
+ * Lista vacía o sin imagen emite lista vacía para mantener el placeholder musical.
+ * alternativa notifica fallo de descarga a CoverResolucion y vuelve a resolver evitando esa imagen temporalmente.
+ * Las vistas XML y Compose consumen esta misma ruta, sin lógica HTTP duplicada.
+ */
+
+import android.content.Context
+import com.example.soundrank.modelo.database.SoundRankDatabase
+import com.example.soundrank.modelo.entity.Album
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
+
+data class FuentePortada(val url: String? = null, val grupo: String? = null, val release: String? = null,
+    val cancion: String? = null, val lista: Long? = null, val titulo: String? = null,
+    val ediciones: List<com.google.gson.JsonObject> = emptyList()) {
+    companion object {
+        /** Construye fuente preservando URL, release-group, edición seleccionada y título del álbum local. */
+        fun deAlbum(album: Album) = FuentePortada(album.portadaUrl, album.musicBrainzId, album.releaseSeleccionadoId, titulo = album.titulo)
     }
+}
+
+object PortadasRepository {
+    /** Registra error de la imagen y obtiene la siguiente selección disponible para la misma fuente. */
+    suspend fun alternativa(context: Context, fuente: FuentePortada, url: String,
+        pixeles: Int, estado: Int?): String? {
+        CoverResolucion.falloImagen(context, fuente, url, estado)
+        return candidatas(context, fuente, pixeles).first().firstOrNull()
+    }
+
+
+
+    /** Emite URL resuelta; en playlists observa el orden y busca la primera canción con portada. */
+    fun candidatas(context: Context, fuente: FuentePortada, pixeles: Int): Flow<List<String>> =
+        if (fuente.lista != null) {
+            SoundRankDatabase.obtenerInstancia(context).listaCancionDao().observarCancionesOrdenadas(fuente.lista).map { canciones ->
+                var url: String? = null
+                for (cancion in canciones) {
+                    url = CoverResolucion.resolver(context, FuentePortada(cancion = cancion.musicBrainzId, titulo = cancion.titulo), pixeles)
+                    if (url != null) break
+                }
+                listOfNotNull(url)
+            }
+        } else kotlinx.coroutines.flow.flow { emit(listOfNotNull(CoverResolucion.resolver(context, fuente, pixeles))) }
 }

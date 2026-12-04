@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * album_artista; MusicaRepository reemplaza créditos en transacción. artistas hace JOIN con artistas, ordenado por ordenCredito; eliminarCreditos borra enlaces, no artistas.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 

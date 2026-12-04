@@ -1,4 +1,13 @@
 package com.example.soundrank.controlador.ventanas_principales
+
+/**
+ * Detalle compartido de canción y álbum; infla activity_detalle_album.xml.
+ * Lee extras mbid (String) y cancion (Boolean) enviados por ContenidoNavegacion.
+ * cargar -> MusicaRepository.asegurar -> Room o MusicBrainz; pintar consulta contenido y reseñas locales.
+ * btnFavorito alterna Favorito mediante ContenidoRepository, sin modificar la reseña.
+ * btnCalificarAlbum abre Calificar con el mismo MBID/tipo; btnRegresar cierra; btnReintentarDetalle recarga.
+ * onResume refresca puntuación/favorito al volver. Portadas.cargar pide 500 px para el encabezado.
+ */
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -7,7 +16,6 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import coil.load
 import com.example.soundrank.R
 import com.example.soundrank.modelo.repository.ContenidoRepository
 import kotlinx.coroutines.launch
@@ -21,9 +29,13 @@ class activitydetallealbum : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState); setContentView(R.layout.activity_detalle_album)
         BarraNavegacion.configurar(this, BarraNavegacion.Pestana.INICIO)
+        // Cierra esta Activity sin guardar cambios pendientes del formulario.
         findViewById<View>(R.id.btnRegresar).setOnClickListener { finish() }
+        // Vuelve a asegurar metadatos y pintar el contenido actual.
         findViewById<View>(R.id.btnReintentarDetalle).setOnClickListener { cargar() }
+        // Abre Calificar enviando mbid y cancion del contenido mostrado.
         findViewById<View>(R.id.btnCalificarAlbum).setOnClickListener { id?.let { ContenidoNavegacion.abrir(this,it,cancion,true) } }
+        // Alterna favorito de la cuenta en Room y refresca corazón/texto; deshabilita durante escritura.
         findViewById<View>(R.id.btnFavorito).setOnClickListener {
             lifecycleScope.launch {
                 findViewById<View>(R.id.btnFavorito).isEnabled=false
@@ -35,7 +47,9 @@ class activitydetallealbum : AppCompatActivity() {
         }
     }
     override fun onResume() { super.onResume(); cargar() }
+    /** Escribe mensaje de carga/error en tvDetalleEstado. */
     private fun estado(texto: String) { findViewById<TextView>(R.id.tvDetalleEstado).text=texto }
+    /** Evita cargas simultáneas, exige mbid y asegura metadatos antes de pintar. */
     private fun cargar() {
         if(cargando) return
         val mbid=id ?: run { estado(getString(R.string.limpieza_seleccionar_contenido)); return }
@@ -48,12 +62,13 @@ class activitydetallealbum : AppCompatActivity() {
             finally { cargando=false }
         }
     }
+    /** Lee datos locales, resuelve portada 500 px y actualiza promedio, reseña propia y corazón. */
     private suspend fun pintar() {
         val mbid=requireNotNull(id); val c=repo.contenido(mbid,cancion)
         findViewById<TextView>(R.id.tvDetalleTitulo).text=c.titulo
         findViewById<TextView>(R.id.tvDetalleArtista).text=c.artista
         findViewById<TextView>(R.id.tvDetalleMetadata).text=c.metadata
-        com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivDetallePortada),c.portada)
+        com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivDetallePortada), c.fuentePortada, 500)
         val promedio=repo.promedio(mbid,cancion)
         findViewById<TextView>(R.id.tvDetallePromedio).text=getString(R.string.mb_promedio,promedio?.let { "%.1f/10".format(it) } ?: getString(R.string.mb_sin_puntos))
         val propia=repo.propia(mbid,cancion)

@@ -1,4 +1,11 @@
 package com.example.soundrank.controlador.ventanas_principales
+
+/**
+ * Puente entre RecyclerView XML y ContenidoRepository, usado por Perfil y Biblioteca.
+ * resenas=true observa las reseñas propias; false observa favoritos del usuario de SesionRepository.
+ * Cada emisión reemplaza filas, actualiza estado vacío y contador. Se detiene fuera de STARTED.
+ * Pulsar una reseña abre Calificar con resenaId; pulsar favorito abre Detalle musical.
+ */
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity

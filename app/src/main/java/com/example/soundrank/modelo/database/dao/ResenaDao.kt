@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * resenas; ResenaRepository consulta y calcula promedios locales. observarRecientes une usuarios y título, ordena por actualización/ID descendente para Inicio y Feed.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import com.example.soundrank.modelo.database.relaciones.ResenaResumen
@@ -7,6 +13,9 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ResenaDao : CrudDao<Resena> {
+    @Query("SELECT * FROM resenas WHERE id = :id")
+    fun observar(id: Long): Flow<Resena?>
+
     @Query("""
         SELECT r.*, u.nombre AS autor,
             COALESCE(a.titulo, c.titulo) AS tituloContenido

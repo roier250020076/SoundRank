@@ -1,79 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- activityfeed: feedContenido aloja FeedSocial con SocialViewModel. Avatar abre perfil público; cuerpo de tarjeta abre reseña completa. Ambos destinos son SocialActivity. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/feedRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sr_background"
-    android:fitsSystemWindows="true"
     android:orientation="vertical">
-    <ScrollView
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/feedContenido"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:overScrollMode="never"
-        android:scrollbars="none">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingTop="@dimen/spacing_m"
-            android:paddingBottom="@dimen/spacing_l">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:minHeight="@dimen/icon_button_size"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/home_padding_horizontal"
-                android:paddingEnd="@dimen/home_padding_horizontal">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="sans-serif"
-                    android:text="@string/feed_title"
-                    android:textColor="@color/sr_text_primary"
-                    android:textSize="@dimen/text_home_title"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tvSiguiendo"
-                    style="@style/SoundRank.Section.Link"
-                    android:text="@string/feed_following" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_m"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/home_padding_horizontal"
-                android:paddingEnd="@dimen/home_padding_horizontal">
-                <TextView
-                    android:id="@+id/chipTodo"
-                    style="@style/SoundRank.Chip"
-                    android:text="@string/feed_filter_all" />
-                <TextView
-                    android:id="@+id/chipResenas"
-                    style="@style/SoundRank.Chip"
-                    android:text="@string/feed_filter_reviews" />
-                <TextView
-                    android:id="@+id/chipListas"
-                    style="@style/SoundRank.Chip"
-                    android:text="@string/feed_filter_lists" />
-            </LinearLayout>
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:layout_marginTop="@dimen/spacing_m"
-                android:background="@color/sr_divider" />
-            <TextView
-                android:text="@string/limpieza_feed_vacio"
-                android:textSize="14sp"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/sr_text_secondary"
-                android:layout_width="match_parent"
-                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
-                android:layout_height="wrap_content" />
-        </LinearLayout>
-    </ScrollView>
+        android:layout_weight="1" />
     <include
+        android:id="@+id/barraNavegacion"
         layout="@layout/include_barra_navegacion" />
 </LinearLayout>

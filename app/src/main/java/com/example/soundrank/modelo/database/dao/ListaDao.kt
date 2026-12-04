@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * listas; ListaRepository consulta por propietario. observarPorUsuario añade cantidad mediante subconsulta lista_cancion y ordena por actualización descendente.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import com.example.soundrank.modelo.database.relaciones.ListaResumen

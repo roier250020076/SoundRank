@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ContenidoAdapter recibe FilaContenido de Perfil/Biblioteca. Portada 250 px separada del autor; ColeccionesUsuario decide abrir Detalle o editar reseña propia. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/SoundRank.Card"
     android:layout_marginTop="12dp">

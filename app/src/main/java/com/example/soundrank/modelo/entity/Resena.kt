@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * resenas: una reseña editable por cuenta/contenido. puntuacion 0..100 se muestra como 0.0..10.0; texto/recomienda/quiereReescuchar vienen de Calificar. Fechas en milisegundos.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

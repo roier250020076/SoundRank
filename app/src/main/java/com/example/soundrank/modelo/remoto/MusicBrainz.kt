@@ -1,5 +1,14 @@
 package com.example.soundrank.modelo.remoto
 
+/**
+ * Frontera HTTP de metadatos: Retrofit usa https://musicbrainz.org/ws/2/ y Gson devuelve JsonObject.
+ * buscar GET {entity}?query=...; obtener GET {entity}/{id}?inc=...; params incluye fmt=json.
+ * OkHttp añade User-Agent y Accept; registra URL/estado, con timeout conexión 15 s y lectura 25 s.
+ * solicitar serializa peticiones MusicBrainz con Mutex y separación mínima de 1100 ms entre inicios.
+ * CoverResolucion reutiliza cliente para JSON de Cover Art Archive; Coil descarga las imágenes por separado.
+ * texto/obj/lista extraen valores opcionales del JSON. No se envían cuentas ni reseñas a esta API.
+ */
+
 import com.google.gson.JsonObject
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit

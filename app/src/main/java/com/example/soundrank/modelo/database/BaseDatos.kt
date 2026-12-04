@@ -1,5 +1,14 @@
 package com.example.soundrank.modelo.database
 
+/**
+ * SQLiteOpenHelper del login: archivo soundrank.db, versión 2, tabla usuarios con User.
+ * activityregistro llama insertarUsuario/existe*; activitylogin llama login con usuario o correo y contraseña.
+ * idPorCuenta es usado por SocialRepository para enlazar el perfil local con Usuario de Room.
+ * Consultas parametrizadas con ?: valores no se concatenan al SQL. Cursor.use libera cada cursor.
+ * Implementación actual guarda password como texto y onUpgrade recrea la tabla; comentar no cambia ese esquema.
+ * No es la base musical: SoundRankDatabase abre otro archivo y usa IDs independientes.
+ */
+
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
@@ -62,6 +71,13 @@ class BaseDatos(context: Context) :
         }
     }
 
+    /** SocialRepository usa username y email para recuperar el ID de login y leer PerfilLocal correcto. */
+    fun idPorCuenta(username: String, email: String): Int? =
+        readableDatabase.query(TABLA_USUARIOS, arrayOf(COL_ID),
+            "$COL_USERNAME = ? AND $COL_EMAIL = ?", arrayOf(username, email), null, null, null)
+            .use { if (it.moveToFirst()) it.getInt(0) else null }
+
+    /** Consulta parametrizada compartida por validaciones de usuario/correo; cierra cursor automáticamente. */
     private fun existe(where: String, args: Array<String>): Boolean =
         readableDatabase.query(TABLA_USUARIOS, arrayOf(COL_ID), where, args, null, null, null)
             .use { it.moveToFirst() }

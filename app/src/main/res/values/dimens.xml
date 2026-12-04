@@ -14,7 +14,6 @@
     <dimen name="corner_radius_input">12dp</dimen>
     <dimen name="corner_radius_button">14dp</dimen>
     <dimen name="stroke_width">1dp</dimen>
-    <dimen name="divider_height">1dp</dimen>
 
     <!-- Logo -->
     <dimen name="logo_container_size">84dp</dimen>
@@ -49,7 +48,7 @@
     <dimen name="home_nav_icon_size">24dp</dimen>
     <dimen name="home_add_button_size">52dp</dimen>
     <dimen name="corner_radius_card">16dp</dimen>
-    <dimen name="corner_radius_cover">14dp</dimen>
+
     <dimen name="text_home_title">22sp</dimen>
     <dimen name="text_section">20sp</dimen>
     <dimen name="text_nav">11sp</dimen>

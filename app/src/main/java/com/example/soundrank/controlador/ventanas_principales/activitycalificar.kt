@@ -1,8 +1,17 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Formulario activity_calificar.xml para crear o editar una reseña local.
+ * Recibe mbid, cancion y resenaId opcional; ContenidoRepository.propia comprueba autor y destino.
+ * SeekBar trabaja con enteros 0..100; actualizarPuntuacion muestra 0.0..10.0 y colorea diez estrellas.
+ * etResena actualiza el contador; Recomiendo y Reescuchar son booleanos guardados en Resena.
+ * btnPublicarResena llama repo.guardar -> ResenaRepository -> ResenaDao, conserva ID/fecha al editar.
+ * guardando impide doble envío. btnRegresar termina sin guardar. Portada grande: 500 px.
+ * Sin mbid no carga ni habilita el formulario; el botón + de la barra no aporta un MBID.
+ */
+
 import android.content.res.ColorStateList
 import android.os.Bundle
-import coil.load
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
@@ -57,6 +66,7 @@ class activitycalificar : AppCompatActivity() {
         tvContadorCaracteres = findViewById(R.id.tvContadorCaracteres)
 
         // 1. Botón Regresar
+        // Cierra esta Activity sin guardar cambios pendientes del formulario.
         findViewById<View>(R.id.btnRegresar).setOnClickListener {
             finish()
         }
@@ -86,9 +96,9 @@ class activitycalificar : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // 5. Chips / Etiquetas seleccionables
+        // Favorito está deshabilitado en XML; se cambia desde btnFavorito de Detalle.
+        // Solo estas dos etiquetas participan en la reseña guardada.
         val chips = listOf(
-            findViewById<TextView>(R.id.chipFavorito),
             findViewById<TextView>(R.id.chipRecomiendo),
             findViewById<TextView>(R.id.chipReescuchar)
         )
@@ -101,6 +111,7 @@ class activitycalificar : AppCompatActivity() {
         cargarContenido(savedInstanceState)
     }
 
+    /** Verifica cuenta/reseña, carga título y portada; conecta Publicar después de validar destino. */
     private fun cargarContenido(saved: Bundle?) {
         val id=intent.getStringExtra("mbid") ?: return
         val cancion=intent.getBooleanExtra("cancion",false)
@@ -114,7 +125,7 @@ class activitycalificar : AppCompatActivity() {
                 findViewById<TextView>(R.id.tvCalificarContenido).text=c.titulo
                 findViewById<TextView>(R.id.tvCalificarArtista).text=c.artista
                 findViewById<TextView>(R.id.tvCalificarTipo).setText(if(cancion) R.string.busqueda_tipo_cancion else R.string.busqueda_tipo_album)
-                com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivCalificarPortada),c.portada)
+                com.example.soundrank.herramientas.Portadas.cargar(findViewById<ImageView>(R.id.ivCalificarPortada), c.fuentePortada, 500)
                 findViewById<android.widget.Button>(R.id.btnPublicarResena).setText(if(propia != null) R.string.mb_guardar_cambios else R.string.mb_guardar)
                 if(saved == null) {
                     sbRating.progress=propia?.puntuacion ?: 0
@@ -124,6 +135,7 @@ class activitycalificar : AppCompatActivity() {
                 }
                 actualizarPuntuacion(sbRating.progress)
                 for(v in listOf<View>(sbRating,etResena,findViewById(R.id.btnPublicarResena),findViewById(R.id.chipRecomiendo),findViewById(R.id.chipReescuchar))) v.isEnabled=true
+                // Envía puntuación, texto y opciones al repositorio; actualiza la reseña previa si existe.
                 findViewById<View>(R.id.btnPublicarResena).setOnClickListener {
                     if(!guardando) lifecycleScope.launch {
                         guardando=true; it.isEnabled=false
@@ -140,6 +152,7 @@ class activitycalificar : AppCompatActivity() {
         }
     }
 
+    /** Crea diez ImageView decorativos; su color representa la puntuación del SeekBar. */
     private fun crearEstrellas() {
         containerEstrellas.removeAllViews()
         listaEstrellas.clear()
@@ -160,6 +173,7 @@ class activitycalificar : AppCompatActivity() {
         }
     }
 
+    /** Convierte entero 0..100 a decimal sobre diez y redondea número de estrellas visibles. */
     private fun actualizarPuntuacion(progreso: Int) {
         val score = progreso / 10.0f
         tvRatingScore.text = String.format(Locale.US, "%.1f", score)

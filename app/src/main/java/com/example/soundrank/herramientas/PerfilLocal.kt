@@ -1,5 +1,11 @@
 package com.example.soundrank.herramientas
 
+/**
+ * SharedPreferences perfil_usuario_<ID del login>, aisladas por cuenta.
+ * Nombre y biografía los escribe activityeditarperfil y los leen activityperfil y SocialRepository.
+ * Nombre registrado es fallback cuando no existe edición. guardar usa commit y devuelve éxito real de escritura.
+ */
+
 import android.content.Context
 
 /** Preferencias por ID de cuenta. No modifica los datos registrados del login. */

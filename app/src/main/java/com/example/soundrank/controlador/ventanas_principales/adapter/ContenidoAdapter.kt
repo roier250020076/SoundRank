@@ -1,8 +1,12 @@
 package com.example.soundrank.controlador.ventanas_principales.adapter
+
+/**
+ * FilaContenido de ColeccionesUsuario -> item_contenido.xml en Perfil/Biblioteca. Portada 250 px; callback recibe contenido y resenaId para abrir Detalle o Calificar.
+ * El adaptador enlaza vistas y callbacks; no guarda favoritos/reseñas ni decide la identidad de la sesión.
+ */
 import android.view.*
 import android.widget.*
 import androidx.recyclerview.widget.RecyclerView
-import coil.load
 import com.example.soundrank.R
 import com.example.soundrank.modelo.repository.FilaContenido
 class ContenidoAdapter(private val pulsar: (FilaContenido)->Unit): RecyclerView.Adapter<ContenidoAdapter.Holder>() {
@@ -15,7 +19,7 @@ class ContenidoAdapter(private val pulsar: (FilaContenido)->Unit): RecyclerView.
         v.findViewById<TextView>(R.id.tvFilaTitulo).text=f.contenido.titulo
         v.findViewById<TextView>(R.id.tvFilaArtista).text=f.contenido.artista
         v.findViewById<TextView>(R.id.tvFilaDetalle).text=f.detalle
-        com.example.soundrank.herramientas.Portadas.cargar(v.findViewById(R.id.ivFilaPortada),f.contenido.portada)
+        com.example.soundrank.herramientas.Portadas.cargar(v.findViewById(R.id.ivFilaPortada), f.contenido.fuentePortada)
         v.setOnClickListener { pulsar(f) }
     }
     class Holder(view: View):RecyclerView.ViewHolder(view)

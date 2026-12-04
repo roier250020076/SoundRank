@@ -1,5 +1,11 @@
 package com.example.soundrank.herramientas
 
+/**
+ * SharedPreferences sesion_usuario: identidad autenticada por BaseDatos.login.
+ * iniciar guarda ID del login, nombre, username y correo; no persiste la contraseña en preferencias.
+ * cerrar limpia esta identidad, no borra bases ni perfil. SesionRepository enlaza después con Usuario de Room.
+ */
+
 import android.content.Context
 import com.example.soundrank.modelo.entity.User
 

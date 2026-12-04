@@ -9,13 +9,13 @@
     <string name="register_logo_letter">S</string>
     <string name="register_logo_description">Logo de SoundRank</string>
     <string name="register_label_name">Nombre</string>
-    <string name="register_hint_name">Tu nombre</string>
+
     <string name="register_label_username">Nombre de usuario</string>
-    <string name="register_hint_username">Tu nombre de usuario</string>
+
     <string name="register_label_email">Correo</string>
-    <string name="register_hint_email">Tu correo electrónico</string>
+
     <string name="register_label_password">Contraseña</string>
-    <string name="register_hint_password">••••••••••••</string>
+
     <string name="register_label_confirm_password">Confirmar contraseña</string>
     <string name="register_terms">Al registrarte aceptas nuestros Términos y Política de privacidad.</string>
     <string name="register_button">Crear cuenta</string>
@@ -27,31 +27,20 @@
     <string name="login_logo_description">Logo de SoundRank</string>
     <string name="login_tagline">Tu música. Tu criterio.</string>
     <string name="login_label_user">Correo o usuario</string>
-    <string name="login_hint_user">Tu correo o usuario</string>
+
     <string name="login_label_password">Contraseña</string>
-    <string name="login_hint_password">••••••••••••</string>
+
     <string name="login_button">Iniciar sesión</string>
-    <string name="login_divider">o continúa con</string>
-    <string name="login_google_letter">G</string>
-    <string name="login_google">Google</string>
-    <string name="login_apple">Apple</string>
+
     <string name="login_no_account">¿No tienes cuenta?</string>
     <string name="login_register">Regístrate</string>
-    <string name="login_coming_soon">Próximamente</string>
-    <string name="login_error_user_empty">Ingresa tu correo o usuario</string>
-    <string name="login_error_email_invalid">El correo no es válido</string>
-    <string name="login_error_password_empty">Ingresa tu contraseña</string>
-    <string name="login_error_password_short">Mínimo %1$d caracteres</string>
 
     <!-- Inicio -->
     <string name="inicio_search">Buscar</string>
     <string name="inicio_search_hint">Buscar canciones, álbumes o artistas</string>
-    <string name="inicio_trending">Tendencias</string>
+
     <string name="inicio_see_all">Ver todo</string>
-    <string name="inicio_for_you">Para ti</string>
-    <string name="inicio_by_ratings">Según tus puntuaciones</string>
-    <string name="inicio_recent_activity">Actividad reciente</string>
-    <string name="inicio_friends">Amigos</string>
+
     <string name="inicio_nav_home">Inicio</string>
     <string name="inicio_nav_feed">Feed</string>
     <string name="inicio_nav_add">Calificar</string>
@@ -59,13 +48,6 @@
     <string name="inicio_nav_profile">Perfil</string>
 
     <!-- Feed -->
-    <string name="feed_title">Feed</string>
-    <string name="feed_following">Siguiendo</string>
-    <string name="feed_filter_all">Todo</string>
-    <string name="feed_filter_reviews">Reseñas</string>
-    <string name="feed_filter_lists">Listas</string>
-    <string name="feed_like">Me gusta</string>
-    <string name="feed_comments">Comentarios</string>
 
     <!-- Perfil -->
 
@@ -75,20 +57,11 @@
 
     <string name="profile_stat_lists_label">Listas</string>
 
-    <string name="profile_stat_followers_label">Seguidores</string>
-
-    <string name="profile_stat_following_label">Siguiendo</string>
     <string name="profile_favorites_title">Favoritos</string>
-    <string name="profile_favorites_link">Ver lista</string>
+
     <string name="profile_my_lists_title">Mis listas</string>
-    <string name="profile_my_lists_link">Ver todas</string>
 
     <!-- Detalle Álbum -->
-
-    <string name="album_detail_rating_label">promedio</string>
-
-    <string name="album_detail_rate_button">Calificar este álbum</string>
-    <string name="album_detail_songs_title">Canciones</string>
 
     <!-- Calificar -->
     <string name="rate_title">Calificar</string>
@@ -101,6 +74,5 @@
     <string name="rate_tag_favorite">Favorito</string>
     <string name="rate_tag_recommend">Lo recomiendo</string>
     <string name="rate_tag_relisten">Reescuchar</string>
-    <string name="rate_publish_button">Publicar reseña</string>
 
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inicio_albumes_locales">Álbumes locales</string>
+
     <string name="inicio_canciones_locales">Canciones locales</string>
     <string name="inicio_resenas_locales">Reseñas recientes</string>
     <string name="inicio_promedio_local">Promedio local</string>

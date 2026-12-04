@@ -1,5 +1,14 @@
 package com.example.soundrank.controlador.ventanas_principales
 
+/**
+ * Pantalla activity_inicio.xml. Sus tres adaptadores reciben álbumes, canciones y actividad.
+ * cargarTendencias solicita tres release-groups a MusicaRepository; no son rankings ni puntuaciones externas.
+ * observarInicio combina Flow de Room y presenta canciones locales y reseñas recientes.
+ * btnBuscar, barraBusqueda y tvVerTodo abren activitybusqueda. btnReintentarInicio recarga ambas fuentes.
+ * Una tarjeta musical abre Detalle con MBID y tipo; una reseña propia abre Calificar para editar.
+ * La barra inferior se conecta en BarraNavegacion. Las portadas se resuelven fuera de esta Activity.
+ */
+
 import android.os.Bundle
 import android.content.Intent
 import android.util.Log
@@ -68,12 +77,14 @@ class activityinicio : AppCompatActivity() {
                     .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
             }
         }
+        // Reinicia carga de álbumes remotos y observación de canciones/reseñas locales.
         findViewById<View>(R.id.btnReintentarInicio).setOnClickListener { cargarTendencias(); observarInicio() }
 
         cargarTendencias()
         observarInicio()
     }
 
+    /** Configura orientación del RecyclerView y desactiva scroll anidado dentro del contenedor principal. */
     private fun configurarLista(id: Int, adapter: RecyclerView.Adapter<*>, horizontal: Boolean = false) {
         findViewById<RecyclerView>(id).apply {
             layoutManager = LinearLayoutManager(
@@ -87,6 +98,7 @@ class activityinicio : AppCompatActivity() {
         }
     }
 
+    /** Reinicia observación ligada a STARTED; combina datos locales y actualiza secciones vacías. */
     private fun observarInicio() {
         observacion?.cancel()
         observacion = lifecycleScope.launch {
@@ -119,11 +131,13 @@ class activityinicio : AppCompatActivity() {
         }
     }
 
+    /** Alterna lista/estado vacío según si el repositorio devolvió elementos. */
     private fun mostrarSeccion(listaId: Int, vacioId: Int, vacia: Boolean) {
         findViewById<View>(listaId).isVisible = !vacia
         findViewById<View>(vacioId).isVisible = vacia
     }
 
+    /** Carga tarjetas de álbumes remotos; ofrece reintento si MusicBrainz falla. */
     private fun cargarTendencias() {
         findViewById<android.widget.TextView>(R.id.tvSinAlbumesInicio).setText(R.string.mb_cargando)
         mostrarSeccion(R.id.rvAlbumesInicio,R.id.tvSinAlbumesInicio,true)

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+<!-- ActividadRecienteAdapter muestra autor, título y puntuación/tiempo. Inicio decide editar si la reseña pertenece a la sesión actual. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
     style="@style/SoundRank.Card"
     android:layout_marginBottom="8dp">
     <ImageView
@@ -9,7 +11,7 @@
         android:padding="8dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_person"
-        android:tint="@color/sr_text_secondary" />
+        app:tint="@color/sr_text_secondary" />
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"

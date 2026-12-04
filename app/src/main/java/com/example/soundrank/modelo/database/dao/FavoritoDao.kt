@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * favoritos; FavoritoRepository marca/quita por usuario y destino. observarPorUsuario ordena por creación descendente; EXISTS devuelve estado del corazón.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import kotlinx.coroutines.flow.Flow

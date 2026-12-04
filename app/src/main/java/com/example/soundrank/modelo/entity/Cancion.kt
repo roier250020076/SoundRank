@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * canciones: musicBrainzId es recording. No almacena portada propia: AlbumCancion enlaza al álbum y CoverResolucion reutiliza Album.portadaUrl. duracionMs es opcional.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

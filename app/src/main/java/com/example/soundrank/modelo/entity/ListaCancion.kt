@@ -1,5 +1,10 @@
 package com.example.soundrank.modelo.entity
 
+/**
+ * lista_cancion: asociación playlist/recording, única por lista+canción y lista+posición. Orden desde 0; eliminar lista borra asociaciones, no canciones del catálogo.
+ * Las anotaciones, claves y columnas permanecen sin cambios; estos comentarios describen su contrato actual.
+ */
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

@@ -1,12 +1,21 @@
 package com.example.soundrank.modelo.repository
 
+/**
+ * Importador MusicBrainz llamado por MusicaRepository; convierte JSON en entidades y créditos locales.
+ * BusquedaParcial administra búsqueda incremental; tendencias solicita tres álbumes, sin ranking de popularidad.
+ * album obtiene release-group y ediciones; cancion obtiene recording, guarda metadatos y conserva releases.
+ * Para relacionar pistas consulta release con recordings y usa posiciones reales del medio/track.
+ * MusicaRepository realiza escrituras transaccionales; CoverResolucion decide la portada disponible.
+ * Este servicio nunca importa calificaciones de MusicBrainz: las puntuaciones pertenecen a usuarios locales.
+ */
+
 import com.example.soundrank.modelo.remoto.*
 import com.example.soundrank.modelo.entity.*
 import com.google.gson.JsonObject
-import kotlinx.coroutines.flow.last
 
 /** Solo metadatos musicales; nunca importa puntuaciones externas. */
 class CatalogoRemoto(private val local: MusicaRepository) {
+    /** Llamada de búsqueda por endpoint con query, fmt=json y límite; pasa por el regulador MusicBrainz.solicitar. */
     private suspend fun buscar(tipo: String, query: String, limit: Int = 15) = MusicBrainz.solicitar {
         MusicBrainz.api.buscar(tipo, mapOf("query" to query, "fmt" to "json", "limit" to limit.toString()))
     }
@@ -16,25 +25,27 @@ class CatalogoRemoto(private val local: MusicaRepository) {
         } catch(e: kotlinx.coroutines.CancellationException) { throw e }
         catch(e: Exception) { android.util.Log.e("SoundRankMB","Falló $endpoint",e); throw e }
     }
+    /** Entrega el flujo parcial de categorías a MusicaRepository y activitybusqueda. */
     fun observarBusqueda(texto: String)=busqueda.observar(texto)
-    suspend fun buscar(texto: String)=observarBusqueda(texto).last().let {
-        if(it.fallos.isNotEmpty()) error("MusicBrainz no pudo completar todas las categorías")
-        it.resultados
-    }
+    /** Consulta primarytype:album y devuelve tres tarjetas de metadatos, sin guardar reseñas externas. */
     suspend fun tendencias(): List<ResultadoBusqueda> = buscar("release-group", "primarytype:album", 3)
         .lista("release-groups").map { ResultadoBusqueda(it.texto("id")!!, it.texto("title").orEmpty(), creditos(it), TipoResultado.ALBUM) }
+    /** Compone nombres acreditados y joinphrase, respetando colaboraciones del JSON. */
     private fun creditos(o: JsonObject) = o.lista("artist-credit").joinToString("") { (it.texto("name") ?: it.obj("artist")?.texto("name")).orEmpty() + it.texto("joinphrase").orEmpty() }
+    /** Persiste artistas acreditados antes de crear relaciones que los referencian. */
     private suspend fun artistas(o: JsonObject) {
         for (c in o.lista("artist-credit")) c.obj("artist")?.let {
             local.guardarArtista(Artista(it.texto("id")!!, it.texto("name").orEmpty(), System.currentTimeMillis(), pais = it.texto("country")))
         }
     }
+    /** Convierte recording JSON en Cancion y CancionArtista; actualizadoEn toma la hora de importación. */
     private suspend fun guardarCancion(o: JsonObject) {
         artistas(o)
         val id = o.texto("id")!!
         local.guardarCancion(Cancion(id, o.texto("title").orEmpty(), System.currentTimeMillis(), o.texto("length")?.toIntOrNull()),
             o.lista("artist-credit").mapIndexedNotNull { i, c -> c.obj("artist")?.let { CancionArtista(id, it.texto("id")!!, i, c.texto("name") ?: it.texto("name").orEmpty(), c.texto("joinphrase").orEmpty()) } })
     }
+    /** Consulta release-group con artistas/releases; prepara metadatos y URL candidata que CoverResolucion verificará. */
     suspend fun album(id: String) {
         val o = MusicBrainz.solicitar { MusicBrainz.api.obtener("release-group", id, mapOf("fmt" to "json", "inc" to "artists+releases")) }
         artistas(o)
@@ -43,9 +54,12 @@ class CatalogoRemoto(private val local: MusicaRepository) {
             "https://coverartarchive.org/release-group/$id/front-250", release?.texto("id")),
             o.lista("artist-credit").mapIndexedNotNull { i,c -> c.obj("artist")?.let { AlbumArtista(id,it.texto("id")!!,i,c.texto("name") ?: it.texto("name").orEmpty(), c.texto("joinphrase").orEmpty()) } })
     }
+    /** Importa recording primero y después pistas reales de una edición; conserva la respuesta para resolver portadas. */
     suspend fun cancion(id: String) {
         val o = MusicBrainz.solicitar { MusicBrainz.api.obtener("recording", id, mapOf("fmt" to "json", "inc" to "artists+releases+release-groups")) }
-        val release = o.lista("releases").firstOrNull { it.obj("release-group") != null } ?: run { guardarCancion(o); return }
+        guardarCancion(o)
+        CoverResolucion.conservarRecording(o)
+        val release = SeleccionPortada { _, _ -> null }.ordenar(o.lista("releases")).firstOrNull { it.obj("release-group") != null } ?: run { guardarCancion(o); return }
         val group = release.obj("release-group") ?: run { guardarCancion(o); return }
         val albumId = group.texto("id") ?: run { guardarCancion(o); return }
         album(albumId)

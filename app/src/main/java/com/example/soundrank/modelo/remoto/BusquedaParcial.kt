@@ -1,4 +1,11 @@
 package com.example.soundrank.modelo.remoto
+
+/**
+ * Orquesta búsquedas recording, release-group y artist; CatalogoRemoto inyecta la llamada HTTP.
+ * Emite resultados acumulados tras cada categoría, fallos por tipo y completada al terminar las tres.
+ * Caché en memoria de 5 minutos por texto+endpoint; máximo 60 entradas, expulsión de la más antigua.
+ * Un fallo no elimina resultados anteriores; CancellationException sí detiene el flujo.
+ */
 import com.example.soundrank.modelo.repository.*
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CancellationException
@@ -8,6 +15,7 @@ data class EstadoBusquedaRemota(val resultados: List<ResultadoBusqueda>, val fal
 /** Un fallo de una categoría no elimina las respuestas de las demás. */
 class BusquedaParcial(private val consultar: suspend (String,String)->JsonObject) {
     private val cache=linkedMapOf<Pair<String,String>,Pair<Long,List<ResultadoBusqueda>>>()
+    /** Recorre categorías, reutiliza caché por consulta/endpoint y emite resultados parciales con sus fallos. */
     fun observar(texto: String)=flow {
         val acumulados=mutableListOf<ResultadoBusqueda>()
         val fallos=mutableSetOf<TipoResultado>()

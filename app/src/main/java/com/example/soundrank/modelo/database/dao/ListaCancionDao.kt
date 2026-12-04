@@ -1,5 +1,11 @@
 package com.example.soundrank.modelo.database.dao
 
+/**
+ * lista_cancion; ListaRepository conserva orden y evita posiciones duplicadas. agregarAlFinal, reordenar y quitarCancion actualizan también la fecha de la cabecera en transacción.
+ * Room genera la implementación a partir de @Query/@Insert/@Update/@Delete.
+ * Los métodos suspend hacen una operación; Flow reemite al cambiar tablas observadas. No hacen HTTP.
+ */
+
 import androidx.room.*
 import com.example.soundrank.modelo.entity.*
 import kotlinx.coroutines.flow.Flow

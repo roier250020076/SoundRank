@@ -11,10 +11,6 @@
     <string name="library_new_list">+ Nueva</string>
     <string name="library_create_list">Crear una lista</string>
 
-    <string name="library_mark_favorite">Marcar %1$s como favorito</string>
-    <string name="library_unmark_favorite">Desmarcar %1$s como favorito</string>
-
-    <string name="library_create_preview">La creación de listas se conectará a tu biblioteca más adelante.</string>
     <string name="library_saved_empty_title">Todavía no hay elementos guardados</string>
     <string name="library_saved_empty_body">Aquí aparecerán los álbumes y canciones que guardes para después.</string>
 </resources>

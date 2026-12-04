@@ -1,5 +1,11 @@
 package com.example.soundrank.herramientas
 
+/**
+ * Rutina activa llamada por SoundRankDatabase.VALIDACIONES.onOpen, no es un generador de ejemplos.
+ * Retira solo IDs/cuenta reservados de muestras antiguas; respeta referencias de cuentas reales.
+ * Se conserva porque instalaciones existentes pueden tener esas filas. Todo se ejecuta en transacción.
+ */
+
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /** Retira únicamente los registros reservados del antiguo generador de muestras. */
