@@ -48,33 +48,56 @@ class activityregistro : AppCompatActivity() {
             val password = etPassword.text.toString()
             val confirmPassword = etConfirmPassword.text.toString()
 
+            // Limpia errores anteriores y enfoca el primer campo que necesita corregirse.
+            val campos = listOf(etNombre, etUsername, etEmail, etPassword, etConfirmPassword)
+            campos.forEach { it.error = null }
+            fun error(campo: EditText, mensaje: String) {
+                campo.error = mensaje
+                campo.requestFocus()
+            }
+
             // 1. Validar que los campos no estén vacíos
-            if (nombre.isEmpty() || username.isEmpty() || email.isEmpty() ||
-                password.isEmpty() || confirmPassword.isEmpty()
-            ) {
-                Toast.makeText(this, "Llena todos los campos", Toast.LENGTH_SHORT).show()
+            val vacio = campos.zip(listOf(nombre, username, email, password, confirmPassword))
+                .firstOrNull { it.second.isBlank() }?.first
+            if (vacio != null) {
+                error(vacio, "Completa este campo")
                 return@setOnClickListener
             }
 
-            // 2. Validar el formato del correo
-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                Toast.makeText(this, "El correo no es válido", Toast.LENGTH_SHORT).show()
+            // Letras Unicode admiten ñ y acentos; espacios separan nombres compuestos.
+            if (!ValidacionRegistro.nombreValido(nombre)) {
+                error(etNombre, "Usa solo letras y espacios, sin números ni símbolos")
+                return@setOnClickListener
+            }
+
+            // Valida usuario@dominio.extensión; no restringe a un proveedor como Gmail.
+            // Esta comprobación valida formato, no confirma que la cuenta de correo exista.
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches() ||
+                !email.substringAfter('@', "").contains('.')
+            ) {
+                error(etEmail, "Escribe un correo válido, por ejemplo nombre@gmail.com")
+                return@setOnClickListener
+            }
+
+            // Más de ocho caracteres significa un mínimo de nueve, no solo dígitos numéricos.
+            if (!ValidacionRegistro.passwordValido(password)) {
+                error(etPassword, "La contraseña debe tener al menos 9 caracteres")
                 return@setOnClickListener
             }
 
             // 3. Validar que las contraseñas sean iguales
             if (password != confirmPassword) {
-                Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show()
+                error(etConfirmPassword, "Las contraseñas no coinciden")
                 return@setOnClickListener
             }
 
             // 4. Revisar que el usuario y el correo no estén ocupados
             if (db.existeUsername(username)) {
-                Toast.makeText(this, "Ese nombre de usuario ya existe", Toast.LENGTH_SHORT).show()
+                error(etUsername, "Ese nombre de usuario ya existe")
                 return@setOnClickListener
             }
             if (db.existeEmail(email)) {
-                Toast.makeText(this, "Ese correo ya está registrado", Toast.LENGTH_SHORT).show()
+                error(etEmail, "Ese correo ya está registrado")
                 return@setOnClickListener
             }
 
@@ -98,4 +121,11 @@ class activityregistro : AppCompatActivity() {
         btnBack.setOnClickListener { finish() }
         tvIrALogin.setOnClickListener { finish() }
     }
+}
+
+/** Reglas del registro que no dependen de Android; se validan también al pegar texto. */
+internal object ValidacionRegistro {
+    private val nombre = Regex("[\\p{L}][\\p{L}\\p{M}]*(?: +[\\p{L}][\\p{L}\\p{M}]*)*")
+    fun nombreValido(valor: String) = nombre.matches(valor.trim())
+    fun passwordValido(valor: String) = valor.isNotBlank() && valor.codePointCount(0, valor.length) > 8
 }

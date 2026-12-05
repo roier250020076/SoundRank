@@ -33,6 +33,20 @@ import java.util.Locale
 // Controlador para la pantalla de Calificar (Publicar Reseña)
 class activitycalificar : AppCompatActivity() {
 
+    // La búsqueda devuelve el contenido elegido a este mismo formulario.
+    private val seleccionarContenido = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { resultado ->
+        if (resultado.resultCode == android.app.Activity.RESULT_OK) {
+            val datos = resultado.data ?: return@registerForActivityResult
+            val mbid = datos.getStringExtra("mbid") ?: return@registerForActivityResult
+            intent.putExtra("mbid", mbid)
+            intent.putExtra("cancion", datos.getBooleanExtra("cancion", false))
+            intent.removeExtra("resenaId")
+            cargarContenido(null)
+        }
+    }
+
     private val repo by lazy { ContenidoRepository(applicationContext) }
     private var guardando = false
     private lateinit var tvRatingScore: TextView
@@ -56,7 +70,13 @@ class activitycalificar : AppCompatActivity() {
 
         // Resaltar el botón "+" en la barra de navegación
         val btnCalificarNav = findViewById<ImageView>(R.id.btnCalificar)
-        btnCalificarNav?.imageTintList = ColorStateList.valueOf(getColor(R.color.sr_accent))
+        btnCalificarNav?.imageTintList = ColorStateList.valueOf(getColor(R.color.sr_on_accent))
+        findViewById<View>(R.id.tvCalificarContenido).setOnClickListener {
+            if (!intent.hasExtra("mbid")) seleccionarContenido.launch(
+                android.content.Intent(this, activitybusqueda::class.java)
+                    .putExtra("seleccionarParaResena", true)
+            )
+        }
 
         // Referencias a los componentes de la vista
         tvRatingScore = findViewById(R.id.tvRatingScore)

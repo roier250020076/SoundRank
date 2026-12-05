@@ -62,8 +62,9 @@ class ListaViewModel(app: Application, private val estado: SavedStateHandle) : A
                 if (!esPropia) mostrarSelector(false)
                 val favoritos = if (esPropia) contenido.observarFavoritos() else flowOf(emptyList())
                 combine(listas.observarCanciones(id), favoritos) { actuales, favoritas ->
-                    val ids = actuales.map { it.musicBrainzId }.toSet()
-                    actuales to favoritas.map { it.contenido }.filter { it.cancion && it.id !in ids }
+                    // Se muestran todas las canciones favoritas, incluso las ya agregadas.
+                    // La vista marca las existentes y el repositorio evita duplicados al guardar.
+                    actuales to favoritas.map { it.contenido }.filter { it.cancion }
                 }.collect { (actuales, favoritas) ->
                     canciones = actuales
                     disponibles = favoritas

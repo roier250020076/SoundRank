@@ -44,7 +44,17 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalCoroutinesApi::class)
 class activitybusqueda : AppCompatActivity() {
     private val consulta = MutableStateFlow("")
-    private val adapter = BusquedaAdapter { if (it.tipo != TipoResultado.ARTISTA) ContenidoNavegacion.abrir(this,it.id,it.tipo == TipoResultado.CANCION) }
+    private val adapter = BusquedaAdapter {
+        if (it.tipo != TipoResultado.ARTISTA) {
+            if (intent.getBooleanExtra("seleccionarParaResena", false)) {
+                // Regresa al formulario que abrió el selector, sin crear otro detalle encima.
+                setResult(android.app.Activity.RESULT_OK, android.content.Intent()
+                    .putExtra("mbid", it.id)
+                    .putExtra("cancion", it.tipo == TipoResultado.CANCION))
+                finish()
+            } else ContenidoNavegacion.abrir(this, it.id, it.tipo == TipoResultado.CANCION)
+        }
+    }
     private var filtro: TipoResultado? = null
     private var resultados = emptyList<ResultadoBusqueda>()
     private var fallos=emptySet<TipoResultado>()
