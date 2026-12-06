@@ -5,6 +5,9 @@
 
     <!-- Login: fondo oscuro desde que abre la ventana (sin destello blanco) -->
     <style name="Theme.SoundRank.Login" parent="Theme.AppCompat.NoActionBar">
+        <!-- Android 12+: inicio oscuro con el nuevo icono de SoundRank. -->
+        <item name="android:windowSplashScreenBackground">@color/sr_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_soundrank</item>
         <item name="android:windowBackground">@color/sr_background</item>
         <item name="android:colorAccent">@color/sr_accent</item>
         <item name="colorAccent">@color/sr_accent</item>

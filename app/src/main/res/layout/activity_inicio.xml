@@ -26,17 +26,14 @@
                 android:orientation="horizontal"
                 android:paddingStart="@dimen/home_padding_horizontal"
                 android:paddingEnd="12dp">
-                <FrameLayout
-                    android:layout_width="@dimen/home_logo_size"
-                    android:layout_height="@dimen/home_logo_size"
-                    android:background="@drawable/bg_logo_header">
-                    <ImageView
-                        android:layout_width="@dimen/home_logo_star_size"
-                        android:layout_height="@dimen/home_logo_star_size"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_star" />
-                </FrameLayout>
+                <!-- Marca oficial; fitCenter conserva proporciones y evita recortes. -->
+        <ImageView
+            android:layout_width="@dimen/home_logo_size"
+            android:layout_height="@dimen/home_logo_size"
+
+            android:src="@drawable/logo_soundrank"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

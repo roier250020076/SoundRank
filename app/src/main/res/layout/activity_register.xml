@@ -54,32 +54,14 @@
                     android:textSize="@dimen/text_label" />
             </LinearLayout>
 
-            <FrameLayout
-                android:id="@+id/logoContainer"
-                android:layout_width="@dimen/logo_small_container_size"
-                android:layout_height="@dimen/logo_small_container_size"
-                android:background="@drawable/bg_logo_container_small"
-                android:contentDescription="@string/register_logo_description">
+            <!-- Marca oficial; fitCenter conserva proporciones y evita recortes. -->
+        <ImageView android:id="@+id/logoContainer"
+            android:layout_width="@dimen/logo_small_container_size"
+            android:layout_height="@dimen/logo_small_container_size"
 
-                <ImageView
-                    android:layout_width="@dimen/logo_small_star_size"
-                    android:layout_height="@dimen/logo_small_star_size"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_star" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="1dp"
-                    android:fontFamily="sans-serif"
-                    android:importantForAccessibility="no"
-                    android:text="@string/register_logo_letter"
-                    android:textColor="@color/sr_on_accent"
-                    android:textSize="@dimen/text_logo_letter_small"
-                    android:textStyle="bold" />
-            </FrameLayout>
+            android:src="@drawable/logo_soundrank"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/login_logo_description" />
         </LinearLayout>
 
         <!-- ===== Nombre ===== -->
