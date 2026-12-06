@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="limpieza_cero_canciones">0 canciones</string>
-
     <string name="limpieza_seleccionar_contenido">Selecciona una canción o un álbum desde Búsqueda.</string>
 </resources>

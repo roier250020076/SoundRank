@@ -141,16 +141,6 @@
             android:inputType="textPassword" />
 
         <!-- ===== Términos ===== -->
-        <TextView
-            android:id="@+id/tvTerms"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_l"
-            android:paddingStart="@dimen/spacing_s"
-            android:paddingEnd="@dimen/spacing_s"
-            android:text="@string/register_terms"
-            android:textColor="@color/sr_text_secondary"
-            android:textSize="@dimen/text_terms" />
 
         <!-- ===== Botón Crear cuenta ===== -->
         <Button

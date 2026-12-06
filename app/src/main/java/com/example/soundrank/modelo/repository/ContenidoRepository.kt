@@ -21,7 +21,7 @@ class ContenidoRepository(context: Context,
     val musica = MusicaRepository(db)
     val resenas = ResenaRepository(db)
     val favoritos = FavoritoRepository(db)
-    private val sesion = SesionRepository(context.applicationContext, db)
+    private val sesion = SesionRepository(context.applicationContext ?: context, db)
     /** Obtiene ID social Room de la sesión autenticada; falla si no hay cuenta válida. */
     suspend fun usuario() = sesion.usuario()
     /** Prepara el DTO de UI: título, artistas, metadatos y FuentePortada con identificadores reutilizables. */

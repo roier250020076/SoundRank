@@ -3,8 +3,7 @@ package com.example.soundrank.controlador.ventanas_principales
 /**
  * Biblioteca activity_biblioteca.xml, accesible desde Listas en la barra inferior.
  * ColeccionesUsuario presenta favoritos; conectarMisListas observa listas de la cuenta en Room.
- * Chips Favoritos/Listas/Guardado alternan secciones locales y conservan selección al recrear la pantalla.
- * Guardado muestra un estado vacío; no hay descarga de audio implementada.
+ * Chips Favoritos/Listas alternan secciones locales y conservan selección al recrear la pantalla.
  * btnCrearListaBiblioteca y btnNuevaListaBiblioteca abren ListaActivity sin listaId para crear.
  */
 
@@ -66,17 +65,13 @@ class activitybiblioteca : AppCompatActivity() {
         }
     }
 
-    /** Alterna secciones sin peticiones remotas; Guardado es actualmente un mensaje vacío. */
+    /** Alterna secciones sin peticiones remotas; según el filtro seleccionado. */
     private fun seleccionarFiltro(id: Int) {
         filtroActual = if (id in filtros) id else R.id.chipBibliotecaFavoritos
         for (filtro in filtros) findViewById<View>(filtro).isSelected = filtro == filtroActual
         val favoritos = filtroActual == R.id.chipBibliotecaFavoritos
         findViewById<View>(R.id.seccionAlbumesBiblioteca).isVisible = favoritos
-        findViewById<View>(R.id.seccionCancionesBiblioteca).isVisible = false
-        findViewById<View>(R.id.seccionListasBiblioteca).isVisible =
-            filtroActual != R.id.chipBibliotecaGuardado
-        findViewById<View>(R.id.estadoGuardadoBiblioteca).isVisible =
-            filtroActual == R.id.chipBibliotecaGuardado
+        findViewById<View>(R.id.seccionListasBiblioteca).isVisible = true
     }
 
     /** Conserva el chip elegido al recrear la Activity. */
@@ -88,7 +83,7 @@ class activitybiblioteca : AppCompatActivity() {
     companion object {
         private const val CLAVE_FILTRO = "biblioteca_filtro"
         private val filtros = listOf(
-            R.id.chipBibliotecaFavoritos, R.id.chipBibliotecaListas, R.id.chipBibliotecaGuardado
+            R.id.chipBibliotecaFavoritos, R.id.chipBibliotecaListas
         )
     }
 }

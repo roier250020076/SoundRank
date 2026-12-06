@@ -73,10 +73,7 @@
                         android:id="@+id/chipBibliotecaListas"
                         style="@style/SoundRank.Library.Filter"
                         android:text="@string/library_filter_lists" />
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/chipBibliotecaGuardado"
-                        style="@style/SoundRank.Library.Filter"
-                        android:text="@string/library_filter_saved" />
+
                 </LinearLayout>
             </HorizontalScrollView>
             <LinearLayout
@@ -89,12 +86,7 @@
                     <TextView
                         style="@style/SoundRank.Library.Heading"
                         android:text="@string/library_albums_title" />
-                    <TextView
-                        android:id="@+id/btnVerAlbumesBiblioteca"
-                        style="@style/SoundRank.Library.Link"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:text="@string/library_see_all" />
+
                 </LinearLayout>
                 <TextView
                     android:id="@+id/tvEstadoFavoritos"
@@ -111,34 +103,7 @@
                     android:nestedScrollingEnabled="false"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             </LinearLayout>
-            <LinearLayout
-                android:visibility="gone"
-                android:id="@+id/seccionCancionesBiblioteca"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical">
-                <LinearLayout
-                    style="@style/SoundRank.Library.Section">
-                    <TextView
-                        style="@style/SoundRank.Library.Heading"
-                        android:text="@string/library_songs_title" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/limpieza_cero_canciones"
-                        android:textColor="@color/sr_text_secondary"
-                        android:textSize="11sp" />
-                </LinearLayout>
-                <TextView
-                    android:text="@string/mb_vacio"
-                    android:textSize="14sp"
-                    android:layout_marginTop="16dp"
-                    android:textColor="@color/sr_text_secondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/seccionListasBiblioteca"
                 android:layout_width="match_parent"
@@ -163,32 +128,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
             </LinearLayout>
-            <LinearLayout
-                android:id="@+id/estadoGuardadoBiblioteca"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="24dp"
-                android:visibility="gone">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/library_saved_empty_title"
-                    android:textColor="@color/sr_text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center"
-                    android:text="@string/library_saved_empty_body"
-                    android:textColor="@color/sr_text_secondary"
-                    android:textSize="14sp" />
-            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
     <FrameLayout

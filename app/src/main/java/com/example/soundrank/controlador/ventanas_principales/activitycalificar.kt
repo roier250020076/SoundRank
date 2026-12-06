@@ -116,7 +116,7 @@ class activitycalificar : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // Favorito está deshabilitado en XML; se cambia desde btnFavorito de Detalle.
+        // Los favoritos se cambian desde btnFavorito de Detalle.
         // Solo estas dos etiquetas participan en la reseña guardada.
         val chips = listOf(
             findViewById<TextView>(R.id.chipRecomiendo),

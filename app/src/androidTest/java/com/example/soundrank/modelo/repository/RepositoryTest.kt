@@ -24,7 +24,7 @@ class RepositoryTest {
     private lateinit var resenas: ResenaRepository
     private lateinit var favoritos: FavoritoRepository
     private lateinit var listas: ListaRepository
-    private val context get() = InstrumentationRegistry.getInstrumentation().context
+    private val context get() = com.example.soundrank.herramientas.contextoPruebas()
 
     @Before
     fun preparar() {

@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SoundRankDatabaseTest {
     private lateinit var db: SoundRankDatabase
-    private val context: Context get() = InstrumentationRegistry.getInstrumentation().context
+    private val context: Context get() = com.example.soundrank.herramientas.contextoPruebas()
     private val usuarioId = 42
 
     @Before
@@ -282,6 +282,8 @@ class SoundRankDatabaseTest {
     fun roomPersisteAlReabrirYSigueSeparadoDelLogin() = runBlocking {
         // Se trabaja exclusivamente en el almacenamiento del APK de pruebas.
         check(context.packageName.endsWith(".test"))
+        // El APK de pruebas puede no tener aún el directorio databases en un dispositivo real.
+        requireNotNull(context.getDatabasePath("soundrank.db").parentFile).mkdirs()
         val username = "compat_${System.nanoTime()}"
         val legacy = BaseDatos(context)
         var archivoRoom: SoundRankDatabase? = null

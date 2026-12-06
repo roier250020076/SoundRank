@@ -108,10 +108,9 @@ class activityinicio : AppCompatActivity() {
                 findViewById<View>(R.id.btnReintentarInicio).isVisible = false
                 // Previews acotadas dentro del scroll actual, no listas verticales ilimitadas.
                 combine(
-                    musica.observarAlbumes(limite = 12),
                     musica.observarCanciones(limite = 8),
                     resenas.observarRecientes(limite = 6)
-                ) { albumes, canciones, actividad -> DatosInicio(albumes, canciones, actividad) }
+                ) { canciones, actividad -> DatosInicio(canciones, actividad) }
                     .catch { error ->
                         Log.e("SoundRankInicio", "Error al observar Room", error)
                         findViewById<View>(R.id.progresoInicio).isVisible = false
@@ -154,7 +153,6 @@ class activityinicio : AppCompatActivity() {
     }
 
     private data class DatosInicio(
-        val albumes: List<AlbumResumen>,
         val canciones: List<CancionResumen>,
         val actividad: List<ResenaResumen>
     )
