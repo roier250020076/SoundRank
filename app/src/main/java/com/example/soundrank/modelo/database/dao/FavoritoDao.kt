@@ -12,6 +12,10 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FavoritoDao : CrudDao<Favorito> {
+    /** Canciones favoritas reales de la cuenta; no depende de portadas ni de MusicBrainz. */
+    @Query("SELECT c.* FROM favoritos f JOIN canciones c ON c.musicBrainzId = f.cancionId WHERE f.usuarioId = :usuarioId ORDER BY f.creadoEn DESC, f.id DESC")
+    fun observarCanciones(usuarioId: Int): Flow<List<Cancion>>
+
     @Query("SELECT * FROM favoritos WHERE usuarioId = :usuarioId ORDER BY creadoEn DESC, id DESC")
     fun observarPorUsuario(usuarioId: Int): Flow<List<Favorito>>
 

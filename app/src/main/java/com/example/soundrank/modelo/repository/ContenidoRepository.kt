@@ -70,6 +70,7 @@ class ContenidoRepository(context: Context,
     } }
     /** Convierte favoritos de la cuenta en filas musicales; también alimenta selector de playlist. */
     suspend fun observarFavoritos() = favoritos.observarPorUsuario(usuario()).map { lista -> lista.map {
-        FilaContenido(contenido(it.cancionId ?: it.albumId!!, it.cancionId != null), "")
+        FilaContenido(contenido(it.cancionId ?: it.albumId!!, it.cancionId != null),
+            if (it.cancionId != null) "Canción" else "Álbum")
     } }
 }

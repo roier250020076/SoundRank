@@ -14,6 +14,25 @@ import com.example.soundrank.modelo.entity.Lista
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 class ListaRepository(private val db: SoundRankDatabase) {
+    /** Expande álbumes favoritos a recordings y confirma toda la selección atómicamente. */
+    suspend fun agregarContenidosFavoritos(usuarioId: Int, listaId: Long, seleccion: List<Contenido>) {
+        require(obtener(listaId)?.usuarioId == usuarioId) { "No se encontró la lista." }
+        fun coincide(f: com.example.soundrank.modelo.entity.Favorito, c: Contenido) =
+            if (c.cancion) f.cancionId == c.id else f.albumId == c.id
+        val favoritas = db.favoritoDao().porUsuario(usuarioId)
+        require(seleccion.all { c -> favoritas.any { coincide(it, c) } }) { "Tus favoritos cambiaron." }
+        // No se mantiene abierta una transacción Room durante peticiones MusicBrainz.
+        val musica = MusicaRepository(db)
+        val canciones = seleccion.flatMap { if (it.cancion) listOf(it.id) else musica.cancionesParaLista(it.id) }.distinct()
+        require(canciones.isNotEmpty()) { "No se encontraron canciones para añadir." }
+        db.withTransaction {
+            require(obtener(listaId)?.usuarioId == usuarioId) { "No se encontró la lista." }
+            val actuales = db.favoritoDao().porUsuario(usuarioId)
+            require(seleccion.all { c -> actuales.any { coincide(it, c) } }) { "Tus favoritos cambiaron." }
+            val existentes = db.listaCancionDao().entradas(listaId).map { it.cancionId }.toSet()
+            canciones.filterNot { it in existentes }.forEach { agregarCancion(listaId, it) }
+        }
+    }
     /** Cabeceras y cantidad de canciones de las listas del propietario Room. */
     fun observarPorUsuario(usuarioId: Int) = db.listaDao().observarPorUsuario(usuarioId).distinctUntilChanged()
     /** Canciones de la playlist ordenadas por ListaCancion.posicion; actualiza Compose al añadir. */

@@ -54,6 +54,27 @@ class CatalogoRemoto(private val local: MusicaRepository) {
             "https://coverartarchive.org/release-group/$id/front-250", release?.texto("id")),
             o.lista("artist-credit").mapIndexedNotNull { i,c -> c.obj("artist")?.let { AlbumArtista(id,it.texto("id")!!,i,c.texto("name") ?: it.texto("name").orEmpty(), c.texto("joinphrase").orEmpty()) } })
     }
+
+    /** Importa pistas de la edición del álbum solo cuando el usuario decide añadirlo. */
+    suspend fun pistasAlbum(id: String) {
+        if (local.obtenerAlbum(id)?.releaseSeleccionadoId == null) album(id)
+        val release = requireNotNull(local.obtenerAlbum(id)?.releaseSeleccionadoId) { "El álbum no tiene una edición disponible." }
+        val edicion = MusicBrainz.solicitar {
+            MusicBrainz.api.obtener("release", release, mapOf("fmt" to "json", "inc" to "recordings+artist-credits"))
+        }
+        val pistas = mutableListOf<AlbumCancion>()
+        for (medio in edicion.lista("media")) for (pista in medio.lista("tracks")) {
+            val recording = pista.obj("recording") ?: continue
+            val recordingId = recording.texto("id") ?: continue
+            val disco = medio.texto("position")?.toIntOrNull() ?: continue
+            val posicion = pista.texto("position")?.toIntOrNull() ?: continue
+            guardarCancion(recording)
+            pistas.add(AlbumCancion(id, release, disco, posicion, recordingId,
+                pista.texto("title").orEmpty(), pista.texto("length")?.toIntOrNull()))
+        }
+        require(pistas.isNotEmpty()) { "MusicBrainz no tiene canciones para esta edición." }
+        local.guardarPistas(id, release, pistas)
+    }
     /** Importa recording primero y después pistas reales de una edición; conserva la respuesta para resolver portadas. */
     suspend fun cancion(id: String) {
         val o = MusicBrainz.solicitar { MusicBrainz.api.obtener("recording", id, mapOf("fmt" to "json", "inc" to "artists+releases+release-groups")) }

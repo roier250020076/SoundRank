@@ -15,6 +15,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 class FavoritoRepository(private val db: SoundRankDatabase) {
     private val dao = db.favoritoDao()
 
+    /** Fuente directa del selector de playlists, ligada a los favoritos guardados en Room. */
+    fun observarCanciones(usuarioId: Int) = dao.observarCanciones(usuarioId).distinctUntilChanged()
+
     /** Flow para Perfil/Biblioteca/selector de playlist, ordenado por creación descendente. */
     fun observarPorUsuario(usuarioId: Int) = dao.observarPorUsuario(usuarioId).distinctUntilChanged()
     /** Lee favoritos una sola vez para operaciones de repositorios y pruebas. */

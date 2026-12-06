@@ -16,6 +16,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 /** Catálogo local con metadatos remotos bajo demanda. */
 class MusicaRepository(private val db: SoundRankDatabase) {
+    /** Room es la primera fuente; la red solo se usa si aún no hay pistas de la edición. */
+    suspend fun cancionesParaLista(albumId: String): List<String> {
+        if (pistasDeAlbum(albumId).isEmpty()) remoto.pistasAlbum(albumId)
+        return pistasDeAlbum(albumId).map { it.cancion.musicBrainzId }.distinct()
+    }
     private val remoto by lazy { CatalogoRemoto(this) }
     /** Delega a BusquedaParcial mediante CatalogoRemoto; emite categorías a medida que responden. */
     fun observarBusquedaRemota(texto: String) = remoto.observarBusqueda(texto)

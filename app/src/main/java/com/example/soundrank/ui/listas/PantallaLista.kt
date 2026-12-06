@@ -81,19 +81,21 @@ internal fun PantallaLista(modelo: ListaViewModel, volver: () -> Unit, abrir: (S
                     modelo.elegir -> {
                         item { Text(lista.nombre, color = MaterialTheme.colorScheme.primary) }
                         item { Text(if (modelo.disponibles.isEmpty())
-                            "No hay canciones favoritas pendientes. Marca una canción como favorita para añadirla aquí."
-                            else "Elige canciones de tus favoritos.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                        items(modelo.disponibles, key = { it.id }) { cancion ->
-                            val agregada = modelo.canciones.any { it.musicBrainzId == cancion.id }
-                            val marcada = agregada || cancion.id in seleccion
+                            "Todavía no tienes favoritos. Marca una canción como favorita para añadirla aquí."
+                            else "Elige tus favoritos. Al seleccionar un álbum se añadirán sus canciones.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        items(modelo.disponibles, key = { "${it.cancion}:${it.id}" }) { cancion ->
+                            val agregada = cancion.cancion && modelo.canciones.any { it.musicBrainzId == cancion.id }
+                            val clave = "${cancion.cancion}:${cancion.id}"
+                            val marcada = agregada || clave in seleccion
                             Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
                                 Row(Modifier.fillMaxWidth().toggleable(marcada, enabled = !modelo.guardando && !agregada,
                                     role = Role.Checkbox, onValueChange = { incluir ->
-                                        seleccion = ArrayList(if (incluir) seleccion + cancion.id else seleccion - cancion.id)
+                                        seleccion = ArrayList(if (incluir) seleccion + clave else seleccion - clave)
                                     }).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Text(cancion.titulo, fontWeight = FontWeight.SemiBold)
                                         Text(cancion.artista, style = MaterialTheme.typography.bodySmall)
+                                        Text(if (cancion.cancion) "Canción" else "Álbum · añadir todas sus canciones", style = MaterialTheme.typography.labelSmall)
                                         if (agregada) Text("Ya está en la lista", style = MaterialTheme.typography.labelSmall)
                                     }
                                     Checkbox(checked = marcada, onCheckedChange = null)
@@ -115,10 +117,10 @@ internal fun PantallaLista(modelo: ListaViewModel, volver: () -> Unit, abrir: (S
                 }
             }
             if (modelo.elegir && !modelo.cargando) {
-                val ids = seleccion.filter { id -> modelo.disponibles.any { it.id == id } && modelo.canciones.none { it.musicBrainzId == id } }
+                val ids = seleccion.filter { clave -> modelo.disponibles.any { "${it.cancion}:${it.id}" == clave && (!it.cancion || modelo.canciones.none { c -> c.musicBrainzId == it.id }) } }
                 Button(onClick = { if (ids.isEmpty()) atras() else modelo.agregar(ids) },
                     enabled = !modelo.guardando, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    Text(if (ids.isEmpty()) "Ver mi lista" else "Añadir " + cantidadCanciones(ids.size))
+                    Text(if (modelo.guardando) "Añadiendo…" else if (ids.isEmpty()) "Ver mi lista" else "Añadir seleccionados (${ids.size})")
                 }
             }
         }

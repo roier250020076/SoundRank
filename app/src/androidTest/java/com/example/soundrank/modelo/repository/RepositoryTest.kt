@@ -53,6 +53,37 @@ class RepositoryTest {
     }
 
     @Test
+    fun seleccionMixtaExpandeAlbumYEvitaCancionesDuplicadas() = runBlocking {
+        catalogo()
+        musica.guardarPistas("album", "edicion", listOf(
+            AlbumCancion("album", "edicion", 1, 1, "c1", "Primera"),
+            AlbumCancion("album", "edicion", 1, 2, "c2", "Segunda")))
+        favoritos.marcarAlbum(7, "album")
+        favoritos.marcarCancion(7, "c1")
+        val lista = listas.crear(7, "Mezcla")
+        val seleccion = listOf(Contenido("album", false, "Disco", "", null, ""),
+            Contenido("c1", true, "Tema", "", null, ""))
+        listas.agregarContenidosFavoritos(7, lista, seleccion)
+        listas.agregarContenidosFavoritos(7, lista, seleccion)
+        assertEquals(listOf("c1", "c2"), listas.cancionesOrdenadas(lista).map { it.musicBrainzId })
+    }
+
+    @Test
+    fun selectorLeeTodasLasCancionesFavoritasSinPortadaNiRelacionDeAlbum() = runBlocking {
+        catalogo()
+        db.usuarioDao().insertar(Usuario(id = 8, nombre = "Otra", username = "otra", email = "otra@example.invalid"))
+        favoritos.marcarCancion(7, "c1", 10)
+        favoritos.marcarCancion(7, "c2", 20)
+        favoritos.marcarCancion(7, "c3", 30)
+        favoritos.marcarCancion(8, "c1")
+        favoritos.marcarAlbum(7, "album")
+        assertEquals(listOf("c3", "c2", "c1"), favoritos.observarCanciones(7).first().map { it.musicBrainzId })
+        val lista = listas.crear(7, "Favoritas")
+        listas.agregarFavoritas(7, lista, listOf("c3", "c1"))
+        assertEquals(listOf("c3", "c1"), listas.cancionesOrdenadas(lista).map { it.musicBrainzId })
+    }
+
+    @Test
     fun agregarFavoritasRespetaCuentaOrdenYSeleccionCompleta() = runBlocking {
         catalogo()
         val id = listas.crear(7, "Para el viaje", "De mis favoritos")

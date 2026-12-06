@@ -62,9 +62,9 @@ class ListaViewModel(app: Application, private val estado: SavedStateHandle) : A
                 if (!esPropia) mostrarSelector(false)
                 val favoritos = if (esPropia) contenido.observarFavoritos() else flowOf(emptyList())
                 combine(listas.observarCanciones(id), favoritos) { actuales, favoritas ->
-                    // Se muestran todas las canciones favoritas, incluso las ya agregadas.
-                    // La vista marca las existentes y el repositorio evita duplicados al guardar.
-                    actuales to favoritas.map { it.contenido }.filter { it.cancion }
+                    // La misma colección del Perfil incluye canciones y álbumes favoritos.
+                    // Las pistas de álbum solo se resuelven cuando se confirma la selección.
+                    actuales to favoritas.map { it.contenido }
                 }.collect { (actuales, favoritas) ->
                     canciones = actuales
                     disponibles = favoritas
@@ -86,7 +86,9 @@ class ListaViewModel(app: Application, private val estado: SavedStateHandle) : A
 
     /** Guarda selección validada a través del repositorio y cierra selector al terminar. */
     fun agregar(ids: List<String>) = guardar {
-        listas.agregarFavoritas(contenido.usuario(), requireNotNull(lista).id, ids)
+        val seleccion = disponibles.filter { "${it.cancion}:${it.id}" in ids }
+        require(seleccion.size == ids.distinct().size) { "Tus favoritos cambiaron." }
+        listas.agregarContenidosFavoritos(contenido.usuario(), requireNotNull(lista).id, seleccion)
         mostrarSelector(false)
     }
 
@@ -100,7 +102,7 @@ class ListaViewModel(app: Application, private val estado: SavedStateHandle) : A
         viewModelScope.launch {
             try { accion() }
             catch (e: CancellationException) { throw e }
-            catch (e: Exception) { error = "No se pudo guardar. Revisa la selección e intenta de nuevo." }
+            catch (e: Exception) { error = e.message ?: "No se pudo guardar. Intenta de nuevo." }
             finally { guardando = false }
         }
     }
